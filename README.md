@@ -5,13 +5,14 @@ ZAEE Pinterest pinlerinin planlandığı depo.
 ## İçindekiler
 
 - `gorseller/`: pin görselleri
+- `hikayeler/esofman-sorulari/`: eşofman soruları (`hikaye/` Instagram, `pinterest/` pinler, `anket-listesi.csv` anket şıkları ve linkler)
 - `pinler.csv`: pin planı, her satır bir pin
 
 ## pinler.csv sütunları
 
 | Sütun | Açıklama |
 |---|---|
-| `dosya` | `gorseller/` içindeki dosya adı, ör. `siyah-hoodie-01.jpg` |
+| `dosya` | `gorseller/` içindeki dosya adı, ör. `siyah-hoodie-01.jpg`; başka klasördeyse depo kökünden tam yolu |
 | `baslik` | Pin başlığı, en fazla 100 karakter |
 | `aciklama` | Pin açıklaması, en fazla 800 karakter |
 | `alt_metin` | Görseli anlatan kısa metin, en fazla 500 karakter |
