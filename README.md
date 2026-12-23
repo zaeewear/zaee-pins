@@ -19,7 +19,7 @@ ZAEE Pinterest pinlerinin planlandığı depo.
 | `urun_linki` | Ürün sayfasının tam adresi (`https://...`) |
 | `pano` | Pinterest'teki pano adı, birebir aynı |
 | `yayin_tarihi` | Türkiye saatiyle `YYYY-AA-GG SS:DD`; hemen yayınlanacaksa boş |
-| `durum` | `taslak`, `onaylandi`, `planlandi` veya `yayinlandi` |
+| `durum` | `taslak`, `onaylandi`, `planlandi`, `yayinlandi` veya `paylasilmayacak` (Pinterest'e konmayacak) |
 
 İçinde virgül olan metinler çift tırnak içine yazılır.
 
