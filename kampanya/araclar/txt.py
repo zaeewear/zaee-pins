@@ -22,6 +22,6 @@ def make(base,out,title,sub,name,sizes,site='zaeegiyim.com.tr',size=216,ink=(250
     line(d,1800,H-62,site,F('Medium',38),5)
     line(d,360,H-62,'ZAEE',F('SemiBold',38),16)
     sh=m.filter(ImageFilter.GaussianBlur(40)).point(lambda v:int(v*.16))
-    b.paste((25,20,17),(0,0),sh);b.paste(ink,(0,0),m)
+    sum(ink)>380 and b.paste((25,20,17),(0,0),sh);b.paste(ink,(0,0),m)
     b.save(out+'.png');b.resize((1080,1350),Image.LANCZOS).save(out+'.jpg',quality=95,subsampling=0)
 if __name__=='__main__': make(*sys.argv[1:7])

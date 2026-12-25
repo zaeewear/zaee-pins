@@ -1,4 +1,4 @@
-import os,sys,time,numpy as np,cv2,onnxruntime as ort
+import sys,time,numpy as np,cv2,onnxruntime as ort
 so=ort.SessionOptions();so.intra_op_num_threads=4;so.enable_cpu_mem_arena=False
 s=ort.InferenceSession('biref.onnx',so,providers=['CPUExecutionProvider']);n=s.get_inputs()[0].name
 for f in sys.argv[1:]:

@@ -2,13 +2,13 @@
 
 3x3 ürün kolajları, 1080x1350. Her akşam en çok 10 pin, ürünler en eskiden en yeniye, her renk ayrı kolaj.
 
-- `kayit.csv`: sıra ve durum. `bekliyor`, `onay_bekliyor`, `yayinlandi`, `stok_yok`, `atlandi`. Kalınan yer buradan bulunur. Bir ürüne gelince satırı renk başına bir satıra açılır.
+- `kayit.csv`: sıra ve durum. `bekliyor`, `onay_bekliyor`, `yayinlandi`, `atlandi`. Kalınan yer buradan bulunur. Bir ürüne gelince satırı renk başına bir satıra açılır.
 - Sıra 25 Aralık 2026 tarihli site haritasından. İlk ürün sitenin "ilk eklenen" sıralı Alt Giyim sayfasıyla doğrulandı; sonrakilerde birkaç sıralık kayma olabilir.
 
 ## Akşam çalışması
 
 1. `kayit.csv` içindeki ilk işlenmemiş renkten başla, sırayla ilerle. 10 renge ulaşınca dur; ürünün kalan renkleri ertesi akşamın başına kalır, yer kaldıysa sonraki ürüne geç.
-2. Bütün bedenleri tükenmiş renk: `stok_yok`. Üzerinde başka marka, kulüp veya karakter logosu/adı olan ürün: `atlandi`. İkisi de 10'a sayılmaz.
+2. Stok önemli değil (kullanıcı, 25 Aralık 2026): tükenmiş renkler de yapılır ve paylaşılır; tükenmişse açıklamada "Stok durumu için linke dokun" yaz. Üzerinde başka marka, kulüp, karakter ya da sanatçı logosu/adı olan, marka veya telif ihlali olabilecek ürün: `atlandi`, 10'a sayılmaz. Şüphede kalırsan paylaşma, kullanıcıya sor. Karede arka planda veya kombinde görünen başka marka logosunu da kadraj dışı bırak.
 3. `araclar/indir.py <slug> <klasör>` fotoğrafları, renk ve stok bilgisini indirir. `sheet-*.jpg` dosyalarına bakıp dokuz kareyi seç.
 4. Maske: `seg.py` (çalışma klasöründe `src/`, `m/`, `biref.onnx` ister). Model: `https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx`. Paketler: `opencv-python-headless onnxruntime numpy pillow`. Aynı anda yalnızca bir kopya, çağrı başına en çok 7 fotoğraf (bellek).
 5. Kolaj: `renk.py` içindeki `K` sözlüğüne renk başına ayar ekle (kareler, fon, hedef renk, başlık). `comp.py` Çikolata örneğidir. Açık renkli kumaşta maske eşiklerini ayarla. Dokuz ayrı fotoğraf yoksa aynı fotoğraftan farklı yakın çekimler al.
@@ -27,3 +27,5 @@ Sade kolaj klasik, düz ürünler içindir (kumaş pantolon gibi). Diğerlerinde
 - Detay etiketleri yalnızca fotoğrafta görünen veya ürün sayfasında yazan bilgiyi söylesin.
 - Aynı ürünün renkleri bir seri gibi dursun, farklı ürünler birbirinden ayrılsın.
 - Değişmeyen: gerçek ürün, küçük site adresi, premium ve temiz görünüm, 1080x1350.
+
+Notlar: Ninja Beyaz ve Lacivert fotoğraflarında Porsche tabelası var; yalnızca ürünü ayırıp fonu değiştirerek kullan. Başka marka işareti taşıyan ayakkabıda `marka_sil.py` kullan. Ninja serisi örneği: `araclar/ninja.py` (kareler `u2/` klasöründe, yazı tipi `fnt/`).

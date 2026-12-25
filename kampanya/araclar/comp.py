@@ -1,7 +1,7 @@
 import cv2,numpy as np,sys
 from PIL import Image,ImageDraw,ImageFont
 CW,CH=720,900
-WIDE=True;ALIM=19
+WIDE=True;KN=.6;FL=.8;ALIM=19
 WALL=np.array([160,143,127.])/255   # sicak tas
 def load(k):
     i=cv2.imread(f'src/{k}.webp')[:,:,::-1].astype('f4')/255; m=cv2.imread(f'm/{k}.png',0).astype('f4')/255
@@ -53,7 +53,7 @@ def backdrop(i,m,ref=None):
     if ref is None: ref=np.percentile(y[bgw>0],70) if bgw.sum()>500 else .85
     blur=cv2.GaussianBlur(y*bgw,(0,0),14)/(cv2.GaussianBlur(bgw,(0,0),14)+1e-3)
     ratio=np.where(bgw>0,blur*.55+y*.45,y)/ref
-    ratio=np.clip(ratio,0,1.12)**(.8 if WIDE else 1.0)
+    ratio=np.clip(ratio,0,1.12)**FL
     new=ratio[...,None]*WALL
     # kenar: mask carpani, hale yok
     fac=new/np.maximum(i,.02)
@@ -61,7 +61,7 @@ def backdrop(i,m,ref=None):
     mul=i*(a+(1-a)*np.minimum(fac,1.3))
     return np.where(m[...,None]<.02,new,np.minimum(mul,1))
 def knit(i,m,t): # beyazlari yumusat
-    y=lum(i);w=m*np.clip((y-.6)/.25,0,1)
+    y=lum(i);w=m*(1-t if KN<.6 else 1)*np.clip((y-KN)/.25,0,1)*(np.clip((9-np.abs(cv2.cvtColor(i.astype('f4'),cv2.COLOR_RGB2LAB)[...,1]))/3,0,1) if KN<.6 else 1)
     return i*(1-w[...,None]*np.array([.045,.085,.118]))
 def studio(k,box,cw=CW,ch=CH,mix=.75,moire=False,ref=None,con=1.0):
     global ALIM;ALIM=32 if k=='14' else 19
