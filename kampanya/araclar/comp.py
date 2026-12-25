@@ -61,7 +61,7 @@ def backdrop(i,m,ref=None):
     mul=i*(a+(1-a)*np.minimum(fac,1.3))
     return np.where(m[...,None]<.02,new,np.minimum(mul,1))
 def knit(i,m,t): # beyazlari yumusat
-    y=lum(i);w=m*(1-t)*np.clip((y-.6)/.25,0,1)
+    y=lum(i);w=m*np.clip((y-.6)/.25,0,1)
     return i*(1-w[...,None]*np.array([.045,.085,.118]))
 def studio(k,box,cw=CW,ch=CH,mix=.75,moire=False,ref=None,con=1.0):
     global ALIM;ALIM=32 if k=='14' else 19
