@@ -3,7 +3,7 @@
   instagram.py yeni               yeni gönderileri sira.json'un başına ekler, yenileri yazar
   instagram.py indir KOD DOSYA    fotoğrafı değiştirmeden indirir, güncel adresini yazar
 """
-import json, pathlib, re, subprocess, sys
+import datetime, json, pathlib, re, subprocess, sys
 
 SIRA = pathlib.Path(__file__).with_name("sira.json")
 
@@ -47,6 +47,20 @@ def yeni():
                              "durum": "bekliyor"})
     SIRA.write_text(json.dumps(ekle + sira, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(ekle, ensure_ascii=False, indent=1))
+    gunlu([s for s in ekle + sira if s.get("gun") and s["durum"] == "bekliyor"])
+
+
+def gunlu(liste):
+    """Güne ayrılmış fotoğraflar: günü gelen önce çıkar, gelmeyen atlanır."""
+    t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
+    for s in sorted(liste, key=lambda s: s["gun"]):
+        if s["gun"] > t.date().isoformat():
+            ne = "BUGÜN ALMA, günü " + s["gun"]
+        elif s["gun"] == t.date().isoformat():
+            ne = "BUGÜN 09:00 çalışmasında ilk sıraya al (aynı ürün kuralı uygulanmaz)"
+        else:
+            ne = "günü geçti, tek başına ilk uygun çalışmada al"
+        print(f"GÜNLÜ {s['foto']}: {ne} - {s.get('baslik', '')}")
 
 
 def indir(kod, dosya):
