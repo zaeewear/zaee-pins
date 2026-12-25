@@ -16,3 +16,14 @@
 7. Her kolaja tam boyda bak: renk gerçeğe uygun mu, leke, hale, ayna yansıması, kesik ayakkabı, okunmayan yazı var mı. Kusurluysa düzelt, düzelmiyorsa yayınlama.
 
 Ürün yapay olarak üretilmez veya değiştirilmez; fotoğrafta olmayan detay eklenmez. Her rengin fonu ve başlığı kendine özgü olur.
+
+## Her ürünün kendi karakteri (kullanıcı, 25 Aralık 2026)
+
+Sade kolaj klasik, düz ürünler içindir (kumaş pantolon gibi). Diğerlerinde yazı, yerleşim, renk ve ek detaylar ürünün tasarımına göre kurulur; her ürün aynı şablona dökülmez.
+
+- Önce ürüne bak: baskı mı, nakış mı, taş mı, yıkama mı, kesim mi öne çıkıyor? Kolajın en büyük karesi o detay olsun.
+- Yazı karakteri ve başlık ürünün havasına uysun: gotik/tribal, kolej, minimal, sokak, romantik gibi.
+- Fon ve renk paleti üründen gelsin. Kareler eşit olmak zorunda değil; büyük kare, taşan ürün, detay etiketi, numara, ince çizgi kullanılabilir.
+- Detay etiketleri yalnızca fotoğrafta görünen veya ürün sayfasında yazan bilgiyi söylesin.
+- Aynı ürünün renkleri bir seri gibi dursun, farklı ürünler birbirinden ayrılsın.
+- Değişmeyen: gerçek ürün, küçük site adresi, premium ve temiz görünüm, 1080x1350.
