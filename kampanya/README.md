@@ -39,3 +39,9 @@ Akşam sınırı 27 Aralık 2026'dan itibaren 20 pin (kullanıcı 10'dan çıkar
 Kaynak: `yildiz.py`, `triko.py`, `motive.py`, `asit.py` (ortak kisim `ortak.py`).
 Atlananlar: 8 Dracula (karakter adi), 10 Goodrich Sportive (marka adi ve kanatli at logosu).
 Star Acid Wash'ta kalan 4 renk sonraki aksama. Bazi karelerde pantolonda NFL takim logolari var, o kareler kullanilmaz.
+
+## 28 Aralik seti (26 Aralik gecesi hazirlandi)
+20 gorsel `hazir`: Star Acid Wash (4), Vegas (3), Kareli Pijama (7), Cappadocia (2), Fitilli Atlet (4). `kayit.csv` sirasiyla, aksam basina 20 pin: 27 Aralik setinden sonra yayinlanir.
+Atlananlar: 14 Giants San (spor kulubu), 15 Yellowstone (dizi/park adi), 16 Spalding (marka).
+Kullanilmayan kareler: Vegas'ta cicekli kot, pijamada Nike logosu gorunen ayakkabilar, atlette ok isaretli 16 ve 18.
+Kullanici 26 Aralik gecesi: birkac gun yazmayacak, soru sorulmasin, is her aksam ayni kurallarla devam etsin.
