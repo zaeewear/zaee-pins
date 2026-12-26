@@ -32,4 +32,4 @@ Notlar: Ninja Beyaz ve Lacivert fotoğraflarında Porsche tabelası var; yalnız
 
 Grafiti baskılı zip: `araclar/grafiti.py` (`u4/`). Star Taşlı Zipp: `araclar/yildiz.py` (`u5/`), kalan renkler Bordo ve Kırmızı aynı düzende. 3. ürün (Scream) film markası olabileceği için atlandı, kullanıcıya soruldu.
 
-Akşam sınırı 27 Aralık 2026'dan itibaren 20 pin (kullanıcı 10'dan çıkardı). Aylık hak bitince dur, ek krediyi kullanma (kullanıcı iade isteyebilir).
+Akşam sınırı 27 Aralık 2026'dan itibaren 20 pin (kullanıcı 10'dan çıkardı). Aylık hak bitince mevcut 1500 ek krediden devam edilebilir (kullanıcı iade istemiyor); yeni kredi veya paket alma.
