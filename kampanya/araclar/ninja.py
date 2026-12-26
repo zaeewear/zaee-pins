@@ -4,6 +4,8 @@ import comp,txt
 S=2;W,H=1080*S,1350*S;HH=900*S
 D='u2/'
 K={
+'beyaz':dict(hero=('00',(.09,.185,1.0),'kes'),alt=[('00',(.36,.50,.42),2),('01',(.03,.03,.94),2),('02',(.19,.21,.74),2)],t='SNOW   FALL',s='WHITE',ac=(206,208,214),bg=(52,56,64),pb=(66,70,80),noy=1),
+'lacivert':dict(hero=('06',(.0,.19,1.0),'kes'),alt=[('06',(.34,.40,.44),2),('07',(.08,.10,.84),2),('11',(.52,.42,.42),2)],t='DEEP   BLUE',s='NAVY',ac=(232,236,244),bg=(104,120,150),pb=(120,136,166),lift=6),
 'siyah':dict(hero=('12',(.0,.0,1.0),'studyo'),alt=[('14',(.30,.27,.44),1),('15',(.18,.12,.68),0),('16',(.16,.13,.74),0)],t='UNSEEN',s='BLACK',ac=(236,234,230),bg=(58,60,66)),
 'kirmizi':dict(hero=('24',(.0,.135,1.0),'gece'),alt=[('23',(.10,.18,.80),1),('21',(.14,.25,.76),0),('22',(.22,.17,.62),0)],t='RED   HOT',s='RED',ac=(240,236,230),bg=None),
 'baby-blue':dict(hero=('29',(.0,.265,1.0),'gece'),alt=[('26',(.16,.10,.74),1),('28',(.14,.20,.74),0),('27',(.14,.12,.72),0)],t='SKY    HIGH',wb=-6,s='BABY BLUE',ac=(176,212,232),bg=None),
@@ -27,7 +29,46 @@ def grade(i,m,dark=.62):
     l=lab(i);a=m[...,None]
     b=l.copy();b[...,0]=np.minimum(b[...,0],70)*dark;b[...,1]*=.06;b[...,2]=b[...,2]*.06-1.5
     return rgb(l*a+b*(1-a))
+# kumas olmayan yerler (gozluk, yuz, eller): renk duzeltmesinden korunur
+KORU={'00':[[(.530,.275),(.553,.262),(.562,.246),(.585,.242),(.625,.246),(.650,.256),(.654,.272),(.647,.285),(.617,.294),(.590,.291),(.572,.291),(.549,.298),(.533,.290)],
+ [(.345,.765),(.375,.757),(.402,.762),(.428,.80),(.437,.825),(.44,.855),(.41,.865),(.39,.862),(.335,.82)],
+ [(.600,.786),(.598,.80),(.628,.82),(.645,.85),(.650,.862),(.63,.885),(.55,.885),(.52,.86),(.52,.84),(.56,.80)]],
+'02':[[(.530,.305),(.545,.302),(.57,.288),(.585,.283),(.62,.288),(.65,.298),(.67,.315),(.664,.335),(.62,.344),(.585,.336),(.557,.330),(.545,.336),(.531,.325)],
+ [(.372,.308),(.43,.30),(.53,.318),(.53,.332),(.47,.327),(.475,.375),(.455,.37),(.445,.35),(.39,.345)]]}
+def bacak(m):
+    H_,W_=m.shape;p=np.array([(.50,.85),(.66,.86),(.69,.822),(.765,.824),(.777,.87),(.773,1),(.40,1),(.42,.86)])*[W_,H_]
+    q=np.zeros(m.shape,'f4');cv2.fillPoly(q,[p.astype('i4')],1.);return np.maximum(m,cv2.GaussianBlur(q,(0,0),1))
+def fix(i,m,k,f):
+    """Gece lambasinin rengini kumastan alir; kivrim ve golge fotograftan kalir."""
+    B=lambda x,s:cv2.GaussianBlur(x.astype('f4'),(0,0),s)
+    st=lambda x,lo,hi:np.clip((x-lo)/(hi-lo),0,1)
+    if k.get('noy') and f!='01':
+        l=lab(i);a=B(l[...,1],3);bb=B(l[...,2],3);L=B(l[...,0],3)
+        H_,W_=m.shape;q=np.zeros(m.shape,'f4')
+        for p in KORU[f]: cv2.fillPoly(q,[(np.array(p)*[W_,H_]).astype('i4')],1.)
+        w=(1-B(q,1.5))*st(L,10,20)
+        e=np.zeros_like(q)
+        for p in KORU[f][1:]: cv2.fillPoly(e,[(np.array(p)*[W_,H_]).astype('i4')],1.)
+        w=np.maximum(w,e*st(l[...,0],38,48))
+        w=B(w*(m>.02),2)
+        base=B(l[...,0]*w,60)/(B(w,60)+1e-3)
+        l[...,1]=l[...,1]*(1-w)+w*(l[...,1]*.08+.3);l[...,2]=l[...,2]*(1-w)+w*(l[...,2]*.10+1)
+        l[...,0]+=w*((80-base)*.75+4);l[...,0]=np.where(l[...,0]>88,88+9*np.tanh((l[...,0]-88)/9),l[...,0]);i=rgb(l)
+    if k.get('lift') and f!='07':
+        l=lab(i);a=B(l[...,1],5);bb=B(l[...,2],5);L=B(l[...,0],5)
+        w=B((1-st(L,34,46))*(1-st(a+.5*bb,12,20))*(m>.3),5)
+        l[...,1]=l[...,1]*(1-w)+w*(a*.25+3);l[...,2]=l[...,2]*(1-w)+w*(bb*.35-13);l[...,0]=l[...,0]+w*k['lift'];c=st(a,8,18)*(1-w)*.35;l[...,1:]*=(1-c)[...,None]
+        if f=='06':
+            H_,W_=m.shape;p=l[int(.185*H_):int(.222*H_),int(.46*W_):int(.60*W_)];z=B(cv2.dilate((p[...,0]>32).astype('f4'),np.ones((7,7))),2)[...,None];p[:]=p*(1-z)+z*np.array([17,3,-13],'f4')
+        i=rgb(l)#;i=rgb(l)
+    return np.clip(i,0,1).astype('f4')
+def kes(i,m,base,w,h):
+    yy,xx=np.mgrid[0:h,0:w].astype('f4');r=np.hypot((xx-w/2)/w,(yy-h*.42)/h*.9)
+    bg=np.array(base,'f4')/255*np.clip(1.5-1.3*r,.4,1.5)[...,None];a=np.clip((cv2.erode(m,np.ones((5,5)))-.25)/.7,0,1)[...,None]
+    sh=cv2.GaussianBlur(m,(0,0),18*S)[...,None];return i*a+bg*(1-.3*sh)*(1-a)
 def panel(f,box,close,k):
+    if close==2:
+        I,M=load(f);M=bacak(M) if f=='00' else M;I=fix(I,M,k,f);w,h=360*S,450*S;i=np.clip(comp.crop(I,*box,w,h),0,1);m=np.clip(comp.crop(M,*box,w,h),0,1);return kes(denoise(i),m,k['pb'],w,h)
     I,M=load(f);i=np.clip(comp.crop(I,*box,360*S,450*S),0,1);m=np.clip(comp.crop(M,*box,360*S,450*S),0,1)
     i=denoise(i)
     if f=='14':
@@ -35,10 +76,13 @@ def panel(f,box,close,k):
     return grade(i,m,.55)
 def run(n):
     global WB
-    k=K[n];WB=k.get('wb',0);f,box,kind=k['hero'];I,M=load(f)
+    k=K[n];WB=k.get('wb',0);f,box,kind=k['hero'];I,M=load(f);M=bacak(M) if f=='00' else M;I=fix(I,M,k,f)
     i=np.clip(comp.crop(I,*box,W,HH),0,1);m=np.clip(comp.crop(M,*box,W,HH),0,1);i=denoise(i)
     m=np.clip((cv2.erode(m,np.ones((3,3)))-.2)/.75,0,1)
-    if kind=='studyo':
+    if kind=='kes':
+        m=np.clip((cv2.erode(m,np.ones((5,5)))-.25)/.7,0,1)
+        yy,xx=np.mgrid[0:HH,0:W].astype('f4');r=np.hypot((xx-W/2)/W,(yy-HH*.42)/HH*.9);bg=np.array(k['bg'],'f4')/255*np.clip(1.6-1.5*r,.35,1.6)[...,None];edge=i
+    elif kind=='studyo':
         yy,xx=np.mgrid[0:HH,0:W].astype('f4');r=np.hypot((xx-W/2)/W,(yy-HH*.42)/HH*.9)
         base=np.array(k['bg'],'f4')/255;bg=base*np.clip(1.75-1.75*r,.35,1.75)[...,None]
         l=lab(i);w=np.clip((36-l[...,0])/8,0,1);l[...,0]+=w*4;fg=rgb(l)

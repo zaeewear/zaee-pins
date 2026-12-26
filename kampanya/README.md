@@ -1,8 +1,8 @@
 # Kampanya kolajları
 
-3x3 ürün kolajları, 1080x1350. Her akşam en çok 10 pin, ürünler en eskiden en yeniye, her renk ayrı kolaj.
+3x3 ürün kolajları, 1080x1350. Her akşam 19:00'da en çok 10 pin, ürünler en eskiden en yeniye, her renk ayrı kolaj.
 
-- `kayit.csv`: sıra ve durum. `bekliyor`, `onay_bekliyor`, `yayinlandi`, `atlandi`. Kalınan yer buradan bulunur. Bir ürüne gelince satırı renk başına bir satıra açılır.
+- `kayit.csv`: sıra ve durum. `bekliyor`, `hazir` (kolaj depoda, henüz yayınlanmadı; önce bunlar yayınlanır), `onay_bekliyor`, `yayinlandi`, `atlandi`. Kalınan yer buradan bulunur. Bir ürüne gelince satırı renk başına bir satıra açılır.
 - Sıra 25 Aralık 2026 tarihli site haritasından. İlk ürün sitenin "ilk eklenen" sıralı Alt Giyim sayfasıyla doğrulandı; sonrakilerde birkaç sıralık kayma olabilir.
 
 ## Akşam çalışması
@@ -29,3 +29,5 @@ Sade kolaj klasik, düz ürünler içindir (kumaş pantolon gibi). Diğerlerinde
 - Değişmeyen: gerçek ürün, küçük site adresi, premium ve temiz görünüm, 1080x1350.
 
 Notlar: Ninja Beyaz ve Lacivert fotoğraflarında Porsche tabelası var; yalnızca ürünü ayırıp fonu değiştirerek kullan. Başka marka işareti taşıyan ayakkabıda `marka_sil.py` kullan. Ninja serisi örneği: `araclar/ninja.py` (kareler `u2/` klasöründe, yazı tipi `fnt/`).
+
+Grafiti baskılı zip: `araclar/grafiti.py` (`u4/`). Star Taşlı Zipp: `araclar/yildiz.py` (`u5/`), kalan renkler Bordo ve Kırmızı aynı düzende. 3. ürün (Scream) film markası olabileceği için atlandı, kullanıcıya soruldu.
