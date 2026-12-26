@@ -41,7 +41,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/star/04.jpg",
   "idempotency_key": "zaee-star-4",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -52,7 +52,7 @@
   "link_url": "https://zaeegiyim.com.tr/motive-2m-oversize-sweatshirt",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/star/05.jpg",
   "idempotency_key": "zaee-star-5",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -60,10 +60,10 @@
   "title": "Star Nakışlı Bol Eşofman Altı | Star | ZAEE",
   "description": "One star is enough. Her mevsim giyilen kumaş, ayarlanabilir paça, cebin altında küçük bir yıldız. #baggy #nakışlıeşofman #streetwear",
   "alt_text": "Yıldız nakışlı siyah bol eşofman altı",
-  "link_url": "https://zaeegiyim.com.tr",
+  "link_url": "https://zaeegiyim.com.tr/ayarlanabilir-paca-baggy-esofman-alti-2",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/star/06.jpg",
   "idempotency_key": "zaee-star-6",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
