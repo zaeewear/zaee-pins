@@ -23,3 +23,4 @@ Kullanıcı, 28 Aralık 2026, pano sohbeti üzerinden iletildi: "herkese söyle 
 - list_pins'te deferred ya da queued pin varken yeni pin planlama; o çalışmayı atla, sonraki 12:40'ta bak ve kullanıcıya kısaca yaz.
 - Pinleri create_schedule ile en az 10 dakika arayla sırala, toplu gönderme. rate_limited olanı yeniden gönderme.
 - Başka sohbetlerin bugün çıkan pinleri 65 sınırına sayılır.
+- 28 ARALIK PAYI (kullanıcı, 28 Aralık 00:59, kampanya kolajları sohbeti: "yarınki düzeni 65'e tamamla herkes ona göre devam etsin herkesin dediğini tam orantılı bir şekilde azalt"): poster ekibi o gün toplam 5 pin: 10:00, 11:00, 11:30, 14:45 ve 18:35 (son ikisi başka sohbetin planladığı LONDON bereleri). Hepsi planlı; 12:40 çalışmasında 28 Aralık'a YENİ PİN EKLEME. 29 Aralık'ın payı için dal claude/brave-shannon-l0w0uh, kampanya/GUNLUK_PLAN_*.md dosyasına bak; 29'u 12:30 zaten planlı.
