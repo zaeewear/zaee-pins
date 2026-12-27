@@ -1,0 +1,22 @@
+# Pinterest, 28 Aralik 2026 (Istanbul gunu), toplam 65
+Kullanici (28 Aralik 00:59, kampanya kolajlari sohbeti): "sen yarinki duzeni 65'e tamamla herkes ona gore devam etsin herkesin dedigini tam orantili bir sekilde azalt".
+00:00'dan beri cikan 14. Kalan 51, bekleyen ve planlanan toplam 186 istege orantili bolundu (x0,274). Bere, gece ve logo pinleri dahil HER SEY sayilir.
+
+| Sohbet | Istek | Pay | Saatler |
+|---|---|---|---|
+| Pano duzeni (kuyruk 48 + London 8) | 56 | 15 | kuyruktan cikanlar; kalan varsa 22:30 sonrasi |
+| Kampanya kolajlari | 21 | 6 | 19:45 20:00 20:30 21:00 21:30 22:00 |
+| Kaydirmali | 20 | 6 | 13:15 13:30 16:15 16:30 19:15 19:30 |
+| Katalog | 19 | 5 | 20:15 20:45 21:15 21:45 22:15 |
+| Pinterest ekibi (poster, koleksiyon, bere) | 18 | 5 | 10:00 11:00 11:30 14:45 18:35 |
+| Dis cekim | 16 | 4 | 09:45 11:15 14:15 17:15 |
+| Logo (1'i kuyrukta) | 9 | 2 | 10:35 |
+| Story sorulari (1'i kuyrukta) | 8 | 2 | 11:45 |
+| Reels (1'i kuyrukta) | 8 | 2 | 09:00 |
+| Magaza | 6 | 2 | 10:15 13:45 |
+| Urun Reels | 4 | 1 | 13:00 |
+| Kizilay (kuyrukta) | 1 | 1 | - |
+| Toplam | 186 | 51 | |
+
+Kaydirmali istegi tahmindir (3 gonderi, 5-8 sayfa). Kuyrukta 52 pin var: geri cekilmezse 65 tek basina dolar. 08:41 kontrolunde yeniden say, gerekirse kalan yeri ayni oranla yeniden bol ve yaz.
+Kampanya payi: csv sirasindan 5 kolaj + Bordo bere.
