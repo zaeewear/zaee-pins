@@ -79,3 +79,6 @@ Kaynak: pano duzeni sohbetinin ilettigi kullanici istegi; hafizadaki `pinterest-
 - Kullanma: "Renk: X. Siparis icin linke dokun", "... kombini. Detaylar icin linke dokun", "kombin ilhami".
 - Her pinde farkli cumle ve farkli kapanis; urun turu ve renk metinde gecsin; 3-5 hashtag. Emoji, fiyat, indirim, uydurma bilgi yok.
 - Basliklar degismez: "Urun, Renk | ZAEE". Yayinlanmis pinlere dokunulmaz.
+
+## Star Premium Beanie, gunde 1 ek pin (ONAY BEKLIYOR)
+Baska bir sohbet iletti: 28 Aralik'tan itibaren 20 pine EK gunde 1 bere. Kullanici bu sohbette onaylamadan yayinlanmaz; satirlar `onay-bekliyor`. Onay gelirse csv sirasiyla gunde 1 renk, pano 984247762253782496, gorev metnine de eklenir. Betik `araclar/bere.py`.
