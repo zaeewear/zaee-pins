@@ -191,7 +191,7 @@ def paper(n,x,y,w,h,rot=0,pins=(1,1,1,1),z=.0008,mags=True,pin=None):
 def tape(n,x,y,w,h,rot,z=.0025,k=0):
     m,nt,b=pmat(n,.5,True);bump(nt,b,160,.5,.0008)
     o=random.random()*50
-    grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+.0004*(1+noise.noise(Vector((px*60+o,py*18,1))))+.004*max(0,u-.93)/.07*k,m,60,10)
+    grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+BASE[-1](x+px,y+py)+.0004*(1+noise.noise(Vector((px*60+o,py*18,1))))+.004*max(0,u-.93)/.07*k,m,60,10)
 def cloth(n,x,y,w,h,rot,z,lift=.006,seg=40):
     m,nt,b=pmat(n,.95,True,.1);b.inputs['Sheen Weight'].default_value=.25;b.inputs['Sheen Roughness'].default_value=.5;bump(nt,b,900,.5,.0006);o=random.random()*90
     e=grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+.0022*(1+noise.noise(Vector((px*28+o,py*28,0))))+lift*(1-t)**3*(.5+.5*math.sin(u*5+o)),m,seg,seg)
@@ -273,4 +273,99 @@ def render(exp=.95,amb=.12,cam=(.03,-.02,1.5),rot=(2.4,.84,.6)):
     c.sensor_fit='VERTICAL';c.sensor_height=24;c.lens=12/math.tan(math.atan(.612/1.5));c.dof.use_dof=False
     sc.render.engine='CYCLES';sc.cycles.samples=SPP;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.max_bounces=8;sc.cycles.transparent_max_bounces=16;sc.cycles.sample_clamp_indirect=6;sc.cycles.adaptive_threshold=.02
     sc.render.resolution_x=W0;sc.render.resolution_y=H0;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=exp
-    sc.render.filepath=OUT;bpy.ops.render.render(write_still=True)
+    sc.render.filepath=OUT
+    if os.environ.get('BOLGE'):
+        # BOLGE=x0,x1,y0,y1 (0-1, y alttan): yalnız o bölgeyi çeker, yama.py ile eskisine yapıştırılır
+        r=sc.render;r.use_border=True;r.use_crop_to_border=False;r.film_transparent=False;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=map(float,os.environ['BOLGE'].split(','))
+    bpy.ops.render.render(write_still=True)
+
+BASE=[lambda x,y:0.]
+# ---- ikinci kuşak: gerçek zemin, güneş, fotoğraf baskıları, eşyalar
+def world(hdr,st=1,rotz=0):
+    w=bpy.data.worlds.new('w2');sc.world=w;w.use_nodes=True;nt=w.node_tree;e=nt.nodes.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(os.path.abspath('hdri/'+hdr))
+    c=nt.nodes.new('ShaderNodeTexCoord');m=nt.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(math.pi/2,0,rotz);nt.links.new(c.outputs['Generated'],m.inputs[0]);nt.links.new(m.outputs[0],e.inputs[0])
+    b=nt.nodes['Background'];nt.links.new(e.outputs[0],b.inputs[0]);b.inputs[1].default_value=st
+def sun(d,energy,col=(1,.9,.76),ang=.55):
+    l=bpy.data.lights.new('s','SUN');l.energy=energy;l.angle=math.radians(ang);l.color=col;o=bpy.data.objects.new('s',l);o.rotation_euler=Vector(d).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
+def gobo(d,x0,x1,y0,y1,nx,ny,bar=.045,h=1.9):
+    # pencere gölgesi: yalnız güneşi keser, kamerada görünmez
+    d=Vector(d).normalized();k=h/-d.z;ox,oy=-d.x*k,-d.y*k;m=simple('gobo',(0,0,0),1);B=[(-9,x0,-9,9),(x1,9,-9,9),(x0,x1,-9,y0),(x0,x1,y1,9)]
+    for i in range(1,nx):q=x0+(x1-x0)*i/nx;B.append((q-bar/2,q+bar/2,y0,y1))
+    for i in range(1,ny):q=y0+(y1-y0)*i/ny;B.append((x0,x1,q-bar/2,q+bar/2))
+    for a,b,c,e in B:
+        o=box(a+ox,b+ox,c+oy,e+oy,h,h+.01,m,0)
+        for q in('camera','diffuse','glossy','transmission'):setattr(o,'visible_'+q,False)
+def floorcon(a=(.30,.29,.27),b_=(.16,.155,.148),gloss=.45):
+    m,nt,b=mat('zemin');N=nt.nodes
+    f=ramp(nt,noisen(nt,1.7,12,1,.8,.68),.36,.66,0,1);q=mixc(nt,f,a,b_)
+    q=mixc(nt,ramp(nt,noisen(nt,9,10,1,1,.72),.5,.72,0,.55),q,(.40,.385,.36));q=mixc(nt,ramp(nt,noisen(nt,260,3),.58,.75,0,.6),q,(.10,.098,.095))
+    c=N.new('ShaderNodeTexCoord');wn=N.new('ShaderNodeTexNoise');wn.inputs['Scale'].default_value=5;wn.inputs['Detail'].default_value=8;nt.links.new(c.outputs['Object'],wn.inputs['Vector'])
+    ad=N.new('ShaderNodeVectorMath');ad.operation='MULTIPLY_ADD';nt.links.new(wn.outputs[1],ad.inputs[0]);ad.inputs[1].default_value=(.22,.22,0);nt.links.new(c.outputs['Object'],ad.inputs[2])
+    v=N.new('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=1.05;nt.links.new(ad.outputs[0],v.inputs['Vector']);cr=ramp(nt,v.outputs[0],.0004,.0022,0,1)
+    q=mixc(nt,cr,(.045,.043,.04),q)
+    v2=N.new('ShaderNodeTexVoronoi');v2.inputs['Scale'].default_value=16;v2.inputs['Randomness'].default_value=1;nt.links.new(ad.outputs[0],v2.inputs['Vector']);sp=ramp(nt,v2.outputs['Distance'],.045,.055,1,0);q=mixc(nt,sp,q,(.52,.51,.48))
+    nt.links.new(q,b.inputs['Base Color']);nt.links.new(ramp(nt,noisen(nt,3,9,1,1,.65),.35,.65,gloss,.8),b.inputs['Roughness'])
+    bumps(nt,b,[(noisen(nt,6,6),.35,.006),(noisen(nt,300,4),.22,.0008),(cr,.8,.002)]);return m
+def photo(fn,slug,i,w,h,box_=None,border=0,cap=None,ink=(20,22,30),bot=0,capy=None,size=70,fade=.06):
+    # baskı fotoğraf: w,h piksel; border beyaz kenar; bot alt boşluk (polaroid)
+    a=get(slug,i) if isinstance(slug,str) else slug
+    W_,H_=a.size
+    if box_:a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)))
+    iw,ih=w-2*border,h-2*border-bot;s=max(iw/a.width,ih/a.height);a=a.resize((int(a.width*s+1),int(a.height*s+1)),Image.LANCZOS);x=(a.width-iw)//2;y=(a.height-ih)//2;a=a.crop((x,y,x+iw,y+ih))
+    q=np.array(a).astype('f4');q=q*(1-fade)+fade*np.array([140,128,116]);im=Image.new('RGB',(w,h),(243,241,235));im.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(border,border))
+    if cap:
+        l=Image.new('L',(w,h),0);ImageDraw.Draw(l).text((w//2,capy or h-bot//2-border//2),cap,font=F('Caveat.ttf',size,650),fill=238,anchor='mm');l=l.rotate(random.uniform(-2.5,2.5),Image.BICUBIC,center=(w//2,capy or h-bot//2));im.paste(ink,(0,0),l)
+    im.save(f'tex/{fn}.png')
+def sheet3(n,x,y,w,h,rot=0,z=.0006,curl=(0,0,0,0),wave=.0012,rough=.5,alpha=False,fold=None,creases=0,sp=.4,coat=0,thick=.0003,nx=70,ny=70,base=False):
+    # serbest duran kâğıt/fotoğraf; curl: sol üst, sağ üst, sol alt, sağ alt köşe kalkması (m)
+    m,nt,b=pmat(n,rough,alpha,sp);b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.12;o=random.random()*99
+    L=[(noisen(nt,300,3),.08,.0004)]
+    if creases:
+        v=nt.nodes.new('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=creases;c=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(c.outputs['Object'],v.inputs['Vector']);L.append((ramp(nt,v.outputs[0],0,.05,0,1),.35,.002))
+    bumps(nt,b,L);P=[(0,1),(1,1),(0,0),(1,0)]
+    ra=math.radians(rot);B0=BASE[-1]
+    def zf(u,t,px,py):
+        q=z+wave*(1+noise.noise(Vector((px*8+o,py*8,0))))+wave*.4*noise.noise(Vector((px*30+o,py*30,5)))
+        for (a,c),k in zip(P,curl):
+            if k:q+=k*max(0,1-math.hypot((u-a)*w,(t-c)*h)/(.42*min(w,h)))**1.8
+        if fold:
+            for ax,pos,hh in fold:d=abs((u if ax=='x' else t)-pos)*(w if ax=='x' else h);q+=hh*max(0,1-d/.05)**1.0
+        X_=x+px*math.cos(ra)-py*math.sin(ra);Y_=y+px*math.sin(ra)+py*math.cos(ra)
+        return q+B0(X_,Y_)
+    e=grid(n,x,y,w,h,math.radians(rot),zf,m,nx,ny);q=e.modifiers.new('s','SOLIDIFY');q.thickness=thick;q.offset=-1
+    if base:
+        # bundan sonra konan her şey bu kâğıdın yüzeyine oturur
+        def surf(X_,Y_):
+            a,c=X_-x,Y_-y;px=a*math.cos(ra)+c*math.sin(ra);py=-a*math.sin(ra)+c*math.cos(ra);u,t=px/w+.5,py/h+.5
+            return zf(u,t,px,py) if 0<=u<=1 and 0<=t<=1 else B0(X_,Y_)
+        BASE.append(surf)
+    return e
+def strand(P,r,m):
+    cu=bpy.data.curves.new('c','CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=3;sp=cu.splines.new('BEZIER');sp.bezier_points.add(len(P)-1)
+    for p,q in zip(sp.bezier_points,P):p.co=q;p.handle_left_type=p.handle_right_type='AUTO'
+    cu.materials.append(m);o=bpy.data.objects.new('c',cu);sc.collection.objects.link(o);return o
+def denimtex(fn,col,seed,w=700,h=800,fade=.3):
+    r=np.random.default_rng(seed);yy,xx=np.mgrid[:h,:w];t=((xx+yy*.9)%7)/7;tw=np.where(t<.33,1.0,0.)
+    sl=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),sigmaX=.8,sigmaY=14)*3;gr=r.normal(0,1,(h,w));big=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),70)*70
+    a=np.array(col)[None,None]*(1+.16*sl+.07*gr)[...,None];a=a+(tw*(38+12*gr)+big*fade*22)[...,None]
+    al=np.zeros((h,w),np.uint8);e=26;al[e:-e,e:-e]=255
+    for _ in range(int(h*1.6)):
+        y=r.integers(e//2,h-e//2);
+        for s in(0,1):
+            L=int(e*r.random()**.6);x0=(e-L) if s==0 else w-e;al[y,x0:x0+L]=255;a[y,x0:x0+L]=(205,202,192)
+    for _ in range(int(w*1.3)):
+        x=r.integers(e//2,w-e//2)
+        for s in(0,1):
+            L=int(e*r.random()**.8);y0=(e-L) if s==0 else h-e;al[y0:y0+L,x]=255;a[y0:y0+L,x]=np.array(col)*.9
+    Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
+def shoot(loc,look,fovh,roll=0,exp=0,fstop=2.2,focus=None):
+    c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);sc.collection.objects.link(co);sc.camera=co;co.location=loc;q=(Vector(look)-co.location).to_track_quat('-Z','Y');co.rotation_euler=q.to_euler();co.rotation_mode='QUATERNION'
+    from mathutils import Quaternion
+    co.rotation_quaternion=q@Quaternion((0,0,1),math.radians(roll))
+    c.sensor_fit='VERTICAL';c.sensor_height=7.3;c.lens=3.65/math.tan(math.radians(fovh/2));c.dof.use_dof=True;c.dof.focus_distance=focus or (Vector(look)-co.location).length;c.dof.aperture_fstop=fstop
+    sc.render.engine='CYCLES';y=sc.cycles;y.samples=SPP;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.max_bounces=8;y.transparent_max_bounces=16;y.sample_clamp_indirect=6;y.adaptive_threshold=.02
+    sc.render.resolution_x=W0;sc.render.resolution_y=H0;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=exp;sc.render.filepath=OUT
+    if os.environ.get('BOLGE'):
+        # BOLGE=x0,x1,y0,y1 (0-1, y alttan): yalnız o bölgeyi çeker, yama.py ile eskisine yapıştırılır
+        r=sc.render;r.use_border=True;r.use_crop_to_border=False;r.film_transparent=False;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=map(float,os.environ['BOLGE'].split(','))
+    bpy.ops.render.render(write_still=True)

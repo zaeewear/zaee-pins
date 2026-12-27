@@ -6,18 +6,20 @@ Görseller indirilmek üzere burada hazır durur; Pinterest'te veya başka yerde
 
 ## Kurallar
 
-- Her seferinde farklı koleksiyon ve farklı duvar, farklı yerleşim, farklı ışık. Aynı sahneyi yalnız ürün değiştirip tekrarlama.
+Kullanıcının 28 Aralık 2026 gecesi 01:25 civarındaki isteği: "duvarı kağıt şekillerini yukardaki yazıları falan her şeyi değiştir bir de daha çok gerçekçi yap böyle yapay gibi durmasin ... cama yapışmış olsun duvara yere beton zemini falan sürekli değiştir ve sürekli gerçekçi olsun".
+
+- Her koleksiyonda HEPSİ değişir: yüzey (cam, duvar, beton zemin, masa...), kâğıt tipi ve boyu, başlık ve yazı düzeni, kamera açısı, ışık, eşyalar. ZAEE logolu "FW 26" başlıklı teknik kâğıt şablonu 1 ve 2'de kullanıldı, tekrar kullanma.
+- Gerçekçilik kıstası `denim-03.jpg`: telefonla elden çekilmiş gibi eğik açı, `hdri/` içindeki gerçek mekân ışığı, sert güneş ve pencere gölgesi, kâğıt kalınlığı ve kıvrımı, gerçek eşyalar, kadraj dışına taşan parçalar, düzgün olmayan dizilim.
 - Ürünler yalnız zaeegiyim.com.tr'deki gerçek görseller; ürün adı siteyle aynı. Uydurma özellik (gramaj, kumaş oranı) yazma, yalnız görselde veya ürün adında görüneni yaz.
-- Başka markanın logosu olan ürün (Alpinestars benzeri yıldızlı kupa, Hello Kitty, Spider vb.) girmez. HRD / HRDSTN kendi markamız.
-- Yapay durmayacak: gerçek kâğıt kıvrımı, gölge, bant, mıknatıs veya iğne, gerçek malzeme numunesi.
-- Beyaz ürün kâğıtta kaybolmasın: renkli/koyu rengini seç veya kâğıdı hafif koyult.
-- Bantta Türkçe harfler için Caveat Brush kullan (Permanent Marker'da Ş, İ yok).
-- Yayından önce son görsele bak: harf, kesim, üst üste binme.
+- Başka markanın logosu veya desenini andıran ürün (Alpinestars benzeri kupa, Bloom Denim, Hello Kitty, Spider vb.) girmez. HRD / HRDSTN kendi markamız.
+- Beyaz ürün kâğıtta kaybolmasın.
+- Bantta Türkçe harfler için Caveat Brush kullan.
+- Son görsele yakından bak: gömülen kâğıt, kesilen yazı, üst üste binme. Küçük kusurda bütün kareyi değil `BOLGE=x0,x1,y0,y1` ile yalnız o bölgeyi çek, `yama.py` ile yapıştır.
 
 ## Üretim
 
 `bash duvar/arac/kur.sh <geçici klasör>`, sonra o klasörde:
-`python3 sheets.py` (kâğıtlar) → `python3 scene.py 960 1200 24 deneme.png` (deneme, ~45 sn) → `python3 scene.py 1440 1800 90 son.png` (arka planda, ~4,5 dk) → `python3 grade.py son.png duvar/<ad>.jpg`.
+koleksiyonun kendi betiği (aşağıda) → `python3 grade.py son.png duvar/<ad>.jpg`. `sheets.py` ve `scene.py` yalnız 1. görselin betikleri.
 Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 
 ## Sıra (duvar fikriyle)
@@ -26,23 +28,24 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 |---|---|---|---|
 | 1 | Taşlı | galvaniz metal, mıknatıs | hazır: tasli-01.jpg |
 | 2 | Nakışlı hoodie ve eşofman | ham beton, bant | hazır: nakisli-02.jpg |
-| 3 | Denim ve baggy | mantar pano, iğne, denim parçaları | |
-| 4 | Bereler ve aksesuar | koyu ahşap, zımba | |
-| 5 | Triko ve kazak | beyaz tuğla, ip ve mandal | |
-| 6 | Zip hoodie | siyah metal panel, mıknatıs | |
-| 7 | Grafik tişörtler | kraft kaplı duvar, bant | |
-| 8 | Kışlık eşofman | sıva duvar, kumaş topu renkleri | |
-| 9 | Yıkamalı / acid wash | eskimiş boyalı duvar | |
-| 10 | HRDSTN | paslı çelik | |
-| 11 | Star serisi | alüminyum oluklu panel | |
-| 12 | Kanat ve sırt tasarımları | delikli atölye panosu | |
-| 13 | Bordo tonları | kontrplak | |
-| 14 | Siyah koleksiyon | açık gri keçe pano | |
-| 15 | Mont ve kışlık | beton blok | |
+| 3 | Denim | beton atölye zemini, kraft kalıp kâğıdı, güneş | hazır: denim-03.jpg |
+| 4 | Bereler ve aksesuar | vitrin camına içeriden yapışmış, arkada sokak bulanık, yansıma | |
+| 5 | Triko ve kazak | eski ahşap kesim masası, yün yumakları, pencere ışığı | |
+| 6 | Zip hoodie | gece, siyah metal dolap kapağı, telefon flaşı | |
+| 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | |
+| 8 | Kışlık eşofman | buğulu cam, kış günü | |
+| 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | |
+| 10 | HRDSTN | paslı çelik kepenk | |
+| 11 | Star serisi | ışıklı masa (light table), saydam filmler | |
+| 12 | Kanat ve sırt tasarımları | asansör içi, çizik paslanmaz çelik | |
+| 13 | Bordo tonları | kadife kumaş üstü, sıcak lamba | |
+| 14 | Siyah koleksiyon | asfalt, tebeşir yazı | |
+| 15 | Mont ve kışlık | karton koliler ve ambalaj bandı | |
+| 16 | Şort ve yazlık | beyaz fayans duvar, sert güneş | |
 
 ## Yeni koleksiyon yazarken
 
-`arac/atolye.py` ortak kütüphane (kâğıt, bant, kumaş, taş, poşet, kasnak diski, beton, ışık, kamera); `arac/02-nakisli.py` örnek sahne. Yeni koleksiyon için bunu kopyala:
-`python3 02-nakisli.py 960 1200 24 deneme.png` deneme, `1440 1800 80` son çekim (arka planda), ardından `grade.py`.
+`arac/atolye.py` ortak kütüphane (kâğıt, bant, kumaş, taş, poşet, kasnak diski, beton, ışık, kamera); `arac/03-denim.py` örnek sahne (güncel gerçekçilik). Yeni koleksiyon için bunu kopyala:
+`python3 03-denim.py 768 960 16 deneme.png` deneme (~40 sn), `1440 1800 64` son çekim (arka planda), ardından `grade.py`.
 Ürün görsellerini bulmak: `python3 web/ara.py liste.png <ürün adresleri>` numaralı görsel listesi verir ve `J.json`'a ekler. `('g:ad',0)` ise `gorseller/ad.png` kartındaki temiz ürünü alır.
 Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir seçim listesi ver.
