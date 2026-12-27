@@ -7,13 +7,15 @@ Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 21:00 (İstanbul
 - Ön ve arka: mankensiz (ghost), simetrik, aynı ölçek, düz etek ucu, temiz kenar, siyahta detay görünür. Aşırı pürüzsüz veya 3D görünüm yok.
 - Manken: yüzsüz, mat, tam boy, düz duruş, kollar aşağıda. Eli boyunda, yüzde veya ürünün üstünde olmaz.
 - Kombin stoktaki ZAEE ürünlerinden bilinçli seçilir; yoğun baskıya sade alt. Görünür başka marka logosu yok.
-- Zemin açık gri veya kırık beyaz, yumuşak ışık, hafif gölge. Yazı, fiyat, slogan yok. 1080x1920, altta ve üstte arayüz payı.
+- Zemin açık gri veya kırık beyaz, yumuşak ışık, hafif gölge. Fiyat, slogan yok; marka logosu ve ürün adı var (kullanıcı 27 Aralık'ta "bomboş, bize ait olduğu belli olsun" dedi). 1080x1920, altta ve üstte arayüz payı.
 - Sitedeki bazı tam boy fotoğraflarda baskı yazısı kırık; yazıyı yakın çekimle karşılaştır, düzgün kareyi kullan.
 - Puan: sadakat 25, retouch 20, kombin 20, kompozisyon 15, manken 10, ışık 10. 90 altı yayınlanmaz; baskı veya renk hatasında doğrudan ret.
 - OpenAI anahtarı yok; kullanıcı formu reddetti, tekrar isteme.
 
 ## Referans: C (`001-be-different-siyah/C.png`)
 Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer yüz altta, sağda tek yüzsüz manken. Sadece ürün ve kombin değişir; yerleşim, zemin, ışık, gölge, manken aynı kalır. Manken üstüne de yakın çekimden gelen net ürün giydirilir (`001-manken.py` içindeki `F2n`), böylece tam boy fotoğraf şart değil.
+
+**Bekleyen karar:** `yazili-1.png` (küçük logo, katalog) mi `yazili-2.png` (arkada büyük logo) mu? Kullanıcı seçene kadar YAYIN YOK, yeni ürün de üretme. `kayit.csv`'de `yazi secimi bekliyor` varsa görev bekler, kullanıcıya tek cümle hatırlatır.
 
 ## Her gün
 1. `kayit.csv`: son 30 günde çıkan ürünü alma, aynı kombin altını arka arkaya kullanma. Hesaptaki son gönderilere bak: n8n `yjwnZAR26Q0PenTx` (manual, webhook, body `ara: ["lofi"]`, yalnızca "Yalnızca Gönderiler" düğümünü oku). O gün bu görevden Reels çıktıysa bitir.
