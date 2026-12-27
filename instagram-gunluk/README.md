@@ -27,7 +27,7 @@ Krem ve soluk renkli kâğıt doku, beyaz kenarlı kesim, kalın dar Bricolage b
 
 ## Pinterest (kullanıcı, 27 Aralık 2026: "Her gün Instagram'dan sonra Pinterest'e de at")
 Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak hariç bütün sayfalar ayrı ayrı pin (ürün sayfaları ve kapanış). Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
-- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapanış ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört 984247762253750254; aksesuar 984247762253782496.
+- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapanış ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört (taşlı dahil) 984247762254046103; taşlı veya pullu hoodie, zip, eşofman 984247762254046104; Art Collection 984247762254046105; aksesuar 984247762253782496.
 - Görsel raw adresi, link ürün sayfası (kapanışta ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
 - idempotency_key `zaee-ig-NNN-<sayfa>`. Bir dakika sonra tek `list_pins` ile doğrula. Zaman aşımında aynı anahtarla gönder.
 
@@ -41,3 +41,4 @@ Instagram bağlantısı müziği yalnızca Reels'te kabul ediyor (fotoğraf ve k
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
 - 002, 27 Aralık 2026: https://www.instagram.com/p/DhdEqGmiiOq/
 - 002 Reels, 27 Aralık 2026 (Drift Skunk, Company Money): https://www.instagram.com/reel/DhdGjPmObWq/
+- 003, 27 Aralık 2026: https://www.instagram.com/p/DhdT-Zcinvs/
