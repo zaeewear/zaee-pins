@@ -72,3 +72,10 @@ Atlananlar: 48 MatchaStory (omuzda uc serit, Adidas), 50 S. Baskili Takim (Synaw
 Bakilacak: 53, 57, 59 adlarina gore riskli (Sp5der, Denim Tears, Synaworld); fotografa bakip karar ver. 56 ve 58 temiz gorunuyor.
 Pano: 52 sort icin ayri pano yok, pantolon panosu. 47 ceket mont panosu.
 52'de ayakkabi ve corap logolari kadraj disinda birakildi.
+
+## Pin aciklamasi dili (27 Aralik, 28 Aralik paylasimindan itibaren)
+Kaynak: pano duzeni sohbetinin ilettigi kullanici istegi; hafizadaki `pinterest-dili` notu ile ayni yonde. Yapay zeka gibi duran sade metin istemiyor.
+- 1-3 kisa cumle, sokak markasi gibi: once urune ozel bir vurus, sonra kisa bilgi. Arada en cok bir kucuk Ingilizce ifade.
+- Kullanma: "Renk: X. Siparis icin linke dokun", "... kombini. Detaylar icin linke dokun", "kombin ilhami".
+- Her pinde farkli cumle ve farkli kapanis; urun turu ve renk metinde gecsin; 3-5 hashtag. Emoji, fiyat, indirim, uydurma bilgi yok.
+- Basliklar degismez: "Urun, Renk | ZAEE". Yayinlanmis pinlere dokunulmaz.
