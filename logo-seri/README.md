@@ -47,6 +47,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 
 ## Elenenler
 `elenen/`: 02 ZAEECHO (çizgi poster), 03 ZAEERA (mimari harf). Kullanıcı beğenmedi, YAYINLANMAZ, benzeri yapılmaz.
+`07-zaeetown-cizim.jpg`: düz çizim graffiti, asit yeşili/pembe. Kullanıcı: "çocuk çizmiş gibi", "kaliteyi çok daha fazla arttır". YAYINLANMAZ. Düz dolgu, çizgi film konturu, çiğ neon zemin yok; olgun palet, gerçek malzeme, ışık, derinlik.
 
 ## Fikir sırası (öneri; bitince yenilerini ekle)
 2. ZAEEROSE: tram gül, old english yazı, pembe ve kırmızı
@@ -71,4 +72,4 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 Yok.
 
 ## Sonraki turda önce bak
-- 06 ve 07 pinleri 00:36 itibarıyla PinBridge tarafında hâlâ "publishing". get_pin ile bak; çıktıysa pinterest_id yaz, yeniden GÖNDERME; failed ise retry_pin ile bir kez.
+- 06 (a15513c9) "deferred / rate_limited": Pinterest hız sınırı, PinBridge kendisi yeniden dener. Yeniden GÖNDERME; çıkınca pinterest_id yaz.
