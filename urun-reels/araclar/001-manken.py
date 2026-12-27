@@ -21,7 +21,9 @@ def shirt(n,neck,hem,body,sag,drop,arc,sc):
     m=poly((H,W),[(0,H),(0,nk[0][1]-2)]+nk+[(W,nk[-1][1]-2),(W,H)])*np.clip((G(poly((H,W),[(0,0),(0,hem[0][1])]+hem+[(W,hem[-1][1]),(W,0)]),7*sc)-.52)*5*sc+.5,0,1)
     al=a*m; al=np.clip((G(al,1.2)-.45)/.45,0,1)
     g=rgb.mean(-1)
-    pr=np.clip((g-95)/60,0,1); near=cv2.dilate((g>85).astype('u1'),np.ones((9,9)))>0; dark=(cv2.erode((al>.95).astype('u1'),np.ones((9,9)))>0)&~near
+    pr=np.clip((g-95)/60,0,1); kk=int(17*sc)|1; th=cv2.morphologyEx(g,cv2.MORPH_TOPHAT,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(kk,kk)))
+    area=G(cv2.dilate(((g>125)&(al>.5)).astype('u1'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(45*sc)|1,)*2)).astype(np.float32),6*sc)
+    pr=np.maximum(pr,np.clip((th-11)/22,0,1)*area); near=cv2.dilate((g>85).astype('u1'),np.ones((9,9)))>0; near|=cv2.dilate((pr>.2).astype('u1'),np.ones((5,5)))>0; dark=(cv2.erode((al>.95).astype('u1'),np.ones((9,9)))>0)&~near
     # toz noktaları
     w=dark.astype(np.float32); s1=22*sc; low=G(g*w,s1)/np.maximum(G(w,s1),1e-3); big=G(g*w,170*sc)/np.maximum(G(w,170*sc),1e-3)
     det=g-low; det=np.where(dark,np.clip(det,-16,7),np.clip(det,-10,400)); det=np.where((al<.97)&(pr<.05),np.clip(det,-4,3),det)
@@ -108,7 +110,7 @@ def over(B,A,rgb,a):
 def aff(rgb,a,s,tx,ty,W,H):
     M=np.float32([[s,0,tx],[0,s,ty]]); return cv2.warpAffine(rgb.astype(np.float32),M,(W,H),flags=cv2.INTER_CUBIC),np.clip(cv2.warpAffine(a.astype(np.float32),M,(W,H),flags=cv2.INTER_LINEAR),0,1)
 def figure(sh,jn,front,crotch,cy,scale,hs,hy):
-    rgb,al,i=sh; H,W=al.shape; H2=H+60; pad=lambda q:np.pad(q,((0,H2-H),(0,0))+((0,0),)*(q.ndim-2))
+    rgb,al,i=sh; H,W=al.shape; H2=max(H+60,3500); pad=lambda q:np.pad(q,((0,H2-H),(0,0))+((0,0),)*(q.ndim-2))
     rgb,al=pad(rgb),pad(al); jr,ja,sk=jeans(jn,430 if front else 0); cx=i['c']
     jr2,ja2=aff(jr,ja,scale,cx-crotch[0]*scale,cy-crotch[1]*scale,W,H2)
     # kol ve bel üstünü gizle: yalnızca gömleğin kapattığı yerin altı görünsün
@@ -134,7 +136,7 @@ def job(k):
     if k=='on': o={'on':cr(sh_on())}
     if k=='ar': o={'ar':cr(sh_ar())}
     if k=='F': d=sh_dz(); o={'F1':figure(d,'gri',True,(520,480),2087,1.244,745,488),'F2':figure(d,'buz',True,(514,469),2087,1.265,745,488)}
-    if k=='F3': o={'F3':figure(sh_da(),'buzarka',False,(524,496),2070,1.254,775,420)}
+    if k=='F3': o={'F3':figure(sh_ar(),'buzarka',False,(524,496),2112,1.225,757,402)}
     for n,q in o.items(): q.save(N+'x_'+n+'.png',compress_level=1)
 if __name__=='__main__':
     from multiprocessing import Pool

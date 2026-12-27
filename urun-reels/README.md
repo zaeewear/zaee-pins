@@ -8,6 +8,7 @@ Kullanıcı onaylamadan yayın ve zamanlanmış görev YOK. Onaydan sonra her g�
 - Manken: yüzsüz, mat, tam boy, düz duruş, kollar aşağıda. Eli boyunda, yüzde veya ürünün üstünde olmaz.
 - Kombin stoktaki ZAEE ürünlerinden bilinçli seçilir; yoğun baskıya sade alt. Görünür başka marka logosu yok.
 - Zemin açık gri veya kırık beyaz, yumuşak ışık, hafif gölge. Yazı, fiyat, slogan yok. 1080x1920, altta ve üstte arayüz payı.
+- Sitedeki bazı tam boy fotoğraflarda baskı yazısı kırık; yazıyı yakın çekimle karşılaştır, düzgün kareyi kullan.
 - Puan: sadakat 25, retouch 20, kombin 20, kompozisyon 15, manken 10, ışık 10. 90 altı yayınlanmaz; baskı veya renk hatasında doğrudan ret.
 - OpenAI anahtarı yok; kullanıcı formu reddetti, tekrar isteme.
 
