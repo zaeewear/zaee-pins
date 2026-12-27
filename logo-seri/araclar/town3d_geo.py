@@ -11,14 +11,16 @@ G={'Z':[[(0,0),(11.8,-1.2),(10.4,4.2),(5.4,11),(12.2,10.2),(9.8,16.6),(-3.2,17.6
 'W':[[(-1.6,0),(3.2,-.8),(3.9,10),(5.8,3),(8.4,2.6),(9.6,9.6),(11.6,-1.6),(16.8,-3),(12,17),(8.4,17.5),(7,11),(5,18.6),(1.4,17.6)]],
 'N':[[(0,0),(4,-.8),(7.8,8.4),(8,-1.2),(12.8,-2.8),(11.2,17),(7.4,17.4),(3.8,9),(3.6,17),(-1,19.2)]]}
 def layer(ch,x,y,s,rot,sy=1.,soft=.010):
-    w,h=int((B[1]-B[0])*S),int((B[3]-B[2])*S);m=np.zeros((h*2,w*2),np.uint8);c,sn=np.cos(np.radians(rot)),np.sin(np.radians(rot));P=[]
+    w,h=int((B[1]-B[0])*S),int((B[3]-B[2])*S);m=np.zeros((h*2,w*2),np.uint8);c,sn=np.cos(np.radians(rot)),np.sin(np.radians(rot));P=[];RAW=[]
     for r in G[ch]:
-        q=np.array(r,float);q=(q-[5.5,8.2])*[s,-s*sy];q=np.c_[q[:,0]*c-q[:,1]*sn,q[:,0]*sn+q[:,1]*c]+[x,y];P.append(np.round(np.c_[(q[:,0]-B[0])*S*2,(B[3]-q[:,1])*S*2]*16).astype(np.int32))
-    cv2.fillPoly(m,P,255,shift=4,lineType=cv2.LINE_AA);m=cv2.GaussianBlur(m,(0,0),soft*2*S)>127
-    d=(edt(m)-edt(~m))/(2*S);return gf(d,1.)[::2,::2].astype('f4')
+        q=np.array(r,float);q=(q-[5.5,8.2])*[s,-s*sy];q=np.c_[q[:,0]*c-q[:,1]*sn,q[:,0]*sn+q[:,1]*c]+[x,y];RAW.append(q.copy());P.append(np.round(np.c_[(q[:,0]-B[0])*S*2,(B[3]-q[:,1])*S*2]*16).astype(np.int32))
+    PL.append([p.reshape(-1,2).tolist() for p in RAW]);cv2.fillPoly(m,P,255,shift=4,lineType=cv2.LINE_AA);m=cv2.GaussianBlur(m,(0,0),soft*2*S)>127
+    d=(edt(m)-edt(~m))/(2*S);return gf(d,.0045*2*S)[::2,::2].astype('f4')
+PL=[]
 out={}
 # harf, x, y, ölçek, açı, dikey, z
 L=[('Z',-1.33,.50,.088,7,1.30,.30),('A',-.55,.42,.089,-2,1.38,.40),('E',.27,.62,.086,5,1.28,.48),('e',1.10,.42,.088,-3,1.34,.30),
    ('T',-1.02,-1.50,.052,6,1.1,.30),('O',-.38,-1.43,.052,6,1.1,.36),('W',.28,-1.35,.052,6,1.1,.30),('N',1.08,-1.27,.052,6,1.1,.36)]
 for i,(c,x,y,s,r,sy,z) in enumerate(L):out[f'd{i}']=layer(c,x,y,s,r,sy,.010 if i<4 else .006);out[f'z{i}']=z
 np.savez('/tmp/claude-0/s/162512435947/scratchpad/town.npz',S=S,B=B,n=len(L),**out)
+import json;json.dump(PL,open('/tmp/claude-0/s/162512435947/scratchpad/town.json','w'))

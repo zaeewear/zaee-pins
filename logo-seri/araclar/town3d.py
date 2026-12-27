@@ -14,27 +14,30 @@ nt=candy.node_tree;vo=nt.nodes.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].de
 bp=nt.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.28;bp.inputs['Distance'].default_value=.004;nt.links.new(vo.outputs['Color'],bp.inputs['Height']);nt.links.new(bp.outputs[0],cp.inputs['Normal'])   # metalik pul
 black,_=mat('siyah',(.006,.005,.006),.22,0,**{'Coat Weight':.6,'Coat Roughness':.08})
 OB=[]
-def mesh(name,V,F,m):
-    me=bpy.data.meshes.new(name);F=np.asarray(F,np.int32);me.vertices.add(len(V));me.vertices.foreach_set('co',np.asarray(V,'f4').ravel());me.loops.add(F.size);me.loops.foreach_set('vertex_index',F.ravel())
-    me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,F.size,F.shape[1],dtype=np.int32));me.update(calc_edges=True);me.polygons.foreach_set('use_smooth',np.ones(len(F),bool));me.materials.append(m)
-    o=bpy.data.objects.new(name,me);sc.collection.objects.link(o);OB.append(o);return o
-def field(name,d,h,m,z0,side=0):
-    H,W=d.shape;ys,xs=np.where(d>-3/S);y0,y1,x0,x1=max(ys.min()-2,0),ys.max()+3,max(xs.min()-2,0),xs.max()+3;d=d[y0:y1,x0:x1];h=h[y0:y1,x0:x1];H,W=d.shape;ys,xs=np.mgrid[:H,:W]
-    gy,gx=np.gradient(d*S);n2=np.maximum(gx*gx+gy*gy,.25);e=np.where(d<0,np.clip(-d*S,0,2)/n2,0);X=b[0]+(xs+x0+.25+gx*e)/S;Y=b[3]-(ys+y0+.25+gy*e)/S
-    if side:h=np.where(d<0,h-side,h)
-    k=d>-1.45/S;q=k[:-1,:-1]&k[1:,:-1]&k[:-1,1:]&k[1:,1:];i=np.arange(H*W).reshape(H,W);F=np.stack([i[:-1,:-1][q],i[1:,:-1][q],i[1:,1:][q],i[:-1,1:][q]],1);u,inv=np.unique(F,return_inverse=True)
-    mesh(name,np.c_[X.ravel()[u],Y.ravel()[u],h.ravel()[u]+z0],inv.reshape(F.shape),m)
-def rnd(d,c,k,p=2.):return k*c*(1-(1-np.clip(d/c,0,1))**p)**(1/p)
+import json;from shapely.geometry import Polygon
+PL=json.load(open(SP+'town.json'))
+def poly(rs):
+    p=Polygon(rs[0]);
+    for q in rs[1:]:p=p.difference(Polygon(q))
+    return p.buffer(0)
+def solid(name,p,z0,h,bev,m,res=10):
+    """p sınırını dış kenar alan, yuvarlak pahlı katı"""
+    p=p.buffer(-bev-.008,quad_segs=24).buffer(.008,quad_segs=10).simplify(.0002)      # iç hattan dışa doğru pah: köşe kendini kesmez
+    c=bpy.data.curves.new(name,'CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=max(h/2-bev,0);c.bevel_depth=bev;c.bevel_resolution=res;c.offset=0
+    for g_ in getattr(p,'geoms',[p]):
+        for r_ in [g_.exterior,*g_.interiors]:
+            q=np.array(r_.coords)[:-1];s=c.splines.new('POLY');s.points.add(len(q)-1);s.points.foreach_set('co',np.c_[q,np.zeros(len(q)),np.ones(len(q))].astype('f4').ravel());s.use_cyclic_u=True;s.use_smooth=True
+    c.materials.append(m);o=bpy.data.objects.new(name,c);sc.collection.objects.link(o);o.location=(0,0,z0+h/2);OB.append(o);return o
 for i in range(int(g['n'])):
-    d=g[f'd{i}'];z=float(g[f'z{i}']);big=i<4;o=.052 if big else .022
-    # siyah gövde kalınlığı, krom çerçeve, lake yüz
+    p=poly(PL[i]);z=float(g[f'z{i}']);big=i<4
+    rd_=.016 if big else .009;p=p.buffer(-rd_).buffer(2*rd_,quad_segs=12).buffer(-rd_,quad_segs=12)            # köşe yumuşatma
     if big:
-        field('b',d+o+.030,rnd(d+o+.030,.02,1),black,z-.10,.34)
-        field('r',d+o,rnd(d+o,.036,1.0),chrome,z-.06,.10)
-        w=.004*np.sin(np.mgrid[:d.shape[0],:d.shape[1]][1]/S*7+i)
-        field('f',d-.004,gf(rnd(d-.004,.085,.95,1.7),.004*S)+w,candy,z-.035,.02)
+        solid('b',p.buffer(.088,quad_segs=16),z-.36,.34,.018,black)
+        solid('r',p.buffer(.056,quad_segs=16),z-.12,.17,.026,chrome,14)
+        solid('f',p.buffer(-.004),z-.06,.175,.050,candy,18)
     else:
-        field('b',d+.034,rnd(d+.034,.012,1),black,z-.05,.26);field('f',d,gf(rnd(d,.085,.75,2.),.004*S),chrome,z-.02,.04)
+        solid('b',p.buffer(.036,quad_segs=16),z-.26,.25,.010,black)
+        solid('f',p.buffer(.004,quad_segs=8),z-.06,.115,.036,chrome,18)
 # beton duvar: kalıp izi, delikler, sprey sisi
 TH,TW=3072,2048
 def nz(sc_,s,o=5):
@@ -78,4 +81,7 @@ cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.obj
 import mathutils;V=mathutils.Vector;loc=V((.35,-1.1,8.95));to=V((.03,-.40,.15));f=(to-loc).normalized();rt=f.cross(V((0,1,0))).normalized();up=rt.cross(f)
 co.matrix_world=mathutils.Matrix.Translation(loc)@mathutils.Matrix((rt,up,-f)).transposed().to_4x4()
 rd=sc.render;rd.engine='CYCLES';sc.cycles.samples=spp;sc.cycles.use_denoising=True;sc.cycles.max_bounces=6;rd.resolution_x=Wp;rd.resolution_y=Wp*3//2
-sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.6;rd.filepath=out;bpy.ops.render.render(write_still=True)
+sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.6;rd.filepath=out
+if len(sys.argv)>4:
+    a=[float(v) for v in sys.argv[4].split(',')];rd.use_border=True;rd.use_crop_to_border=True;rd.border_min_x,rd.border_max_x,rd.border_min_y,rd.border_max_y=a
+bpy.ops.render.render(write_still=True)
