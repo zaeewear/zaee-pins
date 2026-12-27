@@ -49,7 +49,6 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 `elenen/`: 02 ZAEECHO (çizgi poster), 03 ZAEERA (mimari harf). Kullanıcı beğenmedi, YAYINLANMAZ, benzeri yapılmaz.
 
 ## Fikir sırası (öneri; bitince yenilerini ekle)
-1. ZAEEARCHIVE: yıkanmış tişörtte çatlamış serigrafi, halkalı gezegen
 2. ZAEEROSE: tram gül, old english yazı, pembe ve kırmızı
 3. ZAEESTUDIO: kahve kumaşta buz mavisi iplikle kaligrafi nakış
 4. ZAEETOWN: graffiti throw-up, kalın kontur, blok gölge, nane ve mor
