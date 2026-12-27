@@ -3,7 +3,7 @@ import cv2,numpy as np,os
 from PIL import Image,ImageDraw,ImageFilter
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-N='/tmp/claude-0/s/897023815289/scratchpad/n/'
+N='n/'
 G=lambda a,s: cv2.GaussianBlur(a.astype(np.float32),(0,0),s)
 def load(n,k):
     im=np.asarray(Image.open(N+n+'.png')); a=im[...,3]

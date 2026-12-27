@@ -1,8 +1,8 @@
 import numpy as np,sys
 from PIL import Image,ImageDraw,ImageFilter
 from multiprocessing import Pool
-N='/tmp/claude-0/s/897023815289/scratchpad/n/'; Z=1.5; W,H=1620,2880
-I={k:Image.open(N+'x_'+k+'.png').convert('RGBA') for k in ['on','ar','F1','F2','F3']}
+N='n/'; Z=1.5; W,H=1620,2880
+import os; I={k:Image.open(N+'x_'+k+'.png').convert('RGBA') for k in ['on','ar','F1','F2','F3'] if os.path.exists(N+'x_'+k+'.png')}
 def bg(base,tint,hor,pool,vig):
     y,x=np.mgrid[0:H,0:W].astype(np.float32); u=x/W; v=y/H; e=1/(1+np.exp(-(v-hor)/.022))
     w=base+pool*np.exp(-(((u-.5)/.65)**2+((v-.38)/.42)**2)); f=base-3+pool*.8*np.exp(-(((u-.5)/.8)**2+((v-.93)/.16)**2))

@@ -1,0 +1,90 @@
+"""Beyaz zeminli hazır ön/arka çekimi olan ürünlerden büyük logolu Reels görseli.  python3 kur.py <kod> ...   -> k/<kod>.png
+U: on, ar = k/<ad>.png (cut.py çıktısı) + k/<ad>_3840.webp; V = ön yaka iç kenarı (soldan sağa, fotoğraf pikseli); jean = buz|gri; ac = siyahı açma üssü"""
+import sys,cv2,numpy as np
+from PIL import Image
+import m
+from m import G,P,poly,aff,over,head
+from scipy.ndimage import binary_fill_holes,gaussian_filter1d
+U={'002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
+   '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie')}
+def kes(n,ac,S=2.):
+    im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255
+    nw=(src.min(-1)<243)|(a>.5); lab=cv2.connectedComponentsWithStats(nw.astype('u1')); big=lab[1]==1+lab[2][1:,4].argmax()
+    f=binary_fill_holes(cv2.morphologyEx(big.astype('u1'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))))
+    # kolla gövde arası boşluk gerçek boşluksa açık kalsın
+    hole=f&(a<.2)&(src.min(-1)>250); l=cv2.connectedComponentsWithStats(hole.astype('u1')); f=f&~np.isin(l[1],[i for i in range(1,l[0]) if l[2][i,4]>1500])
+    f=cv2.erode(f.astype('u1'),np.ones((3,3))); al=np.clip((G(f,.9)-.25)/.6,0,1)
+    core=cv2.erode(f,np.ones((5,5))); w=G(core,2.); fill=np.dstack([G(src[...,i]*core,2.)/np.maximum(w,1e-3) for i in range(3)]); edge=((f>0)&(core==0))&(src.min(-1)>200)&(w>.02)
+    rgb=255*(np.clip(src/255,0,1)**ac)
+    h,wd=al.shape; sz=(int(wd*S),int(h*S)); rgb=cv2.resize(rgb,sz,interpolation=cv2.INTER_LANCZOS4); al=cv2.resize(al,sz,interpolation=cv2.INTER_CUBIC)
+    rgb=rgb+(rgb-np.dstack([G(rgb[...,i],1.5) for i in range(3)]))*.45
+    return np.clip(rgb,0,255),np.clip(al,0,1)
+def crop(rgb,a): return P(rgb,a).crop(Image.fromarray((a>.3).astype('u1')*255).getbbox())
+def jean_el(n):
+    z=np.load(f'k/j_{n}.npz'); r,a,s=[z[k].astype('f4') for k in 'ras']; H,W=a.shape
+    raw=binary_fill_holes(cv2.morphologyEx((s>.4).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25)))).astype('f4'); raw[430:]=0
+    hands=[]
+    for x0,x1 in ((0,362),(676,W)):
+        q=np.zeros_like(raw); q[:,x0:x1]=raw[:,x0:x1]; q[:200]=0; q=(cv2.morphologyEx(q.astype('u1'),cv2.MORPH_OPEN,np.ones((9,9)))); l=cv2.connectedComponentsWithStats(q); q=(l[1]==1+l[2][1:,4].argmax()).astype('u1')
+        t=r.mean(-1); c=cv2.erode(((s>.6)&(q>0)).astype('u1'),np.ones((7,7)))>0; base=t.copy(); base[~c]=0; w=G(c.astype('f4'),9); low=G(base,9)/np.maximum(w,1e-3); t=np.where(c,t,low)          # dövme parçaları ten tonuyla dolsun
+        ink=G((c).astype('f4'),1.5); t=t*ink+low*(1-ink); g=np.dstack([t,t*.992,t*.98]); ys,xs=np.where(q>0); hands.append((g,np.clip((G(cv2.erode(q,np.ones((3,3))),1.)-.2)/.6,0,1),(xs[ys<ys.min()+25].mean(),ys.min())))
+    # elin kapattığı kalça: kenarı doğru çizgiyle tamamla, dokuyu yandan yansıt
+    jr=r.copy(); ja=np.where(raw>.3,0,a); yb=476; NEW=r.copy(); M=np.zeros_like(a); Yb=np.arange(yb,yb+240)
+    dl=cv2.dilate((raw>.1).astype('u1'),np.ones((19,19)))
+    for side in (0,1):
+        ed=np.array([np.where(a[y]>.5)[0][0 if side==0 else -1] for y in Yb]); ed=gaussian_filter1d(ed.astype('f4'),6); sl=np.polyfit(Yb[:90],ed[:90],1)[0]
+        yt=236; q=np.where((a[yt]>.5)&(raw[yt]<.5)&(np.abs(np.arange(W)-515)<260))[0]; xt=q[0] if side==0 else q[-1]; e0=ed[0]
+        ys=np.arange(175,yb); t=np.clip((yb-ys)/(yb-yt),0,1.3); E=e0+(-sl*(yb-yt))*0+ (xt-e0)*t   # kenar: bacaktan bele düz
+        w=150; new=np.zeros((len(ys),w,3),'f4')
+        for i,y in enumerate(ys):
+            yy=min(2*yb-y,yb+239); x0=ed[yy-yb]; X=(x0+np.arange(w)*(1 if side==0 else -1)).astype('f4'); new[i]=cv2.remap(r,X[None],np.full((1,w),yy,'f4'),cv2.INTER_LINEAR)[0]
+        ms=[]; gs=[]
+        for i,y in enumerate(ys):
+            X=np.round(E[i]+np.arange(w)*(1 if side==0 else -1)).astype(int); inn=np.where(dl[y,X]>0)[0]; m0=inn.max()+1 if len(inn) else 0
+            ms.append(m0); gs.append(r[y,X[m0:m0+30]].mean(0)/np.maximum(new[i,m0:m0+30].mean(0),1) if 0<m0<w-30 else np.ones(3)*np.nan)
+        gs=np.array(gs); ok=~np.isnan(gs[:,0]); gs=np.stack([gaussian_filter1d(np.interp(np.arange(len(ys)),np.where(ok)[0],gs[ok,c]),14,mode='nearest') for c in range(3)],1); fade=np.clip((yb-ys)/70.,0,1)[:,None]; gs=1+(gs-1)*fade
+        for i,y in enumerate(ys):
+            X=np.round(E[i]+np.arange(w)*(1 if side==0 else -1)).astype(int); NEW[y,X]=new[i]*gs[i]
+            if ms[i]: M[y,X[:ms[i]]]=1
+            elif y>300: M[y,X[:max(0,int((yb-y)*1.6))]]=np.clip((yb-y)/40.,0,1)
+            ja[y,X]=1
+            if side==0: ja[y,:X[0]]=0
+            else: ja[y,X[0]+1:]=0
+    M=np.maximum(M*(dl>0),G(cv2.dilate(M,np.ones((13,13))),9)); jr=NEW*M[...,None]+r*(1-M[...,None])
+    # satır satır kazanç titremesini gider
+    ja[:178]=0; ja=np.where(np.arange(H)[:,None]<466,np.clip((G(ja,1.0)-.3)/.55,0,1),ja)
+    return jr,ja,hands
+def figur(u,S=2.):
+    rgb,al=kes(u['on'],u['ac'],S); H0,W0=al.shape; ys,xs=np.where(al>.5); mid=np.median(np.array([p for p in u['V']][len(u['V'])//2]))
+    cx=u['V'][len(u['V'])//2][0]*S; col=np.where(al[:,int(cx)-20*2:int(cx)+40].min(1)>.5)[0]; hem=col.max()
+    row=al[hem-30]>.5; l=int(cx); 
+    while row[l]: l-=1
+    r=int(cx)
+    while row[r]: r+=1
+    k=(r-l)/492.; H=int(hem+1320*k); pad=lambda q:np.pad(q,((0,H-H0),(0,0))+((0,0),)*(q.ndim-2)) if H>H0 else q[:H]
+    rgb,al=pad(rgb),pad(al); jr,ja,hands=jean_el(u['jean']); c0=515 if u['jean']=='buz' else 521
+    jr,ja=aff(jr,ja,k,cx-c0*k,hem-214*k,W0,H); ja[:hem-20]=0
+    sd=G(np.roll(al,int(18*k),0),12*k)*.6; jr=jr*(1-sd[...,None]); B,A=jr,ja
+    for j,(g,ha,(wx,wy)) in enumerate(hands):
+        side=al[:, :l-8] if j==0 else al[:, r+8:]; o=0 if j==0 else r+8; yy=np.where((side>.5).sum(1)>8)[0].max(); xx=np.where(side[yy-int(26*k)]>.5)[0]+o; sx=(xx.min()+xx.max())/2; w=xx.max()-xx.min()
+        hs=k*.86; ang=np.deg2rad((9,-9)[j]); R=np.float32([[np.cos(ang)*hs,-np.sin(ang)*hs,0],[np.sin(ang)*hs,np.cos(ang)*hs,0]]); p=np.array([wx,wy+22]); R[:,2]=np.array([sx,yy-14*k])-R[:,:2]@p
+        g2=cv2.warpAffine(g.astype('f4'),R,(W0,H),flags=cv2.INTER_CUBIC); h2=np.clip(cv2.warpAffine(ha.astype('f4'),R,(W0,H)),0,1); h2[:yy-int(40*k)]=0
+        g2=g2*(1-.45*G(np.roll(al,int(10*k),0),9*k)[...,None]); B,A=over(B,A,g2,h2)
+    B,A=over(B,A,rgb,al); V=[(x*S,y*S) for x,y in u['V']]; hz=500*k; hr,ha=head(True); s=hz/760; vy=max(y for _,y in V); hr,ha=aff(hr,ha,s,cx-hz/2,vy+62*k-hz*.965,W0,H)
+    mk=poly((H,W0),[(0,0),(0,V[0][1])]+V+[(W0,V[-1][1]),(W0,0)],1.); cs=G(np.roll(mk,-int(10*k),0),9*k); sh=G(ha*mk,14*k)*.45*mk; B=B*(1-sh[...,None]); B,A=over(B,A,hr*(.55+.45*cs[...,None]),ha*mk)
+    return crop(B,A)
+def yap(no):
+    import y,d; u=U[no]; Z=d.Z
+    d.I.update({'on':crop(*kes(u['on'],u['ac'])),'ar':crop(*kes(u['ar'],u['ac'])),'F2':figur(u)})
+    B=d.bg(222,(3,1,-4),.79,13,9); y.logo(B,64,232,952); h=lambda k,w:w*d.I[k].height/d.I[k].width; w=404; gap=48; t=500+max(0,(970-h('ar',w)-h('on',w)-gap)/2)
+    d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); d.put(B,'F2',794,300,h=1160,fig=True)
+    y.yaz(B,64,1540,u['ad'],y.F('i',30,100,600)); y.yaz(B,1016,1540,y.SITE,y.F('i',27,100,400),y.SOFT,'rs'); B.convert('RGB').save(f'k/{no}.png',compress_level=3); print(no,h('ar',w),h('on',w),t)
+if __name__=='__main__':
+    from multiprocessing import Pool
+    with Pool(2) as p: p.map(yap,sys.argv[1:])
+    S=Image.new('RGB',(1640,1440))
+    for i,k in enumerate(sys.argv[1:3]): S.paste(Image.open(f'k/{k}.png').resize((810,1440),3),(i*830,0))
+    S.save('k/son.png')
+    b=Image.new('RGB',(1900,1400))
+    for i,k in enumerate(sys.argv[1:3]): b.paste(Image.open(f'k/{k}.png').crop((780,380,1620,1620)).resize((945,1395),3),(i*950,0))
+    b.save('k/yakin.png')

@@ -1,6 +1,6 @@
 """python3 reel.py gorsel.png cikti.mp4 : 10 sn, tek hafif yakınlaşma, müzik üçüncü değişken (muzik.py çıktısı)"""
 import cv2,numpy as np,subprocess,sys,math
-im=cv2.imread(sys.argv[1]); h,w=im.shape[:2]; F=300; z1=1.055
+im=cv2.imread(sys.argv[1]); h,w=im.shape[:2]; F=300; z1=1.035
 p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i',sys.argv[3],'-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','44100','-t','10','-c:v','libx264','-preset','medium','-crf','15','-maxrate','18M','-bufsize','30M','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','128k','-movflags','+faststart',sys.argv[2]],stdin=subprocess.PIPE)
 cx,cy=.5,.48; b=cv2.GaussianBlur(im,(0,0),.55)
 for i in range(F):
