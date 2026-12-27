@@ -1,6 +1,6 @@
 # ZAEE logo serisi
 
-Gece 00:00-08:00 yarım saatte 1, gündüz 2 saatte 1 özgün logo (İstanbul), doğrudan Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
+Gece 00:00-08:00 yarım saatte 2 (ayrı görsel, ayrı pin), gündüz 2 saatte 1 özgün logo (İstanbul), doğrudan Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
 Fikir: isimler ZAEE'den türer; çoğunda ZAEE'nin son E'si yeni kelimeyi başlatır (ZAEECLIPSE = ZAE + ECLIPSE).
 
 ## Kurallar
