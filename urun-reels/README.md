@@ -16,6 +16,8 @@ Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 09:00, 13:00, 19
 ## Referans: C (`001-be-different-siyah/C.png`)
 Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer yüz altta, sağda tek yüzsüz manken. Sadece ürün ve kombin değişir; yerleşim, zemin, ışık, gölge, manken aynı kalır. Manken üstüne de yakın çekimden gelen net ürün giydirilir (`001-manken.py` içindeki `F2n`), böylece tam boy fotoğraf şart değil.
 
+**27 Aralık akşamı:** günün kalan 2 Reels'i (002, 003) bu akşam çıkar (kullanıcı: "bugün paylaşılacakların hepsini bu akşam paylaşalım, bana başka şey sorma, sürekli devam et"). Kullanıcıya soru sorma; karar ver, sonucu yaz.
+
 **Seçilen (kullanıcı, 27 Aralık 2026): büyük logolu, `yazili-2.png`** (`araclar/001-yazili.py` içindeki `Y2`): ZAEE logosu arkada boydan boya, manken önünde (boyun logodaki E'ler arasındaki boşluğu kapatır), altta ürün adı ve site adresi. Her üründe aynı düzen; açık renkli üründe okunurluğa bak. Günde 3: 09:00, 13:00, 19:00 (kullanıcı, 27 Aralık 2026).
 
 ## Her gün
