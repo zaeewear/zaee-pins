@@ -1,0 +1,24 @@
+{
+ "not": "Kullanıcı, 27 Aralık 2026: mont ve kazaklara geçelim. Günlük 14 posterin en çok 5'i önce buradan, bu sırayla. Yayınlanan veya planlananı atla.",
+ "gunluk_en_cok": 5,
+ "idempotency_key": [
+  "zaee-t4-205-2",
+  "zaee-t4-040-2",
+  "zaee-t5-491-4",
+  "zaee-t5-509-1",
+  "zaee-t5-430-1",
+  "zaee-t4-122-5",
+  "zaee-t4-205-1",
+  "zaee-t4-040-3",
+  "zaee-t5-491-3",
+  "zaee-t5-346-1",
+  "zaee-t5-444-1",
+  "zaee-t4-122-4",
+  "zaee-t4-205-3",
+  "zaee-t4-040-1",
+  "zaee-t5-491-1",
+  "zaee-t4-122-3",
+  "zaee-t5-491-2",
+  "zaee-t4-122-2"
+ ]
+}
