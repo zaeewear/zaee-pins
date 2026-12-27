@@ -73,12 +73,14 @@ Bakilacak: 53, 57, 59 adlarina gore riskli (Sp5der, Denim Tears, Synaworld); fot
 Pano: 52 sort icin ayri pano yok, pantolon panosu. 47 ceket mont panosu.
 52'de ayakkabi ve corap logolari kadraj disinda birakildi.
 
-## Pin aciklamasi dili (27 Aralik, 28 Aralik paylasimindan itibaren)
-Kaynak: pano duzeni sohbetinin ilettigi kullanici istegi; hafizadaki `pinterest-dili` notu ile ayni yonde. Yapay zeka gibi duran sade metin istemiyor.
-- 1-3 kisa cumle, sokak markasi gibi: once urune ozel bir vurus, sonra kisa bilgi. Arada en cok bir kucuk Ingilizce ifade.
-- Kullanma: "Renk: X. Siparis icin linke dokun", "... kombini. Detaylar icin linke dokun", "kombin ilhami".
-- Her pinde farkli cumle ve farkli kapanis; urun turu ve renk metinde gecsin; 3-5 hashtag. Emoji, fiyat, indirim, uydurma bilgi yok.
-- Basliklar degismez: "Urun, Renk | ZAEE". Yayinlanmis pinlere dokunulmaz.
+## Pin aciklamasi dili (27 Aralik aksami yenilendi, 28 Aralik paylasimindan itibaren)
+Kaynak: hafizadaki `pinterest-dili` notu (kullanicinin marka kilavuzu); pano duzeni sohbeti de iletti. Onceki "kisa vurus + Ingilizce kapanis" kalibi BIRAKILDI.
+- Urunun gercek kesimini, dokusunu, grafigini, tasini, rengini anlat; gorsele bakip yaz. 1-2 dogal cumle.
+- Ton: genc, premium, ozguvenli, minimal, tasarim odakli. Ana dil Turkce; Ingilizce yalniz urun adi, moda terimi, koleksiyon adi.
+- Yok: zorlama sokak jargonu, slogan, edebi anlatim, anahtar kelime doldurma, tekrar eden kalip, dogrulanmamis bilgi, emoji, fiyat, indirim.
+- 3-4 ilgili etiket. Ornek: "Yildizin tamami tas kapli, zemin bordo orgu. #zaee #taslibere #beanie #bordo"
+- Baslik "Urun, Renk | ZAEE" kalir. Cift kontrolu baslikla degil link ya da gorsel adresiyle yapilir (basliklar degismis olabilir).
+- Planli bere pinlerinin metinlerini pano duzeni sohbeti yeniledi, tekrar dokunma.
 
 ## Star Premium Beanie, gunde 1 ek pin (ONAY BEKLIYOR)
 Baska bir sohbet iletti: 28 Aralik'tan itibaren 20 pine EK gunde 1 bere. Kullanici bu sohbette onaylamadan yayinlanmaz; satirlar `onay-bekliyor`. Onay gelirse csv sirasiyla gunde 1 renk, pano 984247762253782496, gorev metnine de eklenir. Betik `araclar/bere.py`.
