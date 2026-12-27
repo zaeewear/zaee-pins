@@ -1,6 +1,6 @@
 # ZAEE logo serisi
 
-Gece 00:00-08:00 yarım saatte 2 (ayrı görsel, ayrı pin), gündüz 2 saatte 1 özgün logo (İstanbul), doğrudan Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
+Gece 00:00-08:00 yapabildiğin kadar özgün logo üret (her görselde tek tasarım), kullanıcının onayladıkları gündüz Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
 Fikir: isimler ZAEE'den türer; çoğunda ZAEE'nin son E'si yeni kelimeyi başlatır (ZAEECLIPSE = ZAE + ECLIPSE).
 
 ## Kurallar
@@ -74,7 +74,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 ## Pin hızı (28 Aralık 2026, Pano düzeni sohbetinin aktardığına göre kullanıcı: "yavaş yavaş sırayla, spam yemeyelim")
 - Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
 - Aynı turdaki iki pin arasında en az 10 dakika (ikincisi create_schedule ile). Kuyruk açılınca birikenleri toplu atma.
-- 28 Aralık gecesi (08:00'e kadar) YENİ PİN GÖNDERİLMEZ: Kampanya kolajları sohbeti, kullanıcının "bu akşam durduralım, yarın gün içinde devam" dediğini aktardı. Tasarımlar yapılıp "Hazır bekleyen"e yazılır; gündüz kuyruk boşsa teker teker, aralıklı çıkar. Kullanıcı bu sohbette başka söylerse o geçerli.
+- ONAYSIZ PİN YOK (kullanıcı, 28 Aralık 01:00): "sabaha kadar yapabildiğin kadar logoyu yap, ben sabah ona göre onay verdiklerimi atarsın". Gece yalnız üretim; yalnız kullanıcının bu sohbette onayladıkları gündüz teker teker çıkar.
 - rate_limited olan pin yeniden gönderilmez.
 
 ## Sonraki turda önce bak
