@@ -21,6 +21,9 @@ def gonderiler(url):
     if not m:
         sys.exit("HATA: Instagram sayfasında gönderi verisi yok: " + url)
     c = json.loads(json.loads(m.group(1)))
+    tek = (c.get("gql_data") or {}).get("shortcode_media")  # tek gönderi sayfası
+    if tek:
+        return [tek]
     c = c.get("context", c)
     liste = c.get("graphql_media") or ([c["media"]] if c.get("media") else [])
     return [g.get("shortcode_media", g) for g in liste]
@@ -29,7 +32,7 @@ def gonderiler(url):
 def fotograflar(m):
     alt = m.get("edge_sidecar_to_children", {}).get("edges") or [{"node": m}]
     return [(i, k["node"]) for i, k in enumerate(alt, 1)
-            if k["node"]["__typename"] == "GraphImage"]
+            if not k["node"].get("is_video")]
 
 
 def yeni():
