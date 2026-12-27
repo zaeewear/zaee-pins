@@ -82,3 +82,4 @@ Kaynak: pano duzeni sohbetinin ilettigi kullanici istegi; hafizadaki `pinterest-
 
 ## Star Premium Beanie, gunde 1 ek pin (ONAY BEKLIYOR)
 Baska bir sohbet iletti: 28 Aralik'tan itibaren 20 pine EK gunde 1 bere. Kullanici bu sohbette onaylamadan yayinlanmaz; satirlar `onay-bekliyor`. Onay gelirse csv sirasiyla gunde 1 renk, pano 984247762253782496, gorev metnine de eklenir. Betik `araclar/bere.py`.
+Guncelleme (27 Aralik 20:16): kullanici magaza fotograflari sohbetinde "bu aksam bu berelerin hepsini paylasalim" yazdi (kayittan dogrulandi). 6 renk PinBridge'de planli (`planlandi`): 21:42 Lacivert, 22:02 Pembe, 22:22 Pembe 02, 22:42 Siyah / Tasli, 23:02 Tasli, 23:22 Vintage Lacivert. Bordo ve Siyah izin kontrolunde reddedildi, planlanmadi; kullanici onayi bekleniyor. Gunluk ek bere gorev metnine EKLENMEDI, o da onay bekliyor.
