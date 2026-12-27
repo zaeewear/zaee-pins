@@ -69,7 +69,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 20. ZAEEDEN: nakış yılan ve elma
 
 ## Hazır bekleyen
-Yok.
+- 07 ZAEETOWN `pin/07-zaeetown.jpg` (yeni 3D sürüm, idempotency_key "zaee-logo-07b"). Başlık: "ZAEETOWN, 3D Graffiti Lettering | ZAEE". Açıklama: "Vişne kırmızısı lake yüzeyli, krom çerçeveli keskin graffiti harfler. Son E'nin alt kolu oka dönüşüyor, altta parlak krom TOWN yazısı ve beton duvar var. #zaee #graffiti #lettering #streetwear" 
 
 ## Pin hızı (28 Aralık 2026, Pano düzeni sohbetinin aktardığına göre kullanıcı: "yavaş yavaş sırayla, spam yemeyelim")
 - Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
