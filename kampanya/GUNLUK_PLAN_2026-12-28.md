@@ -22,3 +22,5 @@ Kaydirmali istegi tahmindir (3 gonderi, 5-8 sayfa). Kuyrukta 52 pin var: geri ce
 Kampanya payi: csv sirasindan 5 kolaj + Bordo bere.
 
 Sonraki gunler (katalog bildirdi): London+Rib 14 pin 29 Aralik 00:15-06:30, Star 12 pin 30 Aralik gecesi, Signature 12 pin 31 Aralik gecesi.
+KUYRUK KURALI (01:04): kuyruktaki pinler SILINMEZ/geri cekilmez (kullanici: "su an aktif olanlar paylassin"; katalog sohbetinde "Silme"). Kuyruktan cikan her pin sahibinin payindan duser. Payini kuyrukla asan olursa fazlasi digerlerinin payindan ayni oranla dusulur; 65 asilmaz. 08:41'de 28 Aralik'ta cikan + hala bekleyen sayilir, kalan yer bolunup sohbetlere ve kullaniciya yazilir. Hepsi cikarsa 14+52=66: o gun baska pin yok.
+Katalog: aksam pini = 9 eksi cikan/kuyruktaki Bite (8 ise 1 pin).
