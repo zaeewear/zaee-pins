@@ -6,11 +6,22 @@ import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
 U={'002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
-   '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie')}
-def kes(n,ac,S=2.):
+   '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie'),
+   '004':dict(on='sk_on',ar='sk_ar',jean='buz',ac=0.8,V=[(444,421),(493,479),(545,527),(563,533),(581,527),(630,479),(680,421)],ad='Sakura Nakışlı Double Zip Hoodie'),
+   '005':dict(on='af_on',golge=True,ar='af_ar',jean='gri',ac=0.97,V=[(405,341),(440,392),(487,440),(503,454),(517,479),(524,481),(532,479),(546,454),(565,434),(608,392),(647,345)],ad='Angel Pullu Oversize Zip Hoodie'),
+   '006':dict(on='ns_on',ar='ns_ar',jean='buz',ac=0.8,V=[(403,341),(449,392),(499,442),(564,494),(575,498),(587,494),(650,442),(704,392),(750,341)],ad='NMT CLTIVE Oversize Zip Hoodie'),
+   '007':dict(on='as_on',golge=True,ar='as_ar',jean='gri',ac=0.8,V=[(480,439),(538,502),(585,545),(631,592),(653,626),(662,631),(672,626),(693,592),(740,545),(786,502),(844,439)],ad='Angel Pullu Oversize Zip Hoodie'),
+   '008':dict(on='df_on',ar='df_ar',jean='buz',ac=0.97,V=[(417,376),(464,438),(514,494),(528,502),(543,494),(592,438),(639,376)],ad='Desert Soul Double Zip Hoodie'),
+   '009':dict(on='nf_on',ar='nf_ar',jean='gri',ac=0.97,V=[(405,356),(463,400),(522,455),(531,458),(540,455),(601,400),(665,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
+   '010':dict(on='kz_on',golge=True,dx=-11,ar='kz_ar',jean='gri',ac=0.8,V=[(572,349),(581,407),(616,456),(650,475),(683,479),(728,473),(773,438),(792,390),(790,349)],ad='Yıldız Desenli Oversize Triko Kazak'),
+   '011':dict(on='gm_on',dx=-11,ar='gm_ar',jean='buz',ac=0.95,V=[(412,225),(415,313),(441,336),(479,345),(511,347),(554,340),(588,325),(607,310),(606,225)],ad='Ekose Oversize Gömlek'),
+   '012':dict(on='rg_on',dx=-11,ar='rg_ar',jean='gri',ac=1.0,V=[(507,424),(512,450),(529,481),(560,512),(607,523),(653,515),(693,484),(708,450),(710,424)],ad='Script Raglan Uzun Kollu Tişört')}
+def kes(n,ac,S=2.,golge=False):
     im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255
     nw=(src.min(-1)<243)|(a>.5); lab=cv2.connectedComponentsWithStats(nw.astype('u1')); big=lab[1]==1+lab[2][1:,4].argmax()
     f=binary_fill_holes(cv2.morphologyEx(big.astype('u1'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))))
+    if golge:   # beyaz işlemesi olmayan üründe etek altındaki açık gölge şeridini at
+        acik=((src.min(-1)>120)|~f).astype('u1'); l=cv2.connectedComponents(acik)[1]; g=(f&(l!=l[0,0])).astype('u1'); c=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((1,31)))*(abs(np.arange(g.shape[1])-g.shape[1]/2)<g.shape[1]*.05); f=f&((g>0)|(c>0)); f=cv2.morphologyEx(f.astype('u1'),cv2.MORPH_OPEN,np.ones((5,5)))>0
     # kolla gövde arası boşluk gerçek boşluksa açık kalsın
     hole=f&(a<.2)&(src.min(-1)>250); l=cv2.connectedComponentsWithStats(hole.astype('u1')); f=f&~np.isin(l[1],[i for i in range(1,l[0]) if l[2][i,4]>1500])
     f=cv2.erode(f.astype('u1'),np.ones((3,3))); al=np.clip((G(f,.9)-.25)/.6,0,1)
@@ -55,13 +66,13 @@ def jean_el(n):
     ja[:178]=0; ja=np.where(np.arange(H)[:,None]<466,np.clip((G(ja,1.0)-.3)/.55,0,1),ja)
     return jr,ja,hands
 def figur(u,S=2.):
-    rgb,al=kes(u['on'],u['ac'],S); H0,W0=al.shape; ys,xs=np.where(al>.5); mid=np.median(np.array([p for p in u['V']][len(u['V'])//2]))
+    rgb,al=kes(u['on'],u['ac'],S,u.get('golge',False)); H0,W0=al.shape; ys,xs=np.where(al>.5); mid=np.median(np.array([p for p in u['V']][len(u['V'])//2]))
     cx=u['V'][len(u['V'])//2][0]*S; col=np.where(al[:,int(cx)-20*2:int(cx)+40].min(1)>.5)[0]; hem=col.max()
     row=al[hem-30]>.5; l=int(cx); 
     while row[l]: l-=1
     r=int(cx)
     while row[r]: r+=1
-    k=(r-l)/492.; H=int(hem+1320*k); pad=lambda q:np.pad(q,((0,H-H0),(0,0))+((0,0),)*(q.ndim-2)) if H>H0 else q[:H]
+    k=(r-l)/492.; U_=max(0,int(500*k*.965-max(y for _,y in u['V'])*S-62*k+12)); rgb=np.pad(rgb,((U_,0),(0,0),(0,0))); al=np.pad(al,((U_,0),(0,0))); hem+=U_; H0+=U_; H=int(hem+1320*k); pad=lambda q:np.pad(q,((0,H-H0),(0,0))+((0,0),)*(q.ndim-2)) if H>H0 else q[:H]
     rgb,al=pad(rgb),pad(al); jr,ja,hands=jean_el(u['jean']); c0=515 if u['jean']=='buz' else 521
     jr,ja=aff(jr,ja,k,cx-c0*k,hem-214*k,W0,H); ja[:hem-20]=0
     sd=G(np.roll(al,int(18*k),0),12*k)*.6; jr=jr*(1-sd[...,None]); B,A=jr,ja
@@ -70,14 +81,14 @@ def figur(u,S=2.):
         hs=k*.86; ang=np.deg2rad((9,-9)[j]); R=np.float32([[np.cos(ang)*hs,-np.sin(ang)*hs,0],[np.sin(ang)*hs,np.cos(ang)*hs,0]]); p=np.array([wx,wy+22]); R[:,2]=np.array([sx,yy-14*k])-R[:,:2]@p
         g2=cv2.warpAffine(g.astype('f4'),R,(W0,H),flags=cv2.INTER_CUBIC); h2=np.clip(cv2.warpAffine(ha.astype('f4'),R,(W0,H)),0,1); h2[:yy-int(40*k)]=0
         g2=g2*(1-.45*G(np.roll(al,int(10*k),0),9*k)[...,None]); B,A=over(B,A,g2,h2)
-    B,A=over(B,A,rgb,al); V=[(x*S,y*S) for x,y in u['V']]; hz=500*k; hr,ha=head(True); s=hz/760; vy=max(y for _,y in V); hr,ha=aff(hr,ha,s,cx-hz/2,vy+62*k-hz*.965,W0,H)
+    B,A=over(B,A,rgb,al); V=[(x*S,y*S+U_) for x,y in u['V']]; hz=500*k; hr,ha=head(True); s=hz/760; vy=max(y for _,y in V); hr,ha=aff(hr,ha,s,cx-hz/2,vy+62*k-hz*.965,W0,H)
     mk=poly((H,W0),[(0,0),(0,V[0][1])]+V+[(W0,V[-1][1]),(W0,0)],1.); cs=G(np.roll(mk,-int(10*k),0),9*k); sh=G(ha*mk,14*k)*.45*mk; B=B*(1-sh[...,None]); B,A=over(B,A,hr*(.55+.45*cs[...,None]),ha*mk)
     return crop(B,A)
 def yap(no):
     import y,d; u=U[no]; Z=d.Z
-    d.I.update({'on':crop(*kes(u['on'],u['ac'])),'ar':crop(*kes(u['ar'],u['ac'])),'F2':figur(u)})
+    d.I.update({'on':crop(*kes(u['on'],u['ac'],golge=u.get('golge',False))),'ar':crop(*kes(u['ar'],u['ac'],golge=u.get('golge',False))),'F2':figur(u)})
     B=d.bg(222,(3,1,-4),.79,13,9); y.logo(B,64,232,952); h=lambda k,w:w*d.I[k].height/d.I[k].width; w=404; gap=48; t=500+max(0,(970-h('ar',w)-h('on',w)-gap)/2)
-    d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); d.put(B,'F2',794,300,h=1160,fig=True)
+    d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); d.put(B,'F2',794+u.get('dx',0),300,h=1160,fig=True)
     y.yaz(B,64,1540,u['ad'],y.F('i',30,100,600)); y.yaz(B,1016,1540,y.SITE,y.F('i',27,100,400),y.SOFT,'rs'); B.convert('RGB').save(f'k/{no}.png',compress_level=3); print(no,h('ar',w),h('on',w),t)
 if __name__=='__main__':
     from multiprocessing import Pool
