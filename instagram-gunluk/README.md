@@ -1,6 +1,6 @@
 # zaeeculture günlük kaydırmalı
 
-**Güncel düzen (kullanıcı, 27 Aralık 2026): aynı konseptte günde 3 kaydırmalı (13:00, 16:00, 19:00). Kapak hariç çıkan bütün sayfalar, kapanış dahil, Pinterest'e de gider.**
+**Güncel düzen (kullanıcı, 27 Aralık 2026): aynı konseptte günde 3 kaydırmalı (13:00, 16:00, 19:00). Kapak ve kapanış dahil bütün sayfalar Pinterest'e de gider (kullanıcı aynı gün düzeltti: "Kapağını da eklemen lazım").**
 
 Kullanıcının isteği (27 Aralık 2026): her gün 19:00'da (İstanbul) zaeeculture Instagram hesabında 5-8 sayfalık, 1080x1350 özgün bir kaydırmalı. İlk tasarım (001) onaylandı; sonrakiler onay beklemeden çıkar. "Durdur" derse biter.
 
@@ -26,8 +26,8 @@ Krem ve soluk renkli kâğıt doku, beyaz kenarlı kesim, kalın dar Bricolage b
 8. `kayit.csv` güncelle, commit, push. Performans: n8n `wDFEnKj22oba5nyN` (salt okunur, beğeni ve yorum; erişim ve kaydetme için Facebook bağlantısında instagram_manage_insights izni eksik).
 
 ## Pinterest (kullanıcı, 27 Aralık 2026: "Her gün Instagram'dan sonra Pinterest'e de at")
-Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak hariç bütün sayfalar ayrı ayrı pin (ürün sayfaları ve kapanış). Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
-- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapanış ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört (taşlı dahil) 984247762254046103; taşlı veya pullu hoodie, zip, eşofman 984247762254046104; Art Collection 984247762254046105; aksesuar 984247762253782496.
+Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: bütün sayfalar ayrı ayrı pin (kapak, ürün sayfaları, kapanış). Kapağın "kaydır" yazısı ve oku olmayan hali `kapak-pin.jpg` olarak kaydedilip pinlenir. Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
+- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapak ve kapanış ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört (taşlı dahil) 984247762254046103; taşlı veya pullu hoodie, zip, eşofman 984247762254046104; Art Collection 984247762254046105; aksesuar 984247762253782496.
 - Görsel raw adresi, link ürün sayfası (kapanışta ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
 - idempotency_key `zaee-ig-NNN-<sayfa>`. Bir dakika sonra tek `list_pins` ile doğrula. Zaman aşımında aynı anahtarla gönder.
 
