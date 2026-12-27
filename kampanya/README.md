@@ -48,7 +48,7 @@ Kullanici 26 Aralik gecesi: birkac gun yazmayacak, soru sorulmasin, is her aksam
 
 ## 29 Aralik seti (27 Aralik sabahi hazirlandi)
 22 gorsel `hazir`: Fitilli Atlet (3), Puffer Mont (2), Kapusonlu Puffer (2), From The Future (4), Sunset Valley (3), Keten Gomlek (8). Aksam basina 20: son 2 gomlek 30 Aralik'a kalir.
-Keten gomlek icin ayri pano yok, tisort panosuna (984247762253750254) konur.
+Keten gomlek icin ayri pano yok, ZAEESTUDIO panosuna (984247762253750254) konur. 27 Aralik: diger panolar akşam gorevinin metnindeki yeni listeye gore (tisort 984247762254046103, tasli 984247762254046104, Art Collection 984247762254046105).
 Atlananlar: 20-24, 26, 31 (HRD / HRDSTNWYRK / HRS yazisi, baska bir markaya benziyor; 26 ve 31 yalniz adindan), 25 ("1989" ve OFF yazisi, Off-White diline benziyor), 28 One Piece (anime), 30 Look Around (gogusteki yildiz 1984 Olimpiyat amblemine benziyor).
 
 ## HRD duzeltmesi ve 18 yeni gorsel (27 Aralik)
@@ -63,3 +63,5 @@ Yayin sirasi `kayit.csv` satir sirasidir, aksam basina 20.
 Tek betik: `araclar/seri31.py <sira>-<renk>` (scipy gerekir). 34 Sandstorm kum firtinasi, 35 Cherry puantiye, 36 HS Basic sade blok, 37 Taslı Kopekli tas noktali gotik yazi, 39 Stillgood cift serit ve elips, 40 Keep Ready kolej kemeri, 41 Quiet Place otel kapi askisi, 42 98 catlak rakam.
 Atlananlar: 38 (sirtindaki nal deseni Chrome Hearts logosuna cok benziyor), 43 (NFL armasi ve Raiders / Giants / Chiefs adlari).
 u40/m/00 maskesinde duvar golgesi elle silindi.
+
+Durum `gonderildi`: PinBridge kabul etti ama yayin dogrulanmadi. list_pins ile bak; `published` ise `yayinlandi` yap, yeniden gonderme.
