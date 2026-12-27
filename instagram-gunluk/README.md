@@ -33,3 +33,4 @@ Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak har
 
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
+- 002, 27 Aralık 2026: https://www.instagram.com/p/DhdEqGmiiOq/
