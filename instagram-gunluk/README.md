@@ -22,5 +22,11 @@ Krem ve soluk renkli kâğıt doku, beyaz kenarlı kesim, kalın dar Bricolage b
 7. n8n `sGClwXljBRyilAiq` (manual, webhook, body: publish true, image_urls, caption). Durumu get_execution ile izle. Hata ya da belirsizlikte yeniden göndermeden önce `KaW07cMi6zVVe90b` ile hesaptaki son gönderilere bak, çift paylaşım yapma.
 8. `kayit.csv` güncelle, commit, push. Performans: n8n `wDFEnKj22oba5nyN` (salt okunur, beğeni ve yorum; erişim ve kaydetme için Facebook bağlantısında instagram_manage_insights izni eksik).
 
+## Pinterest (kullanıcı, 27 Aralık 2026: "Her gün Instagram'dan sonra Pinterest'e de at")
+Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak + her ürün sayfası ayrı pin (kapanış sayfası pinlenmez). Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
+- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapak ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört 984247762253750254; aksesuar 984247762253782496.
+- Görsel raw adresi, link ürün sayfası (kapakta konuya uygun kategori, yoksa ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
+- idempotency_key `zaee-ig-NNN-<sayfa>`. Bir dakika sonra tek `list_pins` ile doğrula. Zaman aşımında aynı anahtarla gönder.
+
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
