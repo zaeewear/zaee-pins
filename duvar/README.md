@@ -30,7 +30,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 2 | Nakışlı hoodie ve eşofman | ham beton, bant | hazır: nakisli-02.jpg |
 | 3 | Denim | beton atölye zemini, kraft kalıp kâğıdı, güneş | hazır: denim-03.jpg |
 | 4 | Bereler ve aksesuar | yağmurlu vitrin camı, siluet kesim çıkartmalar, cam kalemi yazı | hazır: bere-04.jpg |
-| 5 | Triko ve kazak | eski ahşap kesim masası, yün yumakları, pencere ışığı | |
+| 5 | Triko ve kazak | ahşap masa, açık dergi, yün yumakları, sabah ışığı | hazır: triko-05.jpg |
 | 6 | Zip hoodie | gece, siyah metal dolap kapağı, telefon flaşı | |
 | 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | |
 | 8 | Kışlık eşofman | buğulu cam, kış günü | |
@@ -50,3 +50,4 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 Ürün görsellerini bulmak: `python3 web/ara.py liste.png <ürün adresleri>` numaralı görsel listesi verir ve `J.json`'a ekler. `('g:ad',0)` ise `gorseller/ad.png` kartındaki temiz ürünü alır.
 Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir seçim listesi ver.
 Yarı saydam veya karanlık sahnede ürünlere `light_linking` ile ayrı ışık ver (`04-bere.py`); yoksa ürünler loş kalıyor.
+`grade.py eski.png yeni.jpg .82`: üçüncü sayı 1'den küçükse gölgeleri açar. Yazı tipleri: Instrument Serif, Anton, Bebas Neue, Space Mono, Special Elite, Caveat, Caveat Brush, Jost.

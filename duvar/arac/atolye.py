@@ -306,15 +306,15 @@ def floorcon(a=(.30,.29,.27),b_=(.16,.155,.148),gloss=.45):
     v2=N.new('ShaderNodeTexVoronoi');v2.inputs['Scale'].default_value=16;v2.inputs['Randomness'].default_value=1;nt.links.new(ad.outputs[0],v2.inputs['Vector']);sp=ramp(nt,v2.outputs['Distance'],.045,.055,1,0);q=mixc(nt,sp,q,(.52,.51,.48))
     nt.links.new(q,b.inputs['Base Color']);nt.links.new(ramp(nt,noisen(nt,3,9,1,1,.65),.35,.65,gloss,.8),b.inputs['Roughness'])
     bumps(nt,b,[(noisen(nt,6,6),.35,.006),(noisen(nt,300,4),.22,.0008),(cr,.8,.002)]);return m
-def photo(fn,slug,i,w,h,box_=None,border=0,cap=None,ink=(20,22,30),bot=0,capy=None,size=70,fade=.06):
+def photo(fn,slug,i,w,h,box_=None,border=0,cap=None,ink=(20,22,30),bot=0,capy=None,size=70,fade=.06,font=None,paper=(243,241,235)):
     # baskı fotoğraf: w,h piksel; border beyaz kenar; bot alt boşluk (polaroid)
     a=get(slug,i) if isinstance(slug,str) else slug
     W_,H_=a.size
     if box_:a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)))
     iw,ih=w-2*border,h-2*border-bot;s=max(iw/a.width,ih/a.height);a=a.resize((int(a.width*s+1),int(a.height*s+1)),Image.LANCZOS);x=(a.width-iw)//2;y=(a.height-ih)//2;a=a.crop((x,y,x+iw,y+ih))
-    q=np.array(a).astype('f4');q=q*(1-fade)+fade*np.array([140,128,116]);im=Image.new('RGB',(w,h),(243,241,235));im.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(border,border))
+    q=np.array(a).astype('f4');q=q*(1-fade)+fade*np.array([140,128,116]);im=Image.new('RGB',(w,h),paper);im.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(border,border))
     if cap:
-        l=Image.new('L',(w,h),0);ImageDraw.Draw(l).text((w//2,capy or h-bot//2-border//2),cap,font=F('Caveat.ttf',size,650),fill=238,anchor='mm');l=l.rotate(random.uniform(-2.5,2.5),Image.BICUBIC,center=(w//2,capy or h-bot//2));im.paste(ink,(0,0),l)
+        l=Image.new('L',(w,h),0);ImageDraw.Draw(l).text((w//2,capy or h-bot//2-border//2),cap,font=F(font,size) if font else F('Caveat.ttf',size,650),fill=238,anchor='mm');l=l.rotate((0 if font else random.uniform(-2.5,2.5)),Image.BICUBIC,center=(w//2,capy or h-bot//2));im.paste(ink,(0,0),l)
     im.save(f'tex/{fn}.png')
 def sheet3(n,x,y,w,h,rot=0,z=.0006,curl=(0,0,0,0),wave=.0012,rough=.5,alpha=False,fold=None,creases=0,sp=.4,coat=0,thick=.0003,nx=70,ny=70,base=False):
     # serbest duran kâğıt/fotoğraf; curl: sol üst, sağ üst, sol alt, sağ alt köşe kalkması (m)
@@ -382,3 +382,50 @@ def glassmat(dust=.02,rough=0.):
     m=bpy.data.materials.new('cam');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;N.clear();out=N.new('ShaderNodeOutputMaterial');t=N.new('ShaderNodeBsdfTransparent');g=N.new('ShaderNodeBsdfGlossy');g.inputs['Roughness'].default_value=rough
     f=N.new('ShaderNodeFresnel');f.inputs[0].default_value=1.75;a=N.new('ShaderNodeMixShader');nt.links.new(f.outputs[0],a.inputs[0]);nt.links.new(t.outputs[0],a.inputs[1]);nt.links.new(g.outputs[0],a.inputs[2])
     d=N.new('ShaderNodeBsdfDiffuse');d.inputs[0].default_value=(.8,.82,.85,1);b=N.new('ShaderNodeMixShader');n=ramp(nt,noisen(nt,2.2,10,1,.5,.7),.42,.8,0,dust*3);nt.links.new(n,b.inputs[0]);nt.links.new(a.outputs[0],b.inputs[1]);nt.links.new(d.outputs[0],b.inputs[2]);nt.links.new(b.outputs[0],out.inputs[0]);return m
+
+def yarn(x,y,r,col,z0=0,th=.0017,tail=None,seed=1):
+    rr=random.Random(seed);m,nt,b=mat('yun');b.inputs['Roughness'].default_value=.95;b.inputs['Sheen Weight'].default_value=.5;b.inputs['Sheen Roughness'].default_value=.4;b.inputs['Specular IOR Level'].default_value=.1
+    f=noisen(nt,900,3);nt.links.new(mixc(nt,ramp(nt,f,.3,.7,0,1),tuple(c*.62 for c in col),tuple(min(1,c*1.2) for c in col)),b.inputs['Base Color'])
+    w=nt.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=170;w.inputs['Distortion'].default_value=2;c=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(c.outputs['Object'],w.inputs['Vector']);bumps(nt,b,[(w.outputs[0],.7,.0012),(f,.6,.0010)])
+    P=[]
+    for k in range(9):
+        ax=Vector((rr.gauss(0,1),rr.gauss(0,1),rr.gauss(0,1))).normalized();e1=ax.orthogonal().normalized();e2=ax.cross(e1);n=26
+        for j in range(n):
+            off=(j/(n-1)-.5)*1.25*rr.uniform(.9,1.05);R1=r*(.95+.006*k)
+            for s in range(30):
+                a=2*math.pi*s/30;o=off+.05*(s/30);P.append((e1*math.cos(a)+e2*math.sin(a))*math.cos(o)*R1+ax*math.sin(o)*R1)
+    cu=bpy.data.curves.new('y','CURVE');cu.dimensions='3D';cu.bevel_depth=th;cu.bevel_resolution=2;sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+    for p,q in zip(sp.points,P):p.co=(q.x+x,q.y+y,q.z*.94+r*.94+z0,1)
+    cu.materials.append(m);sc.collection.objects.link(bpy.data.objects.new('y',cu))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r*.93,location=(x,y,r*.94+z0));bpy.context.object.data.materials.append(m)
+    if tail:strand([(a,b_,c_+th) for a,b_,c_ in tail],th,m)
+    return m
+def lathe(P,x,y,z,m,seg=96):
+    v=[];f=[]
+    for r,h in P:
+        for k in range(seg):a=2*math.pi*k/seg;v.append((x+r*math.cos(a),y+r*math.sin(a),z+h))
+    for i in range(len(P)-1):
+        for k in range(seg):q=(k+1)%seg;f.append((i*seg+k,i*seg+q,(i+1)*seg+q,(i+1)*seg+k))
+    return obj('lathe',v,f,m)
+def planks(z=0,w=.145,y0=-1.3,y1=.74,c1=(.30,.17,.085),c2=(.13,.065,.03),rough=.5,x0=-1.6,x1=1.6):
+    y=y0
+    while y<y1:
+        m,nt,b=mat('tahta');s=R(.75,1.2);g_=noisen(nt,16,8,.09,1.6,.62);k=noisen(nt,3,4,.25,2.4);q=mixc(nt,ramp(nt,g_,.3,.7,0,1),tuple(c*s for c in c1),tuple(c*s for c in c2));q=mixc(nt,ramp(nt,k,.45,.75,0,.6),q,tuple(c*s*.6 for c in c2))
+        fg=noisen(nt,150,6,.03,1.3,.7);q=mixc(nt,ramp(nt,fg,.42,.66,0,.65),q,tuple(c*s*.45 for c in c2));sc_=ramp(nt,noisen(nt,70,3,.02,1),.68,.74,0,.35);q=mixc(nt,sc_,q,(.42,.30,.19));nt.links.new(q,b.inputs['Base Color']);nt.links.new(ramp(nt,noisen(nt,5,8),.35,.7,rough,rough+.25),b.inputs['Roughness']);bumps(nt,b,[(g_,.35,.0012),(fg,.3,.0006),(sc_,.4,.0006)])
+        ox,oy=R(-40,40),R(-40,40);o=box(x0+ox,x1+ox,y+oy,y+w-.0018+oy,z-.035,z-R(0,.0012),m,.0018);o.location=(-ox,-oy,0);y+=w
+def leaves(d,n=70,cx=0,cy=0,sx_=.6,sy_=.5,h=1.7,size=.07):
+    d=Vector(d).normalized();k=h/-d.z;m=simple('yaprak',(0,0,0),1)
+    for _ in range(n):
+        x=cx+R(-sx_,sx_)-d.x*k;y=cy+R(-sy_,sy_)-d.y*k;a=R(0,6.3);s=size*R(.6,1.4);v=[(x+math.cos(a)*s*p-math.sin(a)*s*q,y+math.sin(a)*s*p+math.cos(a)*s*q,h+R(-.25,.25)) for p,q in((-1,0),(-.4,.32),(.3,.28),(1,0),(.3,-.28),(-.4,-.32))]
+        o=obj('yap',v,[(0,1,2,3,4,5)],m,smooth=False)
+        for q in('camera','diffuse','glossy','transmission'):setattr(o,'visible_'+q,False)
+def knit(n,x,y,w,h,rot,z,seed,thick=.004,wavy=.006):
+    # örgü parçası: gerçek yakın çekim dokusu, kalın ve yumuşak kenarlı
+    m,nt,b=pmat(n,.95,True,.08);b.inputs['Sheen Weight'].default_value=.35;t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+n+'.png');bumps(nt,b,[(t.outputs[0],.9,.0025)]);o=seed*7.3
+    e=grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+BASE[-1](x+px,y+py)+wavy*(1+noise.noise(Vector((px*14+o,py*14,0))))+.0025*noise.noise(Vector((px*50+o,py*50,2)))-.6*wavy*max(0,(max(abs(u-.5),abs(t-.5))*2-.86)/.14),m,80,80);q=e.modifiers.new('s','SOLIDIFY');q.thickness=thick;q.offset=1
+def knittex(fn,slug,i,b_,w=800,h=900):
+    a=get(slug,i);W_,H_=a.size;a=a.crop((int(b_[0]*W_),int(b_[1]*H_),int(b_[2]*W_),int(b_[3]*H_)));s=max(w/a.width,h/a.height);a=a.resize((int(a.width*s)+1,int(a.height*s)+1),Image.LANCZOS).crop((0,0,w,h))
+    r=np.random.default_rng(w+i);al=np.zeros((h,w),np.float32);yy,xx=np.mgrid[:h,:w]
+    e1=8+5*np.abs(np.sin(yy[:,0]*math.pi/17))+cv2.GaussianBlur(np.cumsum(r.normal(0,.8,h)).astype('f4')[None],(0,0),9)[0]*.4;e2=8+5*np.abs(np.sin(xx[0]*math.pi/15))+cv2.GaussianBlur(np.cumsum(r.normal(0,.8,w)).astype('f4')[None],(0,0),9)[0]*.4
+    e1-=e1.min()-3;e2-=e2.min()-3;al=((xx>e1[:,None])&(xx<w-e1[::-1,None])&(yy>e2[None])&(yy<h-e2[None,::-1])).astype(np.uint8)*255
+    Image.fromarray(np.dstack([np.array(a),al])).save(f'tex/{fn}.png')

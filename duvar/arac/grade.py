@@ -1,5 +1,6 @@
 import sys,numpy as np,cv2
 a=cv2.imread(sys.argv[1]).astype('f4')/255;h,w=a.shape[:2]
+a=a**float(sys.argv[3] if len(sys.argv)>3 else 1)  # 1'den küçük: gölgeleri açar
 x=np.clip((a-.045)/.90,0,1);x=x*.55+(x*x*(3-2*x))*.45
 yy,xx=np.mgrid[:h,:w];r=((xx/w-.42)**2+(yy/h-.45)**2)/.5;x*=(1-.20*r)[...,None]
 b=cv2.GaussianBlur(np.clip(x-.8,0,1),(0,0),14);x=x+b*.25
