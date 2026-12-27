@@ -15,7 +15,7 @@ Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 21:00 (İstanbul
 ## Referans: C (`001-be-different-siyah/C.png`)
 Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer yüz altta, sağda tek yüzsüz manken. Sadece ürün ve kombin değişir; yerleşim, zemin, ışık, gölge, manken aynı kalır. Manken üstüne de yakın çekimden gelen net ürün giydirilir (`001-manken.py` içindeki `F2n`), böylece tam boy fotoğraf şart değil.
 
-**Bekleyen karar:** `yazili-1.png` (küçük logo, katalog) mi `yazili-2.png` (arkada büyük logo) mu? Kullanıcı seçene kadar YAYIN YOK, yeni ürün de üretme. `kayit.csv`'de `yazi secimi bekliyor` varsa görev bekler, kullanıcıya tek cümle hatırlatır.
+**Seçilen (kullanıcı, 27 Aralık 2026): büyük logolu, `yazili-2.png`** (`araclar/001-yazili.py` içindeki `Y2`): ZAEE logosu arkada boydan boya, manken önünde (boyun logodaki E'ler arasındaki boşluğu kapatır), altta ürün adı ve site adresi. Her üründe aynı düzen; açık renkli üründe okunurluğa bak. Günlük adet ve saat henüz konuşulmadı; kullanıcı söyleyene kadar günde 1, 21:00.
 
 ## Her gün
 1. `kayit.csv`: son 30 günde çıkan ürünü alma, aynı kombin altını arka arkaya kullanma. Hesaptaki son gönderilere bak: n8n `yjwnZAR26Q0PenTx` (manual, webhook, body `ara: ["lofi"]`, yalnızca "Yalnızca Gönderiler" düğümünü oku). O gün bu görevden Reels çıktıysa bitir.
@@ -26,3 +26,4 @@ Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer y
 6. Açıklama: bir kısa doğal cümle, 3-5 hashtag, her gün farklı. Fiyat, mağaza stoğu ve uydurma bilgi yok.
 7. 21:00'de, hemen öncesinde `stok.py <ürün ve kombin linki>`; ana ürün tükendiyse paylaşma. Yayın: n8n `Ep1SJEwG6eDhBRJi` (manual, webhook, body: publish true, video_url, caption). publish true değilse yalnızca taslak dener. Hata veya belirsizlikte önce hesaba bak, çift paylaşma.
 8. `kayit.csv` ve push; kullanıcıya görsel ve link, 2-4 satır.
+9. Pinterest (kullanıcı: "Pinterest'e de eklemeyi unutma"): Instagram linki doğrulandıktan sonra aynı mp4 `upload_asset` (video, 10 MB altı), `create_pin`: hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5, ürüne uygun pano (tişört 984247762253750254, hoodie ve zip 984247762253757338, kazak ve mont 984247762253771720, pantolon 984247762253790846, eşofman 984247762253762109), ürün linki, kapak = görselin raw adresi, idempotency_key `reels-<media_id>`. Fiyat yok. Sonra n8n tablosu ngGQX2g5B7erXKF5'e (projectId cqXJCquYSIPMkXL8) `paylasildi` satırı ekle; Reels pin görevi aynı videoyu ikinci kez atmasın.
