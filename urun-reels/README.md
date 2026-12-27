@@ -43,3 +43,6 @@ Kaynak: pano düzeni oturumunun ilettiği marka kılavuzu ve hafızadaki `pinter
 Pano düzeni oturumunun ilettiği kullanıcı isteği: "yavaş yavaş sırayla yapsınlar, spam falan yemeyelim". Pin atmadan önce bir kez list_pins (status deferred, sonra queued) bak; bekleyen varsa doğrudan atma, create_schedule ile en az 10 dakika aralıklı boş bir saate koy. rate_limited olan pini yeniden gönderme, PinBridge kendisi dener. Spam uyarısı veya silinmiş pin görürsen dur, kullanıcıya yaz. Instagram paylaşımını bu bekletmez.
 Pano (kullanıcının 27 Aralık pano düzeni; görev metnindeki Accessories kuralının yerine geçer): günlük tek bere pini ZAEE Beanies 984247762254046171 panosuna gider, Accessories'e değil. Tişört 984247762254046103, taşlı hoodie/zip/eşofman 984247762254046104, Art Collection 984247762254046105.
 Not: 27 Aralık'ta Signature Premium Beanie'nin 10'dan fazla renk pini çıktı; yeni bereden önce list_pins ile çıkan renklere bak, gerekirse başka bere modeline geç.
+
+## 28 Aralık Pinterest payı: 1 pin
+Hesapta o gün en çok 65 pin (kullanıcı isteği, kampanya sohbeti iletti; tablo: dal claude/brave-shannon-l0w0uh, kampanya/GUNLUK_PLAN_2026-12-28.md). Yalnız 13:00 Reels'inin pini atılır. 09:00 ve 19:00 Reels pinleri ile bere sonraki günlere kalır, kayit.csv'de "pin bekliyor" yaz. Instagram'da üç Reels aynen çıkar. Aynı sohbetten yeni sayı gelirse ona uy.
