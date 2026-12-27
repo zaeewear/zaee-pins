@@ -58,3 +58,8 @@ Yeni `hazir`: 20 Migrants (2), 21 HRDSTNWYRK (2), 22 HRDSTQG (3), 24 Sarmasik (1
 Yayin sirasi `kayit.csv` satir sirasidir, aksam basina 20.
 
 22 HRDSTQG (3 renk) kullanicinin istegiyle siradan cikarildi (27 Aralik): gogus baskisinda kufur var. Gorseller klasorde duruyor, kullanici isterse `hazir` yapilir.
+
+## 34-42 arasi, 20 gorsel (27 Aralik'ta hazirlandi)
+Tek betik: `araclar/seri31.py <sira>-<renk>` (scipy gerekir). 34 Sandstorm kum firtinasi, 35 Cherry puantiye, 36 HS Basic sade blok, 37 Taslı Kopekli tas noktali gotik yazi, 39 Stillgood cift serit ve elips, 40 Keep Ready kolej kemeri, 41 Quiet Place otel kapi askisi, 42 98 catlak rakam.
+Atlananlar: 38 (sirtindaki nal deseni Chrome Hearts logosuna cok benziyor), 43 (NFL armasi ve Raiders / Giants / Chiefs adlari).
+u40/m/00 maskesinde duvar golgesi elle silindi.
