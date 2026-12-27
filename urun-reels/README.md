@@ -1,5 +1,6 @@
-# Günlük ürün Reels'i (@zaeestudio)
-Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 21:00 (İstanbul), günde bir ürün, ayrıca onay sorulmaz. "Durdur" derse biter. zaeeculture kaydırmalı görevine dokunma.
+# Günlük ürün Reels'i (@zaeestudio ve @zaeeculture)
+**Her Reels iki hesapta aynı anda çıkar** (kullanıcı, 27 Aralık 2026: "zaeeculture'de de yayınlamak lazım, ikisini aynı anda yap"). Pinterest'e bir kez.
+Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 09:00, 13:00, 19:00 (İstanbul), her seferinde bir ürün, ayrıca onay sorulmaz. "Durdur" derse biter. zaeeculture kaydırmalı görevine dokunma.
 
 ## Kalıcı görsel standardı (kullanıcı, 27 Aralık 2026)
 - İlk numune (`numune.png`, poz veren model ve kamuflaj) reddedildi.
@@ -15,15 +16,15 @@ Kullanıcı 27 Aralık 2026'da C tasarımını seçti. Her gün 21:00 (İstanbul
 ## Referans: C (`001-be-different-siyah/C.png`)
 Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer yüz altta, sağda tek yüzsüz manken. Sadece ürün ve kombin değişir; yerleşim, zemin, ışık, gölge, manken aynı kalır. Manken üstüne de yakın çekimden gelen net ürün giydirilir (`001-manken.py` içindeki `F2n`), böylece tam boy fotoğraf şart değil.
 
-**Seçilen (kullanıcı, 27 Aralık 2026): büyük logolu, `yazili-2.png`** (`araclar/001-yazili.py` içindeki `Y2`): ZAEE logosu arkada boydan boya, manken önünde (boyun logodaki E'ler arasındaki boşluğu kapatır), altta ürün adı ve site adresi. Her üründe aynı düzen; açık renkli üründe okunurluğa bak. Günlük adet ve saat henüz konuşulmadı; kullanıcı söyleyene kadar günde 1, 21:00.
+**Seçilen (kullanıcı, 27 Aralık 2026): büyük logolu, `yazili-2.png`** (`araclar/001-yazili.py` içindeki `Y2`): ZAEE logosu arkada boydan boya, manken önünde (boyun logodaki E'ler arasındaki boşluğu kapatır), altta ürün adı ve site adresi. Her üründe aynı düzen; açık renkli üründe okunurluğa bak. Günde 3: 09:00, 13:00, 19:00 (kullanıcı, 27 Aralık 2026).
 
 ## Her gün
-1. `kayit.csv`: son 30 günde çıkan ürünü alma, aynı kombin altını arka arkaya kullanma. Hesaptaki son gönderilere bak: n8n `yjwnZAR26Q0PenTx` (manual, webhook, body `ara: ["lofi"]`, yalnızca "Yalnızca Gönderiler" düğümünü oku). O gün bu görevden Reels çıktıysa bitir.
+1. `kayit.csv`: son 30 günde çıkan ürünü alma, aynı kombin altını arka arkaya kullanma. Hesaptaki son gönderilere bak: n8n `yjwnZAR26Q0PenTx` (manual, webhook, body `ara: ["lofi"]`, yalnızca "Yalnızca Gönderiler" düğümünü oku). O saatin Reels'i çıktıysa bitir. Aynı gün üç farklı ürün ve kategori.
 2. Ürün: `products.xml` ve ürün sayfası; ön siparişte olmayan, en az 3 bedeni stokta, net ön ve arka fotoğrafı olan, başka marka, kulüp, sanatçı, karakter veya film logosu taşımayan ürün.
 3. Görsel: araçlar `araclar/` (yollar ve elle çizilmiş noktalar 001'e özel, her ürün için yeniden çıkar). Tam boyda bak, baskıyı kaynak fotoğrafla karşılaştır, puanla. 90 altı veya baskı/renk hatası varsa başka ürüne geç; olmuyorsa o gün paylaşma ve kullanıcıya yaz.
 4. Müzik: Instagram şarkı listesi KULLANILMAZ (marka paylaşımında ticari kullanıma açık olduğu doğrulanamadı; kullanıcı kuralı yalnızca lisanslı müzik). `muzik.py <ürün no> x.wav` tamamen sentez, bize ait altyapı üretir. Kullanıcı lisanslı müzik verirse o kullanılır.
 5. `reel.py gorsel.png reel.mp4 x.wav`: 10 sn, 1080x1920. İlk ve son kareye bak. `NNN-konu/` altına push et, commit numaralı raw adresin aynı bayt olduğunu doğrula.
 6. Açıklama: bir kısa doğal cümle, 3-5 hashtag, her gün farklı. Fiyat, mağaza stoğu ve uydurma bilgi yok.
-7. 21:00'de, hemen öncesinde `stok.py <ürün ve kombin linki>`; ana ürün tükendiyse paylaşma. Yayın: n8n `Ep1SJEwG6eDhBRJi` (manual, webhook, body: publish true, video_url, caption). publish true değilse yalnızca taslak dener. Hata veya belirsizlikte önce hesaba bak, çift paylaşma.
+7. Saatinde, hemen öncesinde `stok.py <ürün ve kombin linki>`; ana ürün tükendiyse paylaşma. Yayın: n8n `Ep1SJEwG6eDhBRJi` (manual, webhook, body: publish true, hesaplar ["zaeestudio","zaeeculture"], video_url, caption; iki taslak da hazır olmadan hiçbiri yayınlanmaz). publish true değilse yalnızca taslak dener. Hata veya belirsizlikte önce iki hesaba da bak (zaeeculture: n8n `KaW07cMi6zVVe90b`), yalnızca eksik olana gönder.
 8. `kayit.csv` ve push; kullanıcıya görsel ve link, 2-4 satır.
 9. Pinterest (kullanıcı: "Pinterest'e de eklemeyi unutma"): Instagram linki doğrulandıktan sonra aynı mp4 `upload_asset` (video, 10 MB altı), `create_pin`: hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5, ürüne uygun pano (tişört 984247762253750254, hoodie ve zip 984247762253757338, kazak ve mont 984247762253771720, pantolon 984247762253790846, eşofman 984247762253762109), ürün linki, kapak = görselin raw adresi, idempotency_key `reels-<media_id>`. Fiyat yok. Sonra n8n tablosu ngGQX2g5B7erXKF5'e (projectId cqXJCquYSIPMkXL8) `paylasildi` satırı ekle; Reels pin görevi aynı videoyu ikinci kez atmasın.
