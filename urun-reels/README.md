@@ -38,3 +38,6 @@ Kaynak: pano düzeni oturumunun ilettiği marka kılavuzu ve hafızadaki `pinter
 - İngilizce yalnız ürün adı, moda terimi, koleksiyon adı. Slogan, zorlama jargon, edebi anlatım, doğrulanmamış bilgi, tekrar eden kalıp yok.
 - Örnek: "Star Taşlı Beanie, Bordo | ZAEE" / "Yıldızın tamamı taş kaplı, zemin bordo örgü."
 - Bekleyen pinlerin başlıkları değişti: çift kontrolünü başlıkla değil görsel adresi veya ürün linkiyle yap.
+
+## Pinterest hızı (27 Aralık 2026 gecesi)
+Pano düzeni oturumunun ilettiği kullanıcı isteği: "yavaş yavaş sırayla yapsınlar, spam falan yemeyelim". Pin atmadan önce bir kez list_pins (status deferred, sonra queued) bak; bekleyen varsa doğrudan atma, create_schedule ile en az 10 dakika aralıklı boş bir saate koy. rate_limited olan pini yeniden gönderme, PinBridge kendisi dener. Spam uyarısı veya silinmiş pin görürsen dur, kullanıcıya yaz. Instagram paylaşımını bu bekletmez.
