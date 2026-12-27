@@ -74,6 +74,7 @@ Yok.
 ## Pin hızı (28 Aralık 2026, Pano düzeni sohbetinin aktardığına göre kullanıcı: "yavaş yavaş sırayla, spam yemeyelim")
 - Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
 - Aynı turdaki iki pin arasında en az 10 dakika (ikincisi create_schedule ile). Kuyruk açılınca birikenleri toplu atma.
+- 28 Aralık gecesi (08:00'e kadar) YENİ PİN GÖNDERİLMEZ: Kampanya kolajları sohbeti, kullanıcının "bu akşam durduralım, yarın gün içinde devam" dediğini aktardı. Tasarımlar yapılıp "Hazır bekleyen"e yazılır; gündüz kuyruk boşsa teker teker, aralıklı çıkar. Kullanıcı bu sohbette başka söylerse o geçerli.
 - rate_limited olan pin yeniden gönderilmez.
 
 ## Sonraki turda önce bak
