@@ -83,7 +83,8 @@ Kaynak: hafizadaki `pinterest-dili` notu (kullanicinin marka kilavuzu); pano duz
 - Planli bere pinlerinin metinlerini pano duzeni sohbeti yeniledi, tekrar dokunma.
 
 ## Star Premium Beanie, gunde 1 ek pin (ONAY BEKLIYOR)
-Baska bir sohbet iletti: 28 Aralik'tan itibaren 20 pine EK gunde 1 bere. Kullanici bu sohbette onaylamadan yayinlanmaz; satirlar `onay-bekliyor`. Onay gelirse csv sirasiyla gunde 1 renk, pano 984247762253782496, gorev metnine de eklenir. Betik `araclar/bere.py`.
+Betik `araclar/bere.py`. Gunluk ek bere onayli (asagidaki guncellemelere bak).
 Guncelleme (27 Aralik 20:16): kullanici magaza fotograflari sohbetinde "bu aksam bu berelerin hepsini paylasalim" yazdi (kayittan dogrulandi). 6 renk PinBridge'de planli (`planlandi`): 21:42 Lacivert, 22:02 Pembe, 22:22 Pembe 02, 22:42 Siyah / Tasli, 23:02 Tasli, 23:22 Vintage Lacivert. Bordo ve Siyah izin kontrolunde reddedildi, planlanmadi; kullanici onayi bekleniyor. Gunluk ek bere gorev metnine EKLENMEDI, o da onay bekliyor.
 Guncelleme (27 Aralik 20:20): kullanici onayladi, "kendi gorevlerimiz degismiyor, sadece ek olarak ekliyoruz". Her aksam 20 pine EK 1 Star Premium Beanie, her aksam yeni tasarim ve baska renk (karli dag gorselleri tekrar atilmaz). Gorev metnine eklendi. Ilk iki aksam: Bordo, Siyah (bu aksam planlanamadilarsa).
 Siyah bere 21:22 icin planlandi. Bordo bu aksam planlanmadi; 28 Aralik gunluk ek beresi BORDO, yeni tasarimla.
+Pano (27 Aralik 21:10, kullanici pano sohbetinde istedi): tek bere pini (tasli ve Star dahil) ZAEE Beanies 984247762254046171; tek cap ZAEE Caps 984247762254046172; tek bardak ZAEE Mugs 984247762254046173; coklu/karsilastirma pinleri ile canta, bileklik, parfum ZAEE Accessories 984247762253782496. Ayni pin iki panoya atilmaz. Planli bereleri pano sohbeti tasidi.
