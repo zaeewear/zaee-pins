@@ -1,6 +1,6 @@
 # ZAEE logo serisi
 
-Her saat 1 özgün logo, doğrudan Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
+Gece 00:00-08:00 yarım saatte 1, gündüz 2 saatte 1 özgün logo (İstanbul), doğrudan Pinterest'e (pano: ZAEE Design Lab, 984247762253753471).
 Fikir: isimler ZAEE'den türer; çoğunda ZAEE'nin son E'si yeni kelimeyi başlatır (ZAEECLIPSE = ZAE + ECLIPSE).
 
 ## Kurallar
@@ -35,7 +35,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 ## Fikir sırası (bitince yenilerini ekle)
 1. ZAEECLIPSE: krom, oniks tutulma, taşlı halka
 2. ZAEECHO: kemik zemin, tek mürekkep; ses dalgası gibi akan ince çizgiler kalınlaşıp harflere dönüşüyor
-3. ZAEERA: şişme parlak vinil balon harfler, tek renk zemin
+3. ZAEERA: bina gibi çizilmiş harfler (merdiven, kemer, pencere), kiremit cephe, sert güneş, kobalt vurgu
 4. ZAEEDEN: nakış dokulu yılan, elma, krem ve yeşil iplik
 5. ZAEEMBER: kömürleşmiş gotik harfler, kor ve kıvılcım
 6. ZAEETERNAL: elle çizilmiş ince sigil harfler, bordo üstüne kemik rengi
@@ -55,4 +55,6 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 20. ZAEEDGE: ZAE + EDGE, kâğıt kesim katmanlar
 
 ## Hazır bekleyen
-- 02 ZAEECHO: `pin/02-zaeecho.jpg` bakıldı, yayına hazır. 28 Aralık 01:03 çalışmasında önce bu yayınlanır.
+Bakıldı, yayına hazır; sırayla, her çalışmada biri:
+- 02 ZAEECHO: `pin/02-zaeecho.jpg`
+- 03 ZAEERA: `pin/03-zaeera.jpg`
