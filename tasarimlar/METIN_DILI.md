@@ -16,3 +16,10 @@ Yapma: zorlama sokak jargonu, yapay asilik, klişe slogan, edebi anlatım, rastg
 Yasak örnekler: "Düz tişört arayan yanlış yerde", "Sokakların kurallarını yeniden yaz", "Tarzınla fark yarat", "Sıradanlığa meydan oku", "Cesur ruhların vazgeçilmezi", "Zamansız zarafetin rafine yansıması", "Kendini ifade etmenin en güçlü yolu".
 
 Örnek açıklama: "Yıldızın tamamı taş kaplı, zemin bordo örgü. #zaee #taşlıbere #beanie #bordo"
+
+# Hız (planlamadan önce bak)
+
+Kullanıcı, 28 Aralık 2026, pano sohbeti üzerinden iletildi: "herkese söyle yavaş yavaş sırayla yapsınlar, spam falan yemeyelim, dikkatli olun". 27 Aralık gecesi hesap "rate_limited" verdi.
+- list_pins'te deferred ya da queued pin varken yeni pin planlama; o çalışmayı atla, sonraki 12:40'ta bak ve kullanıcıya kısaca yaz.
+- Pinleri create_schedule ile en az 10 dakika arayla sırala, toplu gönderme. rate_limited olanı yeniden gönderme.
+- Başka sohbetlerin bugün çıkan pinleri 65 sınırına sayılır.
