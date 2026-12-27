@@ -1,3 +1,4 @@
+import sys
 import cv2,numpy as np,os
 from PIL import Image,ImageDraw,ImageFilter
 from scipy.interpolate import PchipInterpolator
@@ -33,8 +34,8 @@ def shirt(n,neck,hem,body,sag,drop,arc,sc):
     zone=((xx0>nx0-25*sc)&(xx0<nx1+25*sc)&(yy0<nb+45*sc)).astype(np.float32); pr=pr*(1-zone)
     zs=G(((xx0>nx0-150*sc)&(xx0<nx1+60*sc)&(yy0<nb+190*sc)).astype(np.float32),45*sc); out=out+np.clip(base-low,0,30)*.62*zs
     out=np.where(zone>0,np.minimum(out,base+20),out)
-    cn,lab,stt,_=cv2.connectedComponentsWithStats(((g>low+14)&(al>.9)&(sag>0)&(xx0>body[0][0]+70*sc)&(xx0<body[-1][0]-70*sc)).astype('u1')); small=np.isin(lab,[i for i in range(1,cn) if stt[i,4]<70*sc and max(stt[i,2],stt[i,3])<16*sc])
-    sm=G(cv2.dilate(small.astype('u1'),np.ones((7,7))),1.2); far=1-(cv2.dilate(((g>120)&~small).astype('u1'),np.ones((25,25)))>0); sm=np.clip(sm*1.5,0,1)*far; pr=pr*(1-sm); out=out*(1-sm)+lit*sm
+    cn,lab,stt,_=cv2.connectedComponentsWithStats(((g>low+14)&(al>.9)&(sag>0)).astype('u1')); small=np.isin(lab,[i for i in range(1,cn) if stt[i,4]<70*sc and max(stt[i,2],stt[i,3])<16*sc])
+    sm=G(cv2.dilate(small.astype('u1'),np.ones((7,7))),1.2); far=1-(cv2.dilate(((g>95)&~small&(al>.5)).astype('u1'),np.ones((71,71)))>0); inb=(xx0>body[0][0]+70*sc)&(xx0<body[-1][0]-70*sc); far=np.where(inb|(yy0>nb+100*sc),far,0); sm=np.clip(sm*1.5,0,1)*far; pr=pr*(1-sm); out=out*(1-sm)+lit*sm
     k=np.clip(pr,0,1); out=out*(1-k)+np.clip(g*1.06,0,246)*k
     f=np.clip(out/255,0,1); f=np.where(pr<.5,(f**.90)*.93+.004,f)       # siyahı aç
     out=f*255; out=out+ (out-G(out,1.6))*.55
@@ -110,7 +111,7 @@ def over(B,A,rgb,a):
 def aff(rgb,a,s,tx,ty,W,H):
     M=np.float32([[s,0,tx],[0,s,ty]]); return cv2.warpAffine(rgb.astype(np.float32),M,(W,H),flags=cv2.INTER_CUBIC),np.clip(cv2.warpAffine(a.astype(np.float32),M,(W,H),flags=cv2.INTER_LINEAR),0,1)
 def figure(sh,jn,front,crotch,cy,scale,hs,hy):
-    rgb,al,i=sh; H,W=al.shape; H2=max(H+60,3500); pad=lambda q:np.pad(q,((0,H2-H),(0,0))+((0,0),)*(q.ndim-2))
+    rgb,al,i=sh; H,W=al.shape; H2=max(H+60,4620 if H>2500 and W<2200 else 3500); pad=lambda q:np.pad(q,((0,H2-H),(0,0))+((0,0),)*(q.ndim-2))
     rgb,al=pad(rgb),pad(al); jr,ja,sk=jeans(jn,430 if front else 0); cx=i['c']
     jr2,ja2=aff(jr,ja,scale,cx-crotch[0]*scale,cy-crotch[1]*scale,W,H2)
     # kol ve bel üstünü gizle: yalnızca gömleğin kapattığı yerin altı görünsün
@@ -136,8 +137,9 @@ def job(k):
     if k=='on': o={'on':cr(sh_on())}
     if k=='ar': o={'ar':cr(sh_ar())}
     if k=='F': d=sh_dz(); o={'F1':figure(d,'gri',True,(520,480),2087,1.244,745,488),'F2':figure(d,'buz',True,(514,469),2087,1.265,745,488)}
+    if k=='F2n': o={'F2':figure(sh_on(),'buz',True,(514,469),2803,1.734,1021,555)}
     if k=='F3': o={'F3':figure(sh_ar(),'buzarka',False,(524,496),2112,1.225,757,402)}
     for n,q in o.items(): q.save(N+'x_'+n+'.png',compress_level=1)
 if __name__=='__main__':
     from multiprocessing import Pool
-    with Pool(4) as p: p.map(job,['on','ar','F','F3'])
+    with Pool(4) as p: p.map(job,sys.argv[1:] or ['on','ar','F','F3'])
