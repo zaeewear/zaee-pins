@@ -56,3 +56,5 @@ Kullanici: "hrdstn bizim". HRD / HRDSTN / HRDSTNWYRK / HRS / Hardstone kendi mar
 Yeni `hazir`: 20 Migrants (2), 21 HRDSTNWYRK (2), 22 HRDSTQG (3), 24 Sarmasik (1), 26 HRS Tasli (2), 31 HRS Sarmasik (2), 33 Keten Pantolon (6).
 23 yine atlandi: gogsunde Alpinestars yildiz logosu var (baska marka).
 Yayin sirasi `kayit.csv` satir sirasidir, aksam basina 20.
+
+22 HRDSTQG (3 renk) kullanicinin istegiyle siradan cikarildi (27 Aralik): gogus baskisinda kufur var. Gorseller klasorde duruyor, kullanici isterse `hazir` yapilir.
