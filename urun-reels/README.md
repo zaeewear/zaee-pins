@@ -41,3 +41,5 @@ Kaynak: pano düzeni oturumunun ilettiği marka kılavuzu ve hafızadaki `pinter
 
 ## Pinterest hızı (27 Aralık 2026 gecesi)
 Pano düzeni oturumunun ilettiği kullanıcı isteği: "yavaş yavaş sırayla yapsınlar, spam falan yemeyelim". Pin atmadan önce bir kez list_pins (status deferred, sonra queued) bak; bekleyen varsa doğrudan atma, create_schedule ile en az 10 dakika aralıklı boş bir saate koy. rate_limited olan pini yeniden gönderme, PinBridge kendisi dener. Spam uyarısı veya silinmiş pin görürsen dur, kullanıcıya yaz. Instagram paylaşımını bu bekletmez.
+Pano (kullanıcının 27 Aralık pano düzeni; görev metnindeki Accessories kuralının yerine geçer): günlük tek bere pini ZAEE Beanies 984247762254046171 panosuna gider, Accessories'e değil. Tişört 984247762254046103, taşlı hoodie/zip/eşofman 984247762254046104, Art Collection 984247762254046105.
+Not: 27 Aralık'ta Signature Premium Beanie'nin 10'dan fazla renk pini çıktı; yeni bereden önce list_pins ile çıkan renklere bak, gerekirse başka bere modeline geç.
