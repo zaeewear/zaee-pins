@@ -264,8 +264,8 @@ def disc(tex,x,y,R_,z,rot=0):
 # ---- room & light
 rm,_,b=mat('room');b.inputs['Base Color'].default_value=(.42,.41,.39,1);b.inputs['Roughness'].default_value=.9
 box(-3,3.2,-1.3,-1.25,-.2,4.5,rm,0);box(3.2,3.25,-1.3,1.9,-.2,4.5,rm,0);box(-3,3.2,1.9,1.95,-.2,4.5,rm,0);box(-3,3.2,-1.3,1.9,4.5,4.55,rm,0)
-def area(loc,to,sx_,sy_,e,c):
-    l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=sx_;l.size_y=sy_;l.energy=e;l.color=c;o=bpy.data.objects.new('a',l);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
+def area(loc,to,sx_,sy_,e,c,glossy=True):
+    l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=sx_;l.size_y=sy_;l.energy=e;l.color=c;o=bpy.data.objects.new('a',l);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o);o.visible_glossy=glossy;o.visible_camera=False
 def render(exp=.95,amb=.12,cam=(.03,-.02,1.5),rot=(2.4,.84,.6)):
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.75,.8,.85,1);w.node_tree.nodes['Background'].inputs[1].default_value=amb
     c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);sc.collection.objects.link(co);sc.camera=co
@@ -359,7 +359,9 @@ def denimtex(fn,col,seed,w=700,h=800,fade=.3):
             L=int(e*r.random()**.8);y0=(e-L) if s==0 else h-e;al[y0:y0+L,x]=255;a[y0:y0+L,x]=np.array(col)*.9
     Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
 def shoot(loc,look,fovh,roll=0,exp=0,fstop=2.2,focus=None):
-    c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);sc.collection.objects.link(co);sc.camera=co;co.location=loc;q=(Vector(look)-co.location).to_track_quat('-Z','Y');co.rotation_euler=q.to_euler();co.rotation_mode='QUATERNION'
+    c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);sc.collection.objects.link(co);sc.camera=co;co.location=loc;
+    from mathutils import Matrix
+    zz=(co.location-Vector(look)).normalized();xx=Vector((0,1,0)).cross(zz).normalized();yy=zz.cross(xx);q=Matrix((xx,yy,zz)).transposed().to_quaternion();co.rotation_mode='QUATERNION'
     from mathutils import Quaternion
     co.rotation_quaternion=q@Quaternion((0,0,1),math.radians(roll))
     c.sensor_fit='VERTICAL';c.sensor_height=7.3;c.lens=3.65/math.tan(math.radians(fovh/2));c.dof.use_dof=True;c.dof.focus_distance=focus or (Vector(look)-co.location).length;c.dof.aperture_fstop=fstop
@@ -369,3 +371,14 @@ def shoot(loc,look,fovh,roll=0,exp=0,fstop=2.2,focus=None):
         # BOLGE=x0,x1,y0,y1 (0-1, y alttan): yalnız o bölgeyi çeker, yama.py ile eskisine yapıştırılır
         r=sc.render;r.use_border=True;r.use_crop_to_border=False;r.film_transparent=False;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=map(float,os.environ['BOLGE'].split(','))
     bpy.ops.render.render(write_still=True)
+def diecut(fn,slug,i,wpx=900,edge=16,col=(246,245,241)):
+    # ürün siluetinden kesilmiş çıkartma; döndürür: en/boy oranı
+    p=cut(slug,i) if isinstance(slug,str) else slug;p=p.resize((wpx,int(p.height*wpx/p.width)),Image.LANCZOS);e=edge+6
+    im=Image.new('RGBA',(p.width+2*e,p.height+2*e),(0,0,0,0));im.paste(p,(e,e));al=np.array(im)[...,3]
+    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*edge+1,)*2);o=cv2.GaussianBlur(cv2.dilate(np.uint8(al>128)*255,k),(0,0),1.2)
+    b=np.dstack([np.full(al.shape+(3,),col,np.float32),o]);a=al[...,None]/255.;b[...,:3]=b[...,:3]*(1-a)+np.array(im)[...,:3]*a
+    Image.fromarray(b.clip(0,255).astype(np.uint8)).save(f'tex/{fn}.png');return im.height/im.width
+def glassmat(dust=.02,rough=0.):
+    m=bpy.data.materials.new('cam');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;N.clear();out=N.new('ShaderNodeOutputMaterial');t=N.new('ShaderNodeBsdfTransparent');g=N.new('ShaderNodeBsdfGlossy');g.inputs['Roughness'].default_value=rough
+    f=N.new('ShaderNodeFresnel');f.inputs[0].default_value=1.75;a=N.new('ShaderNodeMixShader');nt.links.new(f.outputs[0],a.inputs[0]);nt.links.new(t.outputs[0],a.inputs[1]);nt.links.new(g.outputs[0],a.inputs[2])
+    d=N.new('ShaderNodeBsdfDiffuse');d.inputs[0].default_value=(.8,.82,.85,1);b=N.new('ShaderNodeMixShader');n=ramp(nt,noisen(nt,2.2,10,1,.5,.7),.42,.8,0,dust*3);nt.links.new(n,b.inputs[0]);nt.links.new(a.outputs[0],b.inputs[1]);nt.links.new(d.outputs[0],b.inputs[2]);nt.links.new(b.outputs[0],out.inputs[0]);return m

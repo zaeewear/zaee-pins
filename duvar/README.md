@@ -29,7 +29,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 1 | Taşlı | galvaniz metal, mıknatıs | hazır: tasli-01.jpg |
 | 2 | Nakışlı hoodie ve eşofman | ham beton, bant | hazır: nakisli-02.jpg |
 | 3 | Denim | beton atölye zemini, kraft kalıp kâğıdı, güneş | hazır: denim-03.jpg |
-| 4 | Bereler ve aksesuar | vitrin camına içeriden yapışmış, arkada sokak bulanık, yansıma | |
+| 4 | Bereler ve aksesuar | yağmurlu vitrin camı, siluet kesim çıkartmalar, cam kalemi yazı | hazır: bere-04.jpg |
 | 5 | Triko ve kazak | eski ahşap kesim masası, yün yumakları, pencere ışığı | |
 | 6 | Zip hoodie | gece, siyah metal dolap kapağı, telefon flaşı | |
 | 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | |
@@ -49,3 +49,4 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 `python3 03-denim.py 768 960 16 deneme.png` deneme (~40 sn), `1440 1800 64` son çekim (arka planda), ardından `grade.py`.
 Ürün görsellerini bulmak: `python3 web/ara.py liste.png <ürün adresleri>` numaralı görsel listesi verir ve `J.json`'a ekler. `('g:ad',0)` ise `gorseller/ad.png` kartındaki temiz ürünü alır.
 Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir seçim listesi ver.
+Yarı saydam veya karanlık sahnede ürünlere `light_linking` ile ayrı ışık ver (`04-bere.py`); yoksa ürünler loş kalıyor.
