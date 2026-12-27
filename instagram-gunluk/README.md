@@ -43,6 +43,10 @@ Instagram bağlantısı müziği yalnızca Reels'te kabul ediyor (fotoğraf ve k
 Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasında kendi tasarım dilimizle, her gün farklı yerleşimle hazırlanır (`yap-bere.py` örnek), `bere/<tarih>/` altına konur. Modelimiz LONDON Premium Beanie, stoktaki renkler sırayla; hepsi dönünce stoktaki başka bereler. Önce `list_schedules` ve `list_pins` ile aynı ürün ve rengin o gün çıkmadığına bak. Tükenmiş renk ve ünlü yüzü kullanma. Pano ZAEE Beanies 984247762254046171 (taşlı renkler dahil). Metinde fiyat yok.
 - 27 Aralık akşamı: Pembe, Beyaz, Taşlı, Desen 02.
 
+## Hazır bekleyenler (28 Aralık 2026, gece yapıldı)
+004 kazak-havasi 13:00, 005 baggy-mi-ariyordun 16:00, 006 pazartesiye-esofman 19:00 ("dünkü ceket", "pazartesi" yazıları yüzünden yalnız 28 Aralık'ta geçerli). Bere: bere/2026-12-28/zstudio-koyu-kirmizi (o gün), signature-lacivert (sonraki gün). O gün yeniden tasarlama; saatinde stok ve fiyatı doğrula: 004 `1003:Mavi 1040:Kahverengi 1041:Pembe 1096:Bordo "153:Siyah / Beyaz"`, 005 `"1077:Siyah Eskitme" "1036:Eskitme Mavi" "1061:Koyu Mavi" 1074:Mavi 1107:Siyah`, 006 `"1031:Siyah / Beyaz" 224:Bordo 1058:Siyah 961:Mürdüm "1103:Siyah Eskitme"`. Yıldız kazak, kontrast pantolon ve wide leg'de beden başına 1 adet var: 3 bedenin altına düşerse sayfayı değiştir.
+Kullanıcı 28 Aralık 01:07'de (kampanya kolajları sohbeti): "sabah karar vereceğiz hangilerini paylaşacağımızı". Pinterest pinlerini onun seçiminden önce atma. Instagram düzeni için ayrı bir durdurma demedi, saatinde devam; bu sohbette başka bir şey derse ona uy.
+
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
 - 002, 27 Aralık 2026: https://www.instagram.com/p/DhdEqGmiiOq/
