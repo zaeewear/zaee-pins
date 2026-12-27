@@ -74,7 +74,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/01.jpg",
   "idempotency_key": "zaee-camo-1",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -85,7 +85,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/02.jpg",
   "idempotency_key": "zaee-camo-2",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -96,7 +96,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/03.jpg",
   "idempotency_key": "zaee-camo-3",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -107,7 +107,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/04.jpg",
   "idempotency_key": "zaee-camo-4",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -118,7 +118,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/05.jpg",
   "idempotency_key": "zaee-camo-5",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -129,7 +129,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/06.jpg",
   "idempotency_key": "zaee-camo-6",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -140,7 +140,7 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/07.jpg",
   "idempotency_key": "zaee-camo-7",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -151,6 +151,6 @@
   "link_url": "https://zaeegiyim.com.tr/kamuflaj-baggy-kadin-pantolon",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/koleksiyon/camo/08.jpg",
   "idempotency_key": "zaee-camo-8",
-  "yayinlandi": false
+  "yayinlandi": true
  }
 ]
