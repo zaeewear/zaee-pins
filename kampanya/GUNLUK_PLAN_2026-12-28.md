@@ -8,12 +8,12 @@ Kullanici (28 Aralik 00:59, kampanya kolajlari sohbeti): "sen yarinki duzeni 65'
 | Kampanya kolajlari | 21 | 6 | 19:45 20:00 20:30 21:00 21:30 22:00 |
 | Kaydirmali | 20 | 6 | 13:15 13:30 16:15 16:30 19:15 19:30 |
 | Katalog | 19 | 5 | 20:15 20:45 21:15 21:45 22:15 |
-| Pinterest ekibi (poster, koleksiyon, bere) | 18 | 5 | 10:00 11:00 11:30 14:45 18:35 |
+| Pinterest ekibi (poster, koleksiyon, bere) | 18 | 3 | 10:00 11:00 11:30 |
 | Dis cekim | 16 | 4 | 09:45 11:15 14:15 17:15 |
 | Logo (1'i kuyrukta) | 9 | 2 | 10:35 |
 | Story sorulari (1'i kuyrukta) | 8 | 2 | 11:45 |
 | Reels (1'i kuyrukta) | 8 | 2 | 09:00 |
-| Magaza | 6 | 2 | 10:15 13:45 |
+| Magaza (2 LONDON bere dahil) | 6 | 4 | 10:15 13:45 14:45 18:35 |
 | Urun Reels | 4 | 1 | 13:00 |
 | Kizilay (kuyrukta) | 1 | 1 | - |
 | Toplam | 186 | 51 | |
