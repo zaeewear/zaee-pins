@@ -38,3 +38,6 @@ Fikir: isimler ZAEE'den türer; çoğunda ZAEE'nin son E'si yeni kelimeyi başla
 18. ZAEEMBLEM: ZAE + EMBLEM, üniversite arması / chenille yama
 19. ZAEEVIL EYE yerine ZAEEYE: ZAE + EYE, göz sembollü amblem
 20. ZAEEDGE: ZAE + EDGE, kâğıt kesim katmanlar
+
+## Hazır bekleyen
+- 02 ZAEECHO: `pin/02-zaeecho.jpg` bakıldı, yayına hazır. 28 Aralık 01:03 çalışmasında önce bu yayınlanır.
