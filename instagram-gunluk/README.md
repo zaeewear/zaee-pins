@@ -1,7 +1,26 @@
 # zaeeculture günlük kaydırmalı
 
-Durum: ilk gönderi (001) kullanıcı onayı bekliyor, yayınlanmadı. Günlük 19:00 düzeni onaydan sonra kurulacak.
+Kullanıcının isteği (27 Aralık 2026): her gün 19:00'da (İstanbul) zaeeculture Instagram hesabında 5-8 sayfalık, 1080x1350 özgün bir kaydırmalı. İlk tasarım (001) onaylandı; sonrakiler onay beklemeden çıkar. "Durdur" derse biter.
 
-`araclar/`: `katalog.py` stok ve fiyat okur, `sheet.py` fotoğraf tablosu, `cut.py` dekupe (rembg isnet-general-use.onnx), `sticker.py` beyaz kenar, `yap.py` + `cek.js` sayfalar. Ürün fotoğrafı değiştirilmez, yalnızca arka plan alınır.
-Yazı tipleri: Bricolage Grotesque, Instrument Sans, Caveat (Google Fonts).
-Kullanılan ürünler: `kayit.csv`.
+## Kurallar
+- Yalnızca stoktaki ürünler (en az 3 beden), sitedeki gerçek isim, fiyat (indirimli fiyat varsa o) ve renk. Uydurma ürün, fiyat, indirim yok. Ön sipariş ürünleri ve başka marka, kulüp, karakter, film logolu ürünleri alma (HRD/HRDSTN kendi markamız).
+- Son 14 günde `kayit.csv`'de veya hesapta geçen ürünü tekrar kullanma. Yeni ürünlere öncelik ver, kategoriler dengeli olsun.
+- Ürün fotoğrafının rengi, baskısı, kesimi, logosu değiştirilmez; yalnızca arka plan alınır. Yapay zekâ ile ürün üretilmez.
+- Dil: arkadaş gibi, kısa, marka ağzından ("bizim favorimiz"). "Bu markayı keşfettim" yok. Klişe, abartı, emoji yığını, baskıcı satış yok. Açıklama ve 3-8 hashtag her gün farklı.
+- Konular: Hoodie önerisi mi istiyorsun? / Fiyatlarıyla kombin yapalım / Bir pantolon üç kombin / Hangi hoodie senin tarzın? / Kış kombinleri / Sevgilinle kombin / Haftanın favorileri / Baggy arıyorsan doğru yerdesin / Pinterest kombinleri... Mevsime ve stoğa göre yenilerini üret, arka arkaya benzer konu yok.
+
+## Tasarım
+Krem ve soluk renkli kâğıt doku, beyaz kenarlı kesim, kalın dar Bricolage başlık, mavi tükenmez el yazısı (Caveat), küçük oklar, bantlı fotoğraf, orijinal logo. Aynı aile, ama her gün farklı yerleşim ve renk; 001'i kopyalama. Kapak, ürün sayfaları, etkileşim sorusu olan kapanış.
+
+## Adımlar (`araclar/`)
+1. Çalışma klasörüne araçları kopyala. `products.xml`'i https://zaeegiyim.com.tr/products.xml adresinden indir. `katalog.py` → `kat.json`. `sheet.py çıktı.jpg <sıra no...>` → fotoğraf tablosu, tek tek bak.
+2. Dekupe modeli: https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx → `isnet.onnx`. `cut.py` içindeki W listesini değiştir, sonra `sticker.py <kodlar>`. Yarı saydam veya yırtık kesimi kullanma.
+3. Yazı tipleri github.com/google/fonts `ofl/` altından: `fonts/b.ttf` BricolageGrotesque, `c.ttf` Caveat, `i.ttf` InstrumentSans. Logo: https://cdn.myikas.com/images/theme-images/d8c59d26-a08b-4a71-9bcd-1bf35e1a461d/image_1080.webp → `t/logo.png`. `t/<kod>.jpg` bantlı fotoğraflar için `src`'den küçültülür. `out/`, `st/`, `src/`, `cut/`, `t/` klasörlerini aç.
+4. `yap.py` sayfaları kurar, `cek.js` görüntüyü alır. Her sayfaya tam boyda bak: yazım, çakışma, kesim, fiyat.
+5. Görselleri `instagram-gunluk/NNN-konu/1.jpg...` olarak bu dala push et, raw adreslerinin 200 ve aynı bayt olduğunu doğrula.
+6. Paylaşmadan hemen önce stok ve fiyatı siteden yeniden oku.
+7. n8n `sGClwXljBRyilAiq` (manual, webhook, body: publish true, image_urls, caption). Durumu get_execution ile izle. Hata ya da belirsizlikte yeniden göndermeden önce `KaW07cMi6zVVe90b` ile hesaptaki son gönderilere bak, çift paylaşım yapma.
+8. `kayit.csv` güncelle, commit, push. Performans: n8n `wDFEnKj22oba5nyN` (salt okunur, beğeni ve yorum; erişim ve kaydetme için Facebook bağlantısında instagram_manage_insights izni eksik).
+
+## Yayınlananlar
+- 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
