@@ -96,3 +96,4 @@ Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rat
 2. 20 kolaj + 1 bereyi create_schedule ile 10 dakika arayla, bos dakikalara diz (yaklasik 19:10-22:30). Sayi degismez.
 3. create_schedule tekrar gonderilirse cift olur: zaman asiminda once list_schedules'a bak. rate_limited olani yeniden gonderme.
 4. csv'de once `planlandi`, son pinden sonra tek list_pins ile dogrulayip `yayinlandi`.
+5. Gunluk sinir (kullanici 27 Aralik gecesi Pinterest ekibi sohbetinde "Tamm" dedi, kayitta goruldu): birkac gun hesabin TOPLAMI (tum sohbetler, Istanbul gunu) 65 pini gecmez. O gun cikan + kuyruktaki + planli pinleri say; 65'e kalan yer 21'den azsa yalniz kalan kadar planla, artani ertesi aksama birak ve kullaniciya yaz. Kural kendiliginden bitmez: 31 Aralik'ta hala rate_limited var mi bak, durumu kullaniciya yaz.
