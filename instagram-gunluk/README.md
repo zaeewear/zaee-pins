@@ -1,10 +1,13 @@
 # zaeeculture günlük kaydırmalı
 
+**Güncel düzen (kullanıcı, 27 Aralık 2026): aynı konseptte günde 3 kaydırmalı (13:00, 16:00, 19:00). Kapak hariç çıkan bütün sayfalar, kapanış dahil, Pinterest'e de gider.**
+
 Kullanıcının isteği (27 Aralık 2026): her gün 19:00'da (İstanbul) zaeeculture Instagram hesabında 5-8 sayfalık, 1080x1350 özgün bir kaydırmalı. İlk tasarım (001) onaylandı; sonrakiler onay beklemeden çıkar. "Durdur" derse biter.
 
 ## Kurallar
 - Yalnızca stoktaki ürünler (en az 3 beden), sitedeki gerçek isim, fiyat (indirimli fiyat varsa o) ve renk. Uydurma ürün, fiyat, indirim yok. Ön sipariş ürünleri ve başka marka, kulüp, karakter, film logolu ürünleri alma (HRD/HRDSTN kendi markamız).
 - Son 14 günde `kayit.csv`'de veya hesapta geçen ürünü tekrar kullanma. Yeni ürünlere öncelik ver, kategoriler dengeli olsun.
+- Ürün seçmeden önce hesabın son gönderilerinin açıklamalarını oku; başka sohbetler de paylaşıyor (24 Aralık'ta Art Collection, Star, Signature, Wingspan çıktı).
 - Ürün fotoğrafının rengi, baskısı, kesimi, logosu değiştirilmez; yalnızca arka plan alınır. Yapay zekâ ile ürün üretilmez.
 - Dil: arkadaş gibi, kısa, marka ağzından ("bizim favorimiz"). "Bu markayı keşfettim" yok. Klişe, abartı, emoji yığını, baskıcı satış yok. Açıklama ve 3-8 hashtag her gün farklı.
 - Konular: Hoodie önerisi mi istiyorsun? / Fiyatlarıyla kombin yapalım / Bir pantolon üç kombin / Hangi hoodie senin tarzın? / Kış kombinleri / Sevgilinle kombin / Haftanın favorileri / Baggy arıyorsan doğru yerdesin / Pinterest kombinleri... Mevsime ve stoğa göre yenilerini üret, arka arkaya benzer konu yok.
@@ -18,14 +21,14 @@ Krem ve soluk renkli kâğıt doku, beyaz kenarlı kesim, kalın dar Bricolage b
 3. Yazı tipleri github.com/google/fonts `ofl/` altından: `fonts/b.ttf` BricolageGrotesque, `c.ttf` Caveat, `i.ttf` InstrumentSans. Logo: https://cdn.myikas.com/images/theme-images/d8c59d26-a08b-4a71-9bcd-1bf35e1a461d/image_1080.webp → `t/logo.png`. `t/<kod>.jpg` bantlı fotoğraflar için `src`'den küçültülür. `out/`, `st/`, `src/`, `cut/`, `t/` klasörlerini aç.
 4. `yap.py` sayfaları kurar, `cek.js` görüntüyü alır. Her sayfaya tam boyda bak: yazım, çakışma, kesim, fiyat.
 5. Görselleri `instagram-gunluk/NNN-konu/1.jpg...` olarak bu dala push et, raw adreslerinin 200 ve aynı bayt olduğunu doğrula.
-6. Paylaşmadan hemen önce stok ve fiyatı siteden yeniden oku.
+6. Paylaşmadan hemen önce stok ve fiyatı siteden yeniden oku: `dogrula.py <sıra>:<renk> ...` (indirim varsa son değer geçerli).
 7. n8n `sGClwXljBRyilAiq` (manual, webhook, body: publish true, image_urls, caption). Durumu get_execution ile izle. Hata ya da belirsizlikte yeniden göndermeden önce `KaW07cMi6zVVe90b` ile hesaptaki son gönderilere bak, çift paylaşım yapma.
 8. `kayit.csv` güncelle, commit, push. Performans: n8n `wDFEnKj22oba5nyN` (salt okunur, beğeni ve yorum; erişim ve kaydetme için Facebook bağlantısında instagram_manage_insights izni eksik).
 
 ## Pinterest (kullanıcı, 27 Aralık 2026: "Her gün Instagram'dan sonra Pinterest'e de at")
-Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak + her ürün sayfası ayrı pin (kapanış sayfası pinlenmez). Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
-- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapak ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört 984247762253750254; aksesuar 984247762253782496.
-- Görsel raw adresi, link ürün sayfası (kapakta konuya uygun kategori, yoksa ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
+Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak hariç bütün sayfalar ayrı ayrı pin (ürün sayfaları ve kapanış). Bu pinler ekstradır, günlük sınır için bekletilmez; ama hesapta Pinterest'ten silinmiş pin, spam veya engel uyarısı varsa atma, kullanıcıya yaz.
+- Hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5. Pano: kapanış ÜRÜN ÖNERİLERİ 984247762253750389; hoodie ve zip 984247762253757338; kazak, mont, ceket 984247762253771720; pantolon ve jean 984247762253790846; eşofman 984247762253762109; tişört 984247762253750254; aksesuar 984247762253782496.
+- Görsel raw adresi, link ürün sayfası (kapanışta ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
 - idempotency_key `zaee-ig-NNN-<sayfa>`. Bir dakika sonra tek `list_pins` ile doğrula. Zaman aşımında aynı anahtarla gönder.
 
 ## Yayınlananlar
