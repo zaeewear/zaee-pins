@@ -31,3 +31,10 @@ Sıcak kırık beyaz zemin; solda baskılı yüz (genelde arka) üstte, diğer y
 7. Saatinde, hemen öncesinde `stok.py <ürün ve kombin linki>`; ana ürün tükendiyse paylaşma. Yayın: n8n `Ep1SJEwG6eDhBRJi` (manual, webhook, body: publish true, hesaplar ["zaeestudio","zaeeculture"], video_url, caption; iki taslak da hazır olmadan hiçbiri yayınlanmaz). publish true değilse yalnızca taslak dener. Hata veya belirsizlikte önce iki hesaba da bak (zaeeculture: n8n `KaW07cMi6zVVe90b`), yalnızca eksik olana gönder.
 8. `kayit.csv` ve push; kullanıcıya görsel ve link, 2-4 satır.
 9. Pinterest (kullanıcı: "Pinterest'e de eklemeyi unutma"): Instagram linki doğrulandıktan sonra aynı mp4 `upload_asset` (video, 10 MB altı), `create_pin`: hesap 9009be79-ad9f-43f2-975a-e09d59cd17d5, ürüne uygun pano (tişört 984247762253750254, hoodie ve zip 984247762253757338, kazak ve mont 984247762253771720, pantolon 984247762253790846, eşofman 984247762253762109), ürün linki, kapak = görselin raw adresi, idempotency_key `reels-<media_id>`. Fiyat yok. Sonra n8n tablosu ngGQX2g5B7erXKF5'e (projectId cqXJCquYSIPMkXL8) `paylasildi` satırı ekle; Reels pin görevi aynı videoyu ikinci kez atmasın.
+
+## Pinterest metin dili (27 Aralık 2026 akşamı)
+Kaynak: pano düzeni oturumunun ilettiği marka kılavuzu ve hafızadaki `pinterest-dili` notu. Görev metnindeki "bir küçük İngilizce ifade, sokak markası dili" satırının yerine geçer; yalnız Pinterest başlık ve açıklamaları için.
+- Görsele bakıp ürünün gerçek tasarımını, kesimini, dokusunu, nakışını, rengini anlat. 1-2 doğal cümle, 3-4 ilgili etiket.
+- İngilizce yalnız ürün adı, moda terimi, koleksiyon adı. Slogan, zorlama jargon, edebi anlatım, doğrulanmamış bilgi, tekrar eden kalıp yok.
+- Örnek: "Star Taşlı Beanie, Bordo | ZAEE" / "Yıldızın tamamı taş kaplı, zemin bordo örgü."
+- Bekleyen pinlerin başlıkları değişti: çift kontrolünü başlıkla değil görsel adresi veya ürün linkiyle yap.
