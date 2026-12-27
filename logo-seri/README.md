@@ -75,6 +75,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 - Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
 - Aynı turdaki iki pin arasında en az 10 dakika (ikincisi create_schedule ile). Kuyruk açılınca birikenleri toplu atma.
 - ONAYSIZ PİN YOK (kullanıcı, 28 Aralık 01:00): "sabaha kadar yapabildiğin kadar logoyu yap, ben sabah ona göre onay verdiklerimi atarsın". Gece yalnız üretim; yalnız kullanıcının bu sohbette onayladıkları gündüz teker teker çıkar.
+- 28 Aralık günü logo payı 2 pin: kuyruktaki ZAEELOOM + 10:35'te 1 ONAYLI logo (Kampanya kolajları sohbetinin aktardığına göre kullanıcı hesabı günde 65'e tamamlatıp herkesi orantılı azalttı). O gün başka logo pini atılmaz; kullanıcı bu sohbette başka derse o geçerli. Kalan onaylılar sonraki günlere.
 - rate_limited olan pin yeniden gönderilmez.
 
 ## Sonraki turda önce bak
