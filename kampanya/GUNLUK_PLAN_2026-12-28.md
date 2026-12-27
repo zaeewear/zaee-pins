@@ -4,10 +4,10 @@ Kullanici (28 Aralik 00:59, kampanya kolajlari sohbeti): "sen yarinki duzeni 65'
 
 | Sohbet | Istek | Pay | Saatler |
 |---|---|---|---|
-| Pano duzeni (kuyruk 48 + London 8) | 56 | 15 | kuyruktan cikanlar; kalan varsa 22:30 sonrasi |
+| Pano duzeni (kuyruk 40) | 40 | 11 | kuyruktan cikanlar |
 | Kampanya kolajlari | 21 | 6 | 19:45 20:00 20:30 21:00 21:30 22:00 |
 | Kaydirmali | 20 | 6 | 13:15 13:30 16:15 16:30 19:15 19:30 |
-| Katalog | 19 | 5 | 20:15 20:45 21:15 21:45 22:15 |
+| Katalog (kuyrukta 8 Bite; London 28 Aralik'tan cikarildi) | 35 | 9 | 20:15 20:45 21:15 21:45 22:15 + kuyruktan 4 |
 | Pinterest ekibi (poster, koleksiyon, bere) | 18 | 3 | 10:00 11:00 11:30 |
 | Dis cekim | 16 | 4 | 09:45 11:15 14:15 17:15 |
 | Logo (1'i kuyrukta) | 9 | 2 | 10:35 |
@@ -20,3 +20,5 @@ Kullanici (28 Aralik 00:59, kampanya kolajlari sohbeti): "sen yarinki duzeni 65'
 
 Kaydirmali istegi tahmindir (3 gonderi, 5-8 sayfa). Kuyrukta 52 pin var: geri cekilmezse 65 tek basina dolar. 08:41 kontrolunde yeniden say, gerekirse kalan yeri ayni oranla yeniden bol ve yaz.
 Kampanya payi: csv sirasindan 5 kolaj + Bordo bere.
+
+Sonraki gunler (katalog bildirdi): London+Rib 14 pin 29 Aralik 00:15-06:30, Star 12 pin 30 Aralik gecesi, Signature 12 pin 31 Aralik gecesi.
