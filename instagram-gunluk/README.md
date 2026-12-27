@@ -37,6 +37,10 @@ Instagram bağlantısı müziği yalnızca Reels'te kabul ediyor (fotoğraf ve k
 2. Şarkı: n8n `c3g7alXvgFPvkjuv` (deneme akışı, yayınlamaz) `ig_audio` uç noktası, arama parametresi `search_query`; arama olmadan o günün trend listesi gelir. Ürünün ruhuna göre: hoodie/streetwear Drift Skunk 1039098790480932, Phonk 643389928404502, Boom Bap 1035303666061396; sanat serisi Beethoven Moonlight Sonata 550177149656126, Satie Gymnopedie 1 271420880465004; sakin lofi/piyano Lofi Street 544713431841568, Peaceful Piano 2477944699150252. Üst üste aynı şarkı yok. Dinî, siyasi, yas veya küfürlü şarkı kullanma; şarkıları dinleyemiyoruz, adına ve türüne bak.
 3. Paylaşım: n8n `KcNtZoonNT26dL2N` (manual, webhook, body: publish true, video_url, audio_id, caption). Açıklama kaydırmalıdakinden farklı. Belirsizlikte `KaW07cMi6zVVe90b` ile bak, çift paylaşma.
 
+## Günlük bere pini (kullanıcı onayladı, 27 Aralık 2026)
+Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasında kendi tasarım dilimizle, her gün farklı yerleşimle hazırlanır (`yap-bere.py` örnek), `bere/<tarih>/` altına konur. Modelimiz LONDON Premium Beanie, stoktaki renkler sırayla; hepsi dönünce stoktaki başka bereler. Önce `list_schedules` ve `list_pins` ile aynı ürün ve rengin o gün çıkmadığına bak. Tükenmiş renk ve ünlü yüzü kullanma. Pano aksesuar 984247762253782496, taşlı renkler 984247762254046104. Metinde fiyat yok.
+- 27 Aralık akşamı: Pembe, Beyaz, Taşlı, Desen 02.
+
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
 - 002, 27 Aralık 2026: https://www.instagram.com/p/DhdEqGmiiOq/
