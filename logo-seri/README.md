@@ -71,5 +71,10 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 ## Hazır bekleyen
 Yok.
 
+## Pin hızı (28 Aralık 2026, Pano düzeni sohbetinin aktardığına göre kullanıcı: "yavaş yavaş sırayla, spam yemeyelim")
+- Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
+- Aynı turdaki iki pin arasında en az 10 dakika (ikincisi create_schedule ile). Kuyruk açılınca birikenleri toplu atma.
+- rate_limited olan pin yeniden gönderilmez.
+
 ## Sonraki turda önce bak
 - 06 (a15513c9) "deferred / rate_limited": Pinterest hız sınırı, PinBridge kendisi yeniden dener. Yeniden GÖNDERME; çıkınca pinterest_id yaz.
