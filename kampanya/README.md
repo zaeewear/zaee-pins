@@ -65,3 +65,10 @@ Atlananlar: 38 (sirtindaki nal deseni Chrome Hearts logosuna cok benziyor), 43 (
 u40/m/00 maskesinde duvar golgesi elle silindi.
 
 Durum `gonderildi`: PinBridge kabul etti ama yayin dogrulanmadi. list_pins ile bak; `published` ise `yayinlandi` yap, yeniden gonderme.
+
+## 44-55 arasi, 20 gorsel (27 Aralik'ta hazirlandi)
+Tek betik: `araclar/seri01.py <sira>-<renk>`. 44 cim saha, 45 imza yazisi, 46 futbolcu karti, 47 film seridi, 49 dev ZAEE yazisi, 51 nakistaki yildizin buyugu, 52 kemerli avlu, 54 biyenin kavisi, 55 yakin plan nakis.
+Atlananlar: 48 MatchaStory (omuzda uc serit, Adidas), 50 S. Baskili Takim (Synaworld yazisi).
+Bakilacak: 53, 57, 59 adlarina gore riskli (Sp5der, Denim Tears, Synaworld); fotografa bakip karar ver. 56 ve 58 temiz gorunuyor.
+Pano: 52 sort icin ayri pano yok, pantolon panosu. 47 ceket mont panosu.
+52'de ayakkabi ve corap logolari kadraj disinda birakildi.
