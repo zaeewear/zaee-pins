@@ -50,3 +50,9 @@ Kullanici 26 Aralik gecesi: birkac gun yazmayacak, soru sorulmasin, is her aksam
 22 gorsel `hazir`: Fitilli Atlet (3), Puffer Mont (2), Kapusonlu Puffer (2), From The Future (4), Sunset Valley (3), Keten Gomlek (8). Aksam basina 20: son 2 gomlek 30 Aralik'a kalir.
 Keten gomlek icin ayri pano yok, tisort panosuna (984247762253750254) konur.
 Atlananlar: 20-24, 26, 31 (HRD / HRDSTNWYRK / HRS yazisi, baska bir markaya benziyor; 26 ve 31 yalniz adindan), 25 ("1989" ve OFF yazisi, Off-White diline benziyor), 28 One Piece (anime), 30 Look Around (gogusteki yildiz 1984 Olimpiyat amblemine benziyor).
+
+## HRD duzeltmesi ve 18 yeni gorsel (27 Aralik)
+Kullanici: "hrdstn bizim". HRD / HRDSTN / HRDSTNWYRK / HRS / Hardstone kendi markasi, marka riski diye ATLANMAZ. Yukaridaki 29 Aralik notundaki HRD atlamalari gecersiz.
+Yeni `hazir`: 20 Migrants (2), 21 HRDSTNWYRK (2), 22 HRDSTQG (3), 24 Sarmasik (1), 26 HRS Tasli (2), 31 HRS Sarmasik (2), 33 Keten Pantolon (6).
+23 yine atlandi: gogsunde Alpinestars yildiz logosu var (baska marka).
+Yayin sirasi `kayit.csv` satir sirasidir, aksam basina 20.
