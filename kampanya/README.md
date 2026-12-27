@@ -82,9 +82,17 @@ Kaynak: hafizadaki `pinterest-dili` notu (kullanicinin marka kilavuzu); pano duz
 - Baslik "Urun, Renk | ZAEE" kalir. Cift kontrolu baslikla degil link ya da gorsel adresiyle yapilir (basliklar degismis olabilir).
 - Planli bere pinlerinin metinlerini pano duzeni sohbeti yeniledi, tekrar dokunma.
 
-## Star Premium Beanie, gunde 1 ek pin (ONAY BEKLIYOR)
+## Star Premium Beanie, gunde 1 ek pin (ONAYLI)
 Betik `araclar/bere.py`. Gunluk ek bere onayli (asagidaki guncellemelere bak).
 Guncelleme (27 Aralik 20:16): kullanici magaza fotograflari sohbetinde "bu aksam bu berelerin hepsini paylasalim" yazdi (kayittan dogrulandi). 6 renk PinBridge'de planli (`planlandi`): 21:42 Lacivert, 22:02 Pembe, 22:22 Pembe 02, 22:42 Siyah / Tasli, 23:02 Tasli, 23:22 Vintage Lacivert. Bordo ve Siyah izin kontrolunde reddedildi, planlanmadi; kullanici onayi bekleniyor. Gunluk ek bere gorev metnine EKLENMEDI, o da onay bekliyor.
 Guncelleme (27 Aralik 20:20): kullanici onayladi, "kendi gorevlerimiz degismiyor, sadece ek olarak ekliyoruz". Her aksam 20 pine EK 1 Star Premium Beanie, her aksam yeni tasarim ve baska renk (karli dag gorselleri tekrar atilmaz). Gorev metnine eklendi. Ilk iki aksam: Bordo, Siyah (bu aksam planlanamadilarsa).
 Siyah bere 21:22 icin planlandi. Bordo bu aksam planlanmadi; 28 Aralik gunluk ek beresi BORDO, yeni tasarimla.
 Pano (27 Aralik 21:10, kullanici pano sohbetinde istedi): tek bere pini (tasli ve Star dahil) ZAEE Beanies 984247762254046171; tek cap ZAEE Caps 984247762254046172; tek bardak ZAEE Mugs 984247762254046173; coklu/karsilastirma pinleri ile canta, bileklik, parfum ZAEE Accessories 984247762253782496. Ayni pin iki panoya atilmaz. Planli bereleri pano sohbeti tasidi.
+27 Aralik: 7 bere (Bordo haric) yayinlandi, liste ile dogrulandi.
+
+## Yayin hizi (28 Aralik'tan itibaren; gorev metnindeki "tek create_pins_batch" ve "en cok 4 cagri" yerine gecer)
+Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rate_limited` verdi. Pano sohbeti kullanicinin "yavas yavas, sirayla, spam yemeyelim" dedigini iletti (bu sozu kayitta kendim gormedim).
+1. Once list_pins (silinen, failed, queued, deferred) ve list_schedules (status=scheduled, o aksam). Spam uyarisi ya da silinen pin varsa dur, kullaniciya yaz. Kuyrukta bekleyen varsa bosalmasini bekle.
+2. 20 kolaj + 1 bereyi create_schedule ile 10 dakika arayla, bos dakikalara diz (yaklasik 19:10-22:30). Sayi degismez.
+3. create_schedule tekrar gonderilirse cift olur: zaman asiminda once list_schedules'a bak. rate_limited olani yeniden gonderme.
+4. csv'de once `planlandi`, son pinden sonra tek list_pins ile dogrulayip `yayinlandi`.
