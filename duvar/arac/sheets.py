@@ -2,7 +2,7 @@ import json,subprocess,io,os,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import cv2
-J=json.load(open('web/J.json'));os.makedirs('tex',exist_ok=True);os.makedirs('prod',exist_ok=True)
+J=json.load(open('web/J.json'));os.makedirs('tex',exist_ok=True)
 def get(p,i):
     f=f'prod/{p[:22]}-{i}.png'
     if not os.path.exists(f):

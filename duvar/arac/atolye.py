@@ -1,0 +1,276 @@
+# Duvar serisi ortak kütüphanesi: kâğıt/kumaş dokuları + Blender sahnesi. Kullanım: python3 02-nakisli.py GEN YUK ORNEK cikti.png
+import json,subprocess,io,os,random
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import cv2
+J=json.load(open('web/J.json'));os.makedirs('tex',exist_ok=True)
+def get(p,i):
+    f=f'prod/{p[:22]}-{i}.png'
+    if not os.path.exists(f):
+        b=subprocess.run(['curl','-sL',f'https://cdn.myikas.com/images/{J[p][i]}/image_1080.webp'],capture_output=True).stdout
+        Image.open(io.BytesIO(b)).convert('RGB').save(f)
+    return Image.open(f)
+def cut(p,i):
+    a=np.array(get(p,i));h,w=a.shape[:2]
+    m=np.zeros((h+2,w+2),np.uint8);b=a.copy()
+    for s in [(2,2),(w-3,2),(2,h-3),(w-3,h-3),(w//2,2),(2,h//2),(w-3,h//2)]:
+        cv2.floodFill(b,m,s,(255,)*3,(2,)*3,(2,)*3,4|cv2.FLOODFILL_MASK_ONLY|(255<<8))
+    m=m[1:-1,1:-1]; fg=255-m
+    fg=cv2.morphologyEx(fg,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+    n,l,st,_=cv2.connectedComponentsWithStats(fg);k=1+st[1:,4].argmax()
+    fg=np.uint8(l==k)*255;fg=cv2.erode(fg,np.ones((3,3)));fg=cv2.GaussianBlur(fg,(0,0),.8)
+    im=Image.fromarray(np.dstack([a,fg]));return im.crop(Image.fromarray(fg).point(lambda v:255*(v>40)).getbbox())
+def mul(p,i):
+    a=np.array(get(p,i)).astype('f4');bg=np.median(np.concatenate([a[:8].reshape(-1,3),a[-8:].reshape(-1,3)]),0)
+    a=(a/np.maximum(bg-3,1)*255).clip(0,255);m=np.uint8(a.min(2)<247)*255
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));ys,xs=np.where(m>0)
+    q=a[ys.min():ys.max()+1,xs.min():xs.max()+1]/255*np.array([250,249,246])
+    return Image.fromarray(q.astype(np.uint8)).convert('RGBA')
+def pick(p,i):
+    if p.startswith('g:'):return gor(p[2:])
+    return cut(p,i) if p.startswith('kislik') else mul(p,i)
+def F(n,s,w=None):
+    f=ImageFont.truetype(f'fonts/{n}',s)
+    if w:f.set_variation_by_axes([w])
+    return f
+lg=get('on-siparis-london-tasli-oversize-hoodie',1).convert('L');lb=lg.point(lambda v:255*(v<128)).getbbox();LOGO=lg.crop(lb)
+def logo(im,x,y,w):
+    l=LOGO.resize((w,int(w*LOGO.height/LOGO.width)),Image.LANCZOS);im.paste((18,18,18),(x,y),l.point(lambda v:255-v))
+W,H=1782,1260;K=(28,28,30)
+GD=os.environ.get('ZGOR','/home/user/zaee-pins/gorseller')
+def gor(n):
+    # gorseller/ içindeki temiz ürün kartından ürünü al
+    a=Image.open(f'{GD}/{n}.png').convert('RGB').crop((60,232,1140,1108));m=np.array(a).min(2)<244
+    ys,xs=np.where(m);q=np.array(a)[ys.min():ys.max()+1,xs.min():xs.max()+1]/255*np.array([250,249,246]);return Image.fromarray(q.astype(np.uint8)).convert('RGBA')
+def fit(im,p,box):
+    x0,y0,x1,y1=box;s=min((x1-x0)/p.width,(y1-y0)/p.height);q=p.resize((int(p.width*s),int(p.height*s)),Image.LANCZOS)
+    im.paste(q,((x0+x1-q.width)//2,(y0+y1-q.height)//2),q)
+def sheet(fn,name,bul,prods,hand=None,full=False):
+    im=Image.new('RGB',(W,H),(250,249,246));d=ImageDraw.Draw(im)
+    logo(im,70,78,230)
+    d.text((410,66),name,font=F('Jost.ttf',50,600),fill=K);d.text((1560,72),'FW 26',font=F('Jost.ttf',38,500),fill=K)
+    d.line((60,160,W-60,160),fill=K,width=3);d.line((365,50,365,160),fill=K,width=3);d.line((1510,50,1510,160),fill=K,width=3)
+    x0=70
+    if not full:
+        x0=560;d.line((540,160,540,H-60),fill=K,width=3)
+        for i,t in enumerate(bul):d.text((74,205+i*52),'-  '+t,font=F('Jost.ttf',38,450),fill=K)
+        if hand:
+            for i,t in enumerate(hand.split('\n')):
+                l=Image.new('L',(460,110),0);ImageDraw.Draw(l).text((8,4),t,font=F('Caveat.ttf',66,600),fill=235)
+                l=l.rotate(3.5,Image.BICUBIC);im.paste((25,40,110),(62,240+len(bul)*52+i*74),l)
+    n=len(prods);cw=(W-60-x0)/n
+    for i,(p,k) in enumerate(prods):fit(im,pick(p,k),(int(x0+i*cw+22),205,int(x0+(i+1)*cw-22),H-85))
+    im.save(f'tex/{fn}.png')
+def small(fn,prods,wh,grid):
+    im=Image.new('RGB',wh,(250,249,246));c,r=grid
+    logo(im,60,60,190);d=ImageDraw.Draw(im);d.text((wh[0]-190,50),'FW 26',font=F('Jost.ttf',38,500),fill=K);d.line((50,130,wh[0]-50,130),fill=K,width=3)
+    for i,(p,k) in enumerate(prods):
+        x=i%c;y=i//c;cw=(wh[0]-80)/c;ch=(wh[1]-200)/r
+        fit(im,pick(p,k),(int(40+x*cw+25),int(160+y*ch+20),int(40+(x+1)*cw-25),int(160+(y+1)*ch-20)))
+    im.save(f'tex/{fn}.png')
+def tapetex(fn,t,w,h=150,col=(222,205,142),ink=(22,20,24)):
+    rng=np.random.default_rng(len(t)+w);a=np.zeros((h,w,4),np.uint8)
+    base=np.array(col)+cv2.GaussianBlur(rng.normal(0,1,(h,w)).astype('f4'),(0,0),7)[...,None]*60+cv2.resize(rng.normal(0,5,(h,w//14)).astype('f4'),(w,h))[...,None]
+    a[...,:3]=base.clip(0,255);a[...,3]=255
+    for s in (0,1):
+        e=cv2.GaussianBlur(np.cumsum(rng.normal(0,2.2,h)).astype('f4')[None],(0,0),1.2)[0];e=e-e.min()+4
+        for y in range(h):
+            if s:a[y,w-int(e[y]):,3]=0
+            else:a[y,:int(e[y]),3]=0
+    im=Image.fromarray(a)
+    if t:
+        l=Image.new('L',(w,h),0);dd=ImageDraw.Draw(l);f=F('CaveatBrush.ttf',112);b=dd.textbbox((0,0),t,font=f)
+        dd.text(((w-b[2]+b[0])//2-b[0],(h-b[3]+b[1])//2-b[1]),t,font=f,fill=240);l=l.rotate(.8,Image.BICUBIC);al=im.getchannel('A');im.paste(ink,(0,0),l);im.putalpha(al)
+    im.save(f'tex/{fn}.png')
+def clothtex(fn,col,seed,w=420,h=520,mel=0):
+    r=np.random.default_rng(seed);yy,xx=np.mgrid[:h,:w]
+    k=np.sin(xx*2*np.pi/6)*np.cos((yy+np.abs((xx%6)-3)*1.4)*2*np.pi/6)
+    n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.1)*3
+    big=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),30)*30
+    v=1+.10*k+.10*n+.08*big;a=np.array(col)[None,None]*v[...,None]
+    if mel:a+=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.5,sigmaY=.6)[...,None]*mel
+    al=np.full((h,w),255,np.uint8)
+    def ed(n):
+        e=cv2.GaussianBlur(np.cumsum(r.normal(0,1,n)).astype('f4')[None],(0,0),8)[0];return (e-e.min()+3+r.random(n)**6*9).astype(int)
+    for y,(p,q) in enumerate(zip(ed(h),ed(h))):al[y,:p]=0;al[y,w-q:]=0
+    for x,(p,q) in enumerate(zip(ed(w),ed(w))):al[:p,x]=0;al[h-q:,x]=0
+    Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
+
+def portrait(fn,name,sub,bul,prod,hand=None,paper=(250,249,246)):
+    w,h=1050,1485;im=Image.new('RGB',(w,h),paper);d=ImageDraw.Draw(im);logo(im,125,84,210)
+    d.text((w-125,80),'FW 26',font=F('Jost.ttf',38,500),fill=K,anchor='ra');d.line((60,158,w-60,158),fill=K,width=3)
+    d.text((60,178),name,font=F('Jost.ttf',54,600),fill=K);d.text((60,246),sub,font=F('Jost.ttf',36,450),fill=(70,70,74))
+    q=pick(*prod);x0,y0,x1,y1=70,320,w-70,1130;s=min((x1-x0)/q.width,(y1-y0)/q.height);q=q.resize((int(q.width*s),int(q.height*s)),Image.LANCZOS).convert('RGBA')
+    t=Image.new('RGBA',q.size,paper+(255,));t.alpha_composite(q);b=im.crop((0,0,1,1)).resize(q.size);b=np.minimum(np.array(t.convert('RGB')),np.array(b));im.paste(Image.fromarray(b),((w-q.width)//2,(y0+y1-q.height)//2))
+    d.line((60,1190,w-60,1190),fill=K,width=3)
+    for i,t in enumerate(bul):d.text((60,1215+i*54),'-  '+t,font=F('Jost.ttf',40,480),fill=K)
+    if hand:
+        l=Image.new('L',(560,130),0);ImageDraw.Draw(l).text((10,8),hand,font=F('Caveat.ttf',78,600),fill=240);l=l.rotate(4,Image.BICUBIC);im.paste((25,40,110),(520,1290),l)
+    im.save(f'tex/{fn}.png')
+
+import bpy,math,sys
+from mathutils import Vector,noise
+W0,H0,SPP,OUT=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),os.path.abspath(sys.argv[4])
+S=os.path.join(os.getcwd(),'tex')+'/'
+random.seed(4);bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
+R=random.uniform
+def mat(n):
+    m=bpy.data.materials.new(n);m.use_nodes=True;nt=m.node_tree;return m,nt,nt.nodes.get('Principled BSDF')
+def obj(n,v,f,m,uv=None,smooth=True):
+    me=bpy.data.meshes.new(n);me.from_pydata(v,[],f);me.materials.append(m)
+    if uv:
+        l=me.uv_layers.new()
+        for lp in me.loops:l.data[lp.index].uv=uv[lp.vertex_index]
+    if smooth:me.polygons.foreach_set('use_smooth',[True]*len(f))
+    me.update();o=bpy.data.objects.new(n,me);sc.collection.objects.link(o);return o
+# ---- steel wall
+def steel():
+    m,nt,b=mat('steel');N=nt.nodes;L=nt.links
+    b.inputs['Metallic'].default_value=1
+    tc=N.new('ShaderNodeTexCoord');
+    def nz(scale,sx,sy,det=4):
+        mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(sx,sy,1);L.new(tc.outputs['Object'],mp.inputs[0])
+        t=N.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=scale;t.inputs['Detail'].default_value=det;L.new(mp.outputs[0],t.inputs['Vector']);return t.outputs[0]
+    def rng(x,a,c):
+        r=N.new('ShaderNodeMapRange');r.inputs[1].default_value=.3;r.inputs[2].default_value=.7;r.inputs[3].default_value=a;r.inputs[4].default_value=c;L.new(x,r.inputs[0]);return r.outputs[0]
+    cl=nz(3,1,1,8);br=nz(30,1,40);fine=nz(900,1,1,2)
+    r1=rng(cl,.36,.5);r2=rng(br,-.03,.03);ad=N.new('ShaderNodeMath');L.new(r1,ad.inputs[0]);L.new(r2,ad.inputs[1]);L.new(ad.outputs[0],b.inputs['Roughness'])
+    cr=N.new('ShaderNodeMix');cr.data_type='RGBA';L.new(rng(nz(5,1,.6,10),0,1),cr.inputs['Factor']);cr.inputs['A'].default_value=(.40,.415,.42,1);cr.inputs['B'].default_value=(.50,.51,.51,1);L.new(cr.outputs['Result'],b.inputs['Base Color'])
+    bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.06;bp.inputs['Distance'].default_value=.0006;L.new(fine,bp.inputs['Height'])
+    b2=N.new('ShaderNodeBump');b2.inputs['Strength'].default_value=.25;b2.inputs['Distance'].default_value=.004;L.new(nz(2.2,1,1,1),b2.inputs['Height']);L.new(bp.outputs[0],b2.inputs['Normal']);L.new(b2.outputs[0],b.inputs['Normal'])
+    return m
+dk,_,b=mat('dark');b.inputs['Base Color'].default_value=(.01,.01,.01,1)
+def box(x0,x1,y0,y1,z0,z1,m,bev=.0015):
+    v=[(x,y,z) for z in(z0,z1) for y in(y0,y1) for x in(x0,x1)]
+    o=obj('box',v,[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)],m,smooth=False)
+    if bev:
+        q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=3
+    return o
+def cyl(x,y,z,r,h,m,seg=40):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=seg,radius=r,depth=h,location=(x,y,z+h/2));o=bpy.context.object;o.data.materials.append(m)
+    q=o.modifiers.new('b','BEVEL');q.width=min(r,h)*.18;q.segments=3;q.limit_method='ANGLE'
+    o.data.polygons.foreach_set('use_smooth',[len(p.vertices)==4 for p in o.data.polygons]);return o
+# ---- paper
+def img(n,m,nt,b,alpha=False):
+    t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+n+'.png');t.interpolation='Cubic';t.extension='EXTEND';nt.links.new(t.outputs[0],b.inputs['Base Color'])
+    if alpha:nt.links.new(t.outputs[1],b.inputs['Alpha'])
+    return t
+def bump(nt,b,scale,st,dist):
+    t=nt.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=scale;t.inputs['Detail'].default_value=3
+    c=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(c.outputs['Object'],t.inputs['Vector'])
+    p=nt.nodes.new('ShaderNodeBump');p.inputs['Strength'].default_value=st;p.inputs['Distance'].default_value=dist;nt.links.new(t.outputs[0],p.inputs['Height']);nt.links.new(p.outputs[0],b.inputs['Normal'])
+def pmat(n,rough=.62,alpha=False,sp=.35):
+    m,nt,b=mat(n);img(n,m,nt,b,alpha);b.inputs['Roughness'].default_value=rough;b.inputs['Specular IOR Level'].default_value=sp;return m,nt,b
+def grid(n,x,y,w,h,rot,zf,m,nx=48,ny=36):
+    v=[];uv=[];c,s=math.cos(rot),math.sin(rot)
+    for j in range(ny+1):
+        for i in range(nx+1):
+            u,t=i/nx,j/ny;px,py=(u-.5)*w,(t-.5)*h
+            v.append((x+px*c-py*s,y+px*s+py*c,zf(u,t,px,py)));uv.append((u,t))
+    return obj(n,v,[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)],m,uv)
+mg,_,b=mat('mag');b.inputs['Metallic'].default_value=1;b.inputs['Base Color'].default_value=(.72,.71,.69,1);b.inputs['Roughness'].default_value=.2
+def paper(n,x,y,w,h,rot=0,pins=(1,1,1,1),z=.0008,mags=True,pin=None):
+    rot=math.radians(rot);m,nt,b=pmat(n);bump(nt,b,350,.12,.0004)
+    P=[(.028,.965),(.972,.965),(.028,.035),(.972,.035)];off=random.random()*99;cu=[random.uniform(.016,.03) for _ in P];ed=[random.uniform(.002,.008) for _ in range(4)]
+    def zf(u,t,px,py):
+        q=z+.0012*(1+noise.noise(Vector((px*7+off,py*7,0))))
+        for k,(a,c) in enumerate(P):
+            d=math.hypot((u-a)*w,(t-c)*h)
+            if not pins[k]:q+=cu[k]*max(0,1-d/.085)**2
+        q+=ed[0]*math.sin(math.pi*u)**2*t**8+ed[1]*math.sin(math.pi*u)**2*(1-t)**8+ed[2]*math.sin(math.pi*t)**2*u**10+ed[3]*math.sin(math.pi*t)**2*(1-u)**10
+        for k,(a,c) in enumerate(P):
+            if pins[k]:
+                d=math.hypot((u-a)*w,(t-c)*h);f=math.exp(-(d/.022)**2);q=q*(1-f)+z*f
+        return q
+    grid(n,x,y,w,h,rot,zf,m)
+    if mags:
+        for k,(a,c) in enumerate(P):
+            if pins[k]:
+                px=(a-.5)*w+random.uniform(-.002,.002);py=(c-.5)*h+random.uniform(-.002,.002)
+                X_,Y_=x+px*math.cos(rot)-py*math.sin(rot),y+px*math.sin(rot)+py*math.cos(rot);(pin(X_,Y_,z,k) if pin else cyl(X_,Y_,z,.0036,.0042,mg))
+def tape(n,x,y,w,h,rot,z=.0025,k=0):
+    m,nt,b=pmat(n,.5,True);bump(nt,b,160,.5,.0008)
+    o=random.random()*50
+    grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+.0004*(1+noise.noise(Vector((px*60+o,py*18,1))))+.004*max(0,u-.93)/.07*k,m,60,10)
+def cloth(n,x,y,w,h,rot,z,lift=.006,seg=40):
+    m,nt,b=pmat(n,.95,True,.1);b.inputs['Sheen Weight'].default_value=.25;b.inputs['Sheen Roughness'].default_value=.5;bump(nt,b,900,.5,.0006);o=random.random()*90
+    e=grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+.0022*(1+noise.noise(Vector((px*28+o,py*28,0))))+lift*(1-t)**3*(.5+.5*math.sin(u*5+o)),m,seg,seg)
+    q=e.modifiers.new('s','SOLIDIFY');q.thickness=.0014;q.offset=1
+# ---- stones
+GL=[]
+for i,(c,r) in enumerate([((.95,.96,1),.04),((.85,.88,.95),.07),((1,.93,.85),.05),((.65,.02,.04),.06),((.05,.12,.7),.06),((.02,.4,.12),.06),((.9,.25,.5),.06)]):
+    m,_,b=mat('st%d'%i);b.inputs['Metallic'].default_value=1;b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;b.inputs['Coat Weight'].default_value=1;GL.append(m)
+def gem(m):
+    v=[];n=8
+    for r,z,o in((1,0,0),(1,.18,0),(.80,.48,.5),(.52,.66,0)):
+        for k in range(n):a=(k+o)*2*math.pi/n;v.append((r*math.cos(a),r*math.sin(a),z))
+    f=[tuple(range(24,32))]
+    for k in range(n):
+        q=(k+1)%n;f+=[(k,q,8+q,8+k),(8+k,8+q,16+k),(16+k,8+q,16+q),(16+k,16+q,24+q),(16+k,24+q,24+k)]
+    me=bpy.data.meshes.new('gem');me.from_pydata(v,[],f);me.materials.append(m);me.update();return me
+GM=[gem(m) for m in GL]
+def stone(x,y,z,r,k,tilt=.12,any=False):
+    o=bpy.data.objects.new('g',GM[k]);o.location=(x,y,z);o.scale=(r,)*3
+    o.rotation_euler=(R(0,6.3),R(0,6.3),R(0,6.3)) if any else (R(-tilt,tilt),R(-tilt,tilt),R(0,6.3));sc.collection.objects.link(o)
+def zipbag(bx,by,bw=.125,bh=.165):
+    # ---- zip bag with loose stones
+    pm,nt,b=mat('poly');b.inputs['Transmission Weight'].default_value=1;b.inputs['Roughness'].default_value=.08;b.inputs['IOR'].default_value=1.12;b.inputs['Specular IOR Level'].default_value=.9;b.inputs['Alpha'].default_value=.30;b.inputs['Coat Weight'].default_value=.6;b.inputs['Coat Roughness'].default_value=.06;bump(nt,b,38,.55,.004)
+    def bag(u,t,px,py):
+        f=(1-abs(2*u-1)**6)*(1-abs(2*t-1)**8);return .003+f*(.004+.010*math.exp(-((t-.16)/.17)**2))+.0014*noise.noise(Vector((px*45,py*22,3)))*f
+    grid('bag',bx,by,bw,bh,.02,bag,pm,70,80)
+    ln,_,b=mat('zip');b.inputs['Base Color'].default_value=(.75,.78,.8,1);b.inputs['Roughness'].default_value=.25;b.inputs['Alpha'].default_value=.55
+    for q in(.060,.0575):box(bx-bw/2,bx+bw/2,by+q-.0005,by+q+.0005,.0035,.005,ln,.0003)
+    for s in(-1,1):box(bx+s*bw/2-.0008,bx+s*bw/2+.0008,by-bh/2,by+bh/2,.002,.0034,ln,.0003)
+
+def ramp(nt,x,a,b,c,d):
+    r=nt.nodes.new('ShaderNodeMapRange')
+    for i,v in zip((1,2,3,4),(a,b,c,d)):r.inputs[i].default_value=v
+    nt.links.new(x,r.inputs[0]);return r.outputs[0]
+def noisen(nt,scale,det=4,sx=1,sy=1,rough=.5):
+    N=nt.nodes;c=N.new('ShaderNodeTexCoord');m=N.new('ShaderNodeMapping');m.inputs['Scale'].default_value=(sx,sy,1);nt.links.new(c.outputs['Object'],m.inputs[0])
+    t=N.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=scale;t.inputs['Detail'].default_value=det;t.inputs['Roughness'].default_value=rough;nt.links.new(m.outputs[0],t.inputs['Vector']);return t.outputs[0]
+def mixc(nt,f,a,b):
+    x=nt.nodes.new('ShaderNodeMix');x.data_type='RGBA';nt.links.new(f,x.inputs['Factor'])
+    for k,v in(('A',a),('B',b)):
+        if isinstance(v,tuple):x.inputs[k].default_value=(*v,1)
+        else:nt.links.new(v,x.inputs[k])
+    return x.outputs['Result']
+def bumps(nt,b,L):
+    prev=None
+    for h,st,di in L:
+        p=nt.nodes.new('ShaderNodeBump');p.inputs['Strength'].default_value=st;p.inputs['Distance'].default_value=di;nt.links.new(h,p.inputs['Height'])
+        if prev:nt.links.new(prev,p.inputs['Normal'])
+        prev=p.outputs[0]
+    nt.links.new(prev,b.inputs['Normal'])
+def concrete(a=(.36,.355,.34),d=(.22,.217,.21)):
+    m,nt,b=mat('beton');v=nt.nodes.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=55
+    c=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(c.outputs['Object'],v.inputs['Vector'])
+    pore=ramp(nt,v.outputs['Distance'],.05,.13,0,1)
+    f=ramp(nt,noisen(nt,2.6,10,1,.6,.62),.35,.68,0,1);q=mixc(nt,f,a,d);q=mixc(nt,ramp(nt,noisen(nt,60,6),.55,.8,0,.35),q,(.5,.49,.47));q=mixc(nt,pore,(.10,.098,.095),q)
+    nt.links.new(q,b.inputs['Base Color']);b.inputs['Roughness'].default_value=.82;b.inputs['Specular IOR Level'].default_value=.3
+    bumps(nt,b,[(noisen(nt,4,3),.4,.01),(noisen(nt,120,6),.25,.0015),(pore,.6,.0015)]);return m
+def simple(n,col,rough=.5,metal=0,**k):
+    m,nt,b=mat(n);b.inputs['Base Color'].default_value=(*col,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
+    for q,v in k.items():b.inputs[q.replace('_',' ')].default_value=v
+    return m
+def torus(x,y,z,R_,r,m,sz=1):
+    bpy.ops.mesh.primitive_torus_add(location=(x,y,z),major_radius=R_,minor_radius=r,major_segments=128,minor_segments=20);o=bpy.context.object;o.scale[2]=sz;o.data.materials.append(m);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));return o
+def disc(tex,x,y,R_,z,rot=0):
+    # yuvarlak gergin kumaş, tex/<tex>.png kare görsel
+    m,nt,b=pmat(tex,.85,False,.2);bump(nt,b,700,.35,.0005);v=[(x,y,z+.001)];uv=[(.5,.5)];f=[];n=96
+    for k in range(n):a=2*math.pi*k/n;v.append((x+R_*math.cos(a),y+R_*math.sin(a),z));uv.append((.5+.5*math.cos(a-rot),.5+.5*math.sin(a-rot)))
+    for k in range(n):f.append((0,1+k,1+(k+1)%n))
+    obj('disc',v,f,m,uv)
+# ---- room & light
+rm,_,b=mat('room');b.inputs['Base Color'].default_value=(.42,.41,.39,1);b.inputs['Roughness'].default_value=.9
+box(-3,3.2,-1.3,-1.25,-.2,4.5,rm,0);box(3.2,3.25,-1.3,1.9,-.2,4.5,rm,0);box(-3,3.2,1.9,1.95,-.2,4.5,rm,0);box(-3,3.2,-1.3,1.9,4.5,4.55,rm,0)
+def area(loc,to,sx_,sy_,e,c):
+    l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=sx_;l.size_y=sy_;l.energy=e;l.color=c;o=bpy.data.objects.new('a',l);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
+def render(exp=.95,amb=.12,cam=(.03,-.02,1.5),rot=(2.4,.84,.6)):
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.75,.8,.85,1);w.node_tree.nodes['Background'].inputs[1].default_value=amb
+    c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);sc.collection.objects.link(co);sc.camera=co
+    co.location=cam;co.rotation_euler=tuple(math.radians(v) for v in rot)
+    c.sensor_fit='VERTICAL';c.sensor_height=24;c.lens=12/math.tan(math.atan(.612/1.5));c.dof.use_dof=False
+    sc.render.engine='CYCLES';sc.cycles.samples=SPP;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.max_bounces=8;sc.cycles.transparent_max_bounces=16;sc.cycles.sample_clamp_indirect=6;sc.cycles.adaptive_threshold=.02
+    sc.render.resolution_x=W0;sc.render.resolution_y=H0;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=exp
+    sc.render.filepath=OUT;bpy.ops.render.render(write_still=True)

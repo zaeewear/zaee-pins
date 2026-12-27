@@ -25,7 +25,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | # | Koleksiyon | Duvar | Durum |
 |---|---|---|---|
 | 1 | Taşlı | galvaniz metal, mıknatıs | hazır: tasli-01.jpg |
-| 2 | Nakışlı hoodie ve eşofman | ham beton, bant | |
+| 2 | Nakışlı hoodie ve eşofman | ham beton, bant | hazır: nakisli-02.jpg |
 | 3 | Denim ve baggy | mantar pano, iğne, denim parçaları | |
 | 4 | Bereler ve aksesuar | koyu ahşap, zımba | |
 | 5 | Triko ve kazak | beyaz tuğla, ip ve mandal | |
@@ -39,3 +39,10 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 13 | Bordo tonları | kontrplak | |
 | 14 | Siyah koleksiyon | açık gri keçe pano | |
 | 15 | Mont ve kışlık | beton blok | |
+
+## Yeni koleksiyon yazarken
+
+`arac/atolye.py` ortak kütüphane (kâğıt, bant, kumaş, taş, poşet, kasnak diski, beton, ışık, kamera); `arac/02-nakisli.py` örnek sahne. Yeni koleksiyon için bunu kopyala:
+`python3 02-nakisli.py 960 1200 24 deneme.png` deneme, `1440 1800 80` son çekim (arka planda), ardından `grade.py`.
+Ürün görsellerini bulmak: `python3 web/ara.py liste.png <ürün adresleri>` numaralı görsel listesi verir ve `J.json`'a ekler. `('g:ad',0)` ise `gorseller/ad.png` kartındaki temiz ürünü alır.
+Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir seçim listesi ver.
