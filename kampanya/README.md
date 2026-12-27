@@ -45,3 +45,8 @@ Star Acid Wash'ta kalan 4 renk sonraki aksama. Bazi karelerde pantolonda NFL tak
 Atlananlar: 14 Giants San (spor kulubu), 15 Yellowstone (dizi/park adi), 16 Spalding (marka).
 Kullanilmayan kareler: Vegas'ta cicekli kot, pijamada Nike logosu gorunen ayakkabilar, atlette ok isaretli 16 ve 18.
 Kullanici 26 Aralik gecesi: birkac gun yazmayacak, soru sorulmasin, is her aksam ayni kurallarla devam etsin.
+
+## 29 Aralik seti (27 Aralik sabahi hazirlandi)
+22 gorsel `hazir`: Fitilli Atlet (3), Puffer Mont (2), Kapusonlu Puffer (2), From The Future (4), Sunset Valley (3), Keten Gomlek (8). Aksam basina 20: son 2 gomlek 30 Aralik'a kalir.
+Keten gomlek icin ayri pano yok, tisort panosuna (984247762253750254) konur.
+Atlananlar: 20-24, 26, 31 (HRD / HRDSTNWYRK / HRS yazisi, baska bir markaya benziyor; 26 ve 31 yalniz adindan), 25 ("1989" ve OFF yazisi, Off-White diline benziyor), 28 One Piece (anime), 30 Look Around (gogusteki yildiz 1984 Olimpiyat amblemine benziyor).

@@ -25,7 +25,7 @@ with ThreadPoolExecutor(6) as e: list(e.map(dl,ids.items()))
 def th(n):
     i=Image.open(f'{out}/src/{n}.webp').convert('RGB').resize((400,560));ImageDraw.Draw(i).text((8,8),n,fill='red',font_size=40);return i
 for c,r in R.items():
-    k=r['kareler'];s=Image.new('RGB',(1600,560*((len(k)+3)//4)),'white')
+    k=[n for n in r['kareler'] if os.path.exists(f'{out}/src/{n}.webp') and os.path.getsize(f'{out}/src/{n}.webp')];s=Image.new('RGB',(1600,560*((len(k)+3)//4)),'white')
     for q,n in enumerate(k): s.paste(th(n),(q%4*400,q//4*560))
     s.save(f"{out}/sheet-{c.replace(' ','-').replace('/','-')}.jpg")
 json.dump({'ad':o['name'],'aciklama':re.sub('<[^>]+>',' ',o.get('description') or ''),'renkler':R},open(out+'/urun.json','w'),ensure_ascii=False,indent=1)

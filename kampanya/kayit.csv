@@ -65,24 +65,38 @@ sira,urun_linki,renk,dosya,durum
 17,https://zaeegiyim.com.tr/fitilli-atlet,Lacivert,017-fitilli-atlet/lacivert-1080x1350.jpg,hazir
 17,https://zaeegiyim.com.tr/fitilli-atlet,Taş,017-fitilli-atlet/tas-1080x1350.jpg,hazir
 17,https://zaeegiyim.com.tr/fitilli-atlet,Siyah,017-fitilli-atlet/siyah-1080x1350.jpg,hazir
-17,https://zaeegiyim.com.tr/fitilli-atlet,Bej,,bekliyor
-17,https://zaeegiyim.com.tr/fitilli-atlet,Gri,,bekliyor
-17,https://zaeegiyim.com.tr/fitilli-atlet,Füme,,bekliyor
-18,https://zaeegiyim.com.tr/puffer-premium-oversize-mont,,,bekliyor
-19,https://zaeegiyim.com.tr/kapusonlu-oversize-premium-puffer-mont,,,bekliyor
-20,https://zaeegiyim.com.tr/migrants-nakisli-oversize-tisort,,,bekliyor
-21,https://zaeegiyim.com.tr/h-baskili-oversize-tisort,,,bekliyor
-22,https://zaeegiyim.com.tr/hrdstqg-baskili-oversize-tisort,,,bekliyor
-23,https://zaeegiyim.com.tr/parcali-oversize-tisort,,,bekliyor
-24,https://zaeegiyim.com.tr/sarmasik-nakisli-premium-tisort,,,bekliyor
-25,https://zaeegiyim.com.tr/1989-baskilin-oversize-acid-wash-tisort,,,bekliyor
-26,https://zaeegiyim.com.tr/hrs-tasli-oversize-premium-tisort,,,bekliyor
-27,https://zaeegiyim.com.tr/parcali-from-the-future-baskili-oversize-tisort,,,bekliyor
-28,https://zaeegiyim.com.tr/one-piece-baskili-oversize-tisort,,,bekliyor
-29,https://zaeegiyim.com.tr/sunset-valley-baskili-yaka-ve-kol-biyeli-oversize-tisort,,,bekliyor
-30,https://zaeegiyim.com.tr/look-around-baskili-oversize-tisort,,,bekliyor
-31,https://zaeegiyim.com.tr/hrs-sanatsal-sarmasik-premium-tisort,,,bekliyor
-32,https://zaeegiyim.com.tr/oversize-keten-gomlek,,,bekliyor
+17,https://zaeegiyim.com.tr/fitilli-atlet,Bej,017-fitilli-atlet/bej-1080x1350.jpg,hazir
+17,https://zaeegiyim.com.tr/fitilli-atlet,Gri,017-fitilli-atlet/gri-1080x1350.jpg,hazir
+17,https://zaeegiyim.com.tr/fitilli-atlet,Füme,017-fitilli-atlet/fume-1080x1350.jpg,hazir
+18,https://zaeegiyim.com.tr/puffer-premium-oversize-mont,Yanık Turuncu,018-puffer-mont/yanik-turuncu-1080x1350.jpg,hazir
+18,https://zaeegiyim.com.tr/puffer-premium-oversize-mont,Çam Yeşili,018-puffer-mont/cam-yesili-1080x1350.jpg,hazir
+19,https://zaeegiyim.com.tr/kapusonlu-oversize-premium-puffer-mont,Saks Mavi,019-kapusonlu-puffer/saks-mavi-1080x1350.jpg,hazir
+19,https://zaeegiyim.com.tr/kapusonlu-oversize-premium-puffer-mont,Çam Yeşili,019-kapusonlu-puffer/cam-yesili-1080x1350.jpg,hazir
+20,https://zaeegiyim.com.tr/migrants-nakisli-oversize-tisort,,,atlandi
+21,https://zaeegiyim.com.tr/h-baskili-oversize-tisort,,,atlandi
+22,https://zaeegiyim.com.tr/hrdstqg-baskili-oversize-tisort,,,atlandi
+23,https://zaeegiyim.com.tr/parcali-oversize-tisort,,,atlandi
+24,https://zaeegiyim.com.tr/sarmasik-nakisli-premium-tisort,,,atlandi
+25,https://zaeegiyim.com.tr/1989-baskilin-oversize-acid-wash-tisort,,,atlandi
+26,https://zaeegiyim.com.tr/hrs-tasli-oversize-premium-tisort,,,atlandi
+27,https://zaeegiyim.com.tr/parcali-from-the-future-baskili-oversize-tisort,Kobalt Mavi,027-from-the-future/kobalt-mavi-1080x1350.jpg,hazir
+27,https://zaeegiyim.com.tr/parcali-from-the-future-baskili-oversize-tisort,Siyah,027-from-the-future/siyah-1080x1350.jpg,hazir
+27,https://zaeegiyim.com.tr/parcali-from-the-future-baskili-oversize-tisort,Beyaz,027-from-the-future/beyaz-1080x1350.jpg,hazir
+27,https://zaeegiyim.com.tr/parcali-from-the-future-baskili-oversize-tisort,Gümüş Gri,027-from-the-future/gumus-gri-1080x1350.jpg,hazir
+28,https://zaeegiyim.com.tr/one-piece-baskili-oversize-tisort,,,atlandi
+29,https://zaeegiyim.com.tr/sunset-valley-baskili-yaka-ve-kol-biyeli-oversize-tisort,Beyaz,029-sunset-valley/beyaz-1080x1350.jpg,hazir
+29,https://zaeegiyim.com.tr/sunset-valley-baskili-yaka-ve-kol-biyeli-oversize-tisort,Kobalt Mavi,029-sunset-valley/kobalt-mavi-1080x1350.jpg,hazir
+29,https://zaeegiyim.com.tr/sunset-valley-baskili-yaka-ve-kol-biyeli-oversize-tisort,Buğday,029-sunset-valley/bugday-1080x1350.jpg,hazir
+30,https://zaeegiyim.com.tr/look-around-baskili-oversize-tisort,,,atlandi
+31,https://zaeegiyim.com.tr/hrs-sanatsal-sarmasik-premium-tisort,,,atlandi
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Beyaz,032-keten-gomlek/beyaz-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Siyah,032-keten-gomlek/siyah-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Kobalt Mavi,032-keten-gomlek/kobalt-mavi-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Buğday,032-keten-gomlek/bugday-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Baby Blue,032-keten-gomlek/baby-blue-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Koyu Kahverengi,032-keten-gomlek/koyu-kahverengi-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Pembe,032-keten-gomlek/pembe-1080x1350.jpg,hazir
+32,https://zaeegiyim.com.tr/oversize-keten-gomlek,Bordo,032-keten-gomlek/bordo-1080x1350.jpg,hazir
 33,https://zaeegiyim.com.tr/keten-baggy-pantolon-1,,,bekliyor
 34,https://zaeegiyim.com.tr/sandstorm-baskili-oversize-tisort,,,bekliyor
 35,https://zaeegiyim.com.tr/cherry-baskili-oversize-tisort,,,bekliyor
