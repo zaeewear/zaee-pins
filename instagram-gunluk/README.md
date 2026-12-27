@@ -31,6 +31,13 @@ Instagram gönderisi çıktıktan hemen sonra tek `create_pins_batch`: kapak har
 - Görsel raw adresi, link ürün sayfası (kapanışta ana sayfa), başlık "Ürün, Renk | ZAEE", sayfadaki dille kısa açıklama, 4-5 hashtag, alt metin. Metinde fiyat yok.
 - idempotency_key `zaee-ig-NNN-<sayfa>`. Bir dakika sonra tek `list_pins` ile doğrula. Zaman aşımında aynı anahtarla gönder.
 
+## Müzikli Reels (kullanıcı, 27 Aralık 2026: "her gün bir tane videolu paylaş", kaydırmalılara ek)
+Instagram bağlantısı müziği yalnızca Reels'te kabul ediyor (fotoğraf ve kaydırmalı taslağı reddedildi, denendi). Günde 1, akşam çalışmasında, günün en iyi kaydırmalısından.
+1. Sayfaları kapakta "kaydır" yazısı ve oku olmadan yeniden kur. `reel.py <sayfa klasörü> <çıktı.mp4>` (7 sayfa için; sayfa sayısı değişirse `range(1,8)` ve `i<6` değerlerini değiştir). Karelere bak, `NNN-konu/reel.mp4` olarak push et, adreste commit numarasını kullan.
+2. Şarkı: n8n `c3g7alXvgFPvkjuv` (deneme akışı, yayınlamaz) `ig_audio` uç noktası, arama parametresi `search_query`; arama olmadan o günün trend listesi gelir. Ürünün ruhuna göre: hoodie/streetwear Drift Skunk 1039098790480932, Phonk 643389928404502, Boom Bap 1035303666061396; sanat serisi Beethoven Moonlight Sonata 550177149656126, Satie Gymnopedie 1 271420880465004; sakin lofi/piyano Lofi Street 544713431841568, Peaceful Piano 2477944699150252. Üst üste aynı şarkı yok. Dinî, siyasi, yas veya küfürlü şarkı kullanma; şarkıları dinleyemiyoruz, adına ve türüne bak.
+3. Paylaşım: n8n `KcNtZoonNT26dL2N` (manual, webhook, body: publish true, video_url, audio_id, caption). Açıklama kaydırmalıdakinden farklı. Belirsizlikte `KaW07cMi6zVVe90b` ile bak, çift paylaşma.
+
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
 - 002, 27 Aralık 2026: https://www.instagram.com/p/DhdEqGmiiOq/
+- 002 Reels, 27 Aralık 2026 (Drift Skunk, Company Money): https://www.instagram.com/reel/DhdGjPmObWq/
