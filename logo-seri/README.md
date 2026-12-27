@@ -32,29 +32,43 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 - `araclar/eclipse_geo.py` 2D şekil -> yükseklik haritası, `krom_render.py` 3D render, `env.py` stüdyo ışığı, `poster.py` pin kompozisyonu.
   Scriptler çalışma klasöründe `f/new-rocker.ttf` ve `env.py` bekler; `fontlar/` içinden kopyala.
 
-## Fikir sırası (bitince yenilerini ekle)
-1. ZAEECLIPSE: krom, oniks tutulma, taşlı halka
-2. ZAEECHO: kemik zemin, tek mürekkep; ses dalgası gibi akan ince çizgiler kalınlaşıp harflere dönüşüyor
-3. ZAEERA: bina gibi çizilmiş harfler (merdiven, kemer, pencere), kiremit cephe, sert güneş, kobalt vurgu
-4. ZAEEDEN: nakış dokulu yılan, elma, krem ve yeşil iplik
-5. ZAEEMBER: kömürleşmiş gotik harfler, kor ve kıvılcım
-6. ZAEETERNAL: elle çizilmiş ince sigil harfler, bordo üstüne kemik rengi
-7. ZAEENOIR: fotokopi/halftone fanzin, yırtık kâğıt
-8. ZAEETHERMAL: ısı kamerası renk geçişi
-9. ZAEEROSE: halftone gül ve ince serif yazı
-10. ZAEEPIXEL: 8-bit / dot matrix ekran
-11. ZAEELASTIC: ZAE + ELASTIC, esneyip sarkan tipografi
-12. ZAEECLECTIC: ZAE + ECLECTIC, her harf farklı teknikte kolaj
-13. ZAEEGO: ZAE + EGO, ayna yansımalı ambigram
-14. ZAEEXIT: ZAE + EXIT, yol tabelası / trafik grafiği
-15. ZAEELEKTRA: neon tüp ve elektrik arkı
-16. ZAEENGRAVED: ZAE + ENGRAVED, eski banknot gravürü
-17. ZAEELEMENT: su, taş, buz dokulu harfler
-18. ZAEEMBLEM: ZAE + EMBLEM, üniversite arması / chenille yama
-19. ZAEEVIL EYE yerine ZAEEYE: ZAE + EYE, göz sembollü amblem
-20. ZAEEDGE: ZAE + EDGE, kâğıt kesim katmanlar
+- `araclar/lib.py`: ortak kütüphane (yazı, sdf, ışık, gölge, saten nakış, kumaş, zarf bükme, bıçak çizgi). `club.py` şönil + keçe örneği.
+- `araclar/denemeler.py`: 1000x1000 ön denemeler (club, studio, archive, eternal, rose). Bunlar taslaktır; tam boyda baştan işlenmeden yayınlanmaz.
+
+## Marka brifi (kullanıcı, 28 Aralık 2026)
+- Hepsi ZAEE'ye bağlı: ZAEE, ZAEECLUB, ZAEESTUDIO, ZAEECULTURE, ZAEEARCHIVE örnek; anlamlı, uluslararası duran yeni isimler türet.
+- Her seferinde TEK tasarım, tek görsel. 20'li kolaj yapılmayacak (kullanıcı vazgeçti).
+- Bir logonun yazısını, rengini, efektini değiştirip yeni diye sunma. Her biri farklı fikir, silüet, tipografi, kompozisyon.
+- Hepsi metalik, gotik, yıldızlı, taçlı, armalı olmasın. Premium demek siyah, beyaz, altın demek değil; renkte cesur ol.
+- Tişört, hoodie, nakış, baskıda kullanılabilecek GİYİLEBİLİR grafik olsun; galeri posteri gibi durmasın.
+- Mockup, sunum başlığı, açıklama, dekoratif çerçeve yok. Uydurma kuruluş yılı, marka geçmişi, tescil işareti yok.
+- Yönler: vintage/distressed baskı, özel lettering, blackletter, kaligrafi, heritage arma, spor kulübü, krom, cam, graffiti, nakış, halı,
+  kumaş, retro motorsport, avangart, Y2K, minimal sembol, alışılmadık malzemeler. Liste sınır değil.
+
+## Elenenler
+`elenen/`: 02 ZAEECHO (çizgi poster), 03 ZAEERA (mimari harf). Kullanıcı beğenmedi, YAYINLANMAZ, benzeri yapılmaz.
+
+## Fikir sırası (öneri; bitince yenilerini ekle)
+1. ZAEEARCHIVE: yıkanmış tişörtte çatlamış serigrafi, halkalı gezegen
+2. ZAEEROSE: tram gül, old english yazı, pembe ve kırmızı
+3. ZAEESTUDIO: kahve kumaşta buz mavisi iplikle kaligrafi nakış
+4. ZAEETOWN: graffiti throw-up, kalın kontur, blok gölge, nane ve mor
+5. ZAEELOOM: Anadolu kilimi, ilmek ilmek dokunmuş ZAEE, kök boya renkleri
+6. ZAEETERNAL: sıfırdan çizilmiş sigil harfler (taslağı daha yoğun ve keskin olmalı)
+7. ZAEERACE: retro motorsport, hız çizgileri, turuncu ve mavi
+8. ZAEEYE: badem göz biçimine dolan harfler, ortada iris
+9. ZAEEMBER: hot rod alevli harfler, turkuaz zemin
+10. ZAEEICE: renk geçişi önünde kalın cam harfler (Blender)
+11. ZAEEMINT: banknot gravürü ve giyoş çizgileri
+12. ZAEEDREAM: 70'ler psikedelik harfler, daireyi dolduran lettering
+13. ZAEERIOT: yırtık kâğıtlardan fidye notu kolajı
+14. ZAEELUX: denim üstünde taş işleme el yazısı
+15. ZAEEUNITED: lale motifli dokuma futbol arması
+16. ZAEE: kare kufi mantığında tek renk mühür
+17. ZAEESIGNAL: flip-dot tabela
+18. ZAEEFLUX: akan sıvı krom, açık renk zemin
+19. ZAEEHEAT: ısı haritası renkleri
+20. ZAEEDEN: nakış yılan ve elma
 
 ## Hazır bekleyen
-Bakıldı, yayına hazır; sırayla, her çalışmada biri:
-- 02 ZAEECHO: `pin/02-zaeecho.jpg`
-- 03 ZAEERA: `pin/03-zaeera.jpg`
+Yok.
