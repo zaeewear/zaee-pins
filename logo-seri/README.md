@@ -69,3 +69,6 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 
 ## Hazır bekleyen
 Yok.
+
+## Sonraki turda önce bak
+- 06 ve 07 pinleri 00:36 itibarıyla PinBridge tarafında hâlâ "publishing". get_pin ile bak; çıktıysa pinterest_id yaz, yeniden GÖNDERME; failed ise retry_pin ile bir kez.
