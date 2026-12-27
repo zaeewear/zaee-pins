@@ -51,8 +51,6 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 ## Fikir sırası (öneri; bitince yenilerini ekle)
 2. ZAEEROSE: tram gül, old english yazı, pembe ve kırmızı
 3. ZAEESTUDIO: kahve kumaşta buz mavisi iplikle kaligrafi nakış
-4. ZAEETOWN: graffiti throw-up, kalın kontur, blok gölge, nane ve mor
-5. ZAEELOOM: Anadolu kilimi, ilmek ilmek dokunmuş ZAEE, kök boya renkleri
 6. ZAEETERNAL: sıfırdan çizilmiş sigil harfler (taslağı daha yoğun ve keskin olmalı)
 7. ZAEERACE: retro motorsport, hız çizgileri, turuncu ve mavi
 8. ZAEEYE: badem göz biçimine dolan harfler, ortada iris
