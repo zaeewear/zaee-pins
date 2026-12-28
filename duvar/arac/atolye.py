@@ -489,3 +489,24 @@ def zipper(P,n=150,open_=.28,col=(.02,.02,.022),z=.004,metal=(.75,.70,.58)):
     me.location=(0,0,-5);p,d=at(open_);a=math.atan2(d.y,d.x);zz=z+BASE[-1](p.x,p.y)+.002
     for (x0,x1,y0,y1,z0,z1) in((-.008,.007,-.0062,.0062,.001,.0045),(.004,.034,-.0045,.0045,.0050,.0068)):
         o=box(x0,x1,y0,y1,z0,z1,mt,.001);o.location=(p.x,p.y,zz);o.rotation_euler=(0,0,a+(.35 if x1>.01 else 0))
+def weather(im,fn,seed=1,tear=.35,fade=.1,core=(226,222,212)):
+    # sokak afişi: solma, leke, yırtık (beyaz kâğıt çekirdeği görünür)
+    r=np.random.default_rng(seed);a=np.array(im.convert('RGB')).astype('f4');h,w=a.shape[:2]
+    def nz(s,k=1):
+        n=cv2.GaussianBlur(r.normal(0,1,(h//4+1,w//4+1)).astype('f4'),(0,0),s/4);n=cv2.resize(n,(w,h),interpolation=cv2.INTER_CUBIC);return (n-n.mean())/n.std()*k
+    a=a*(1-fade)+np.array([182,176,164])*fade;a*=(1+.035*nz(60)+.03*nz(14))[...,None]
+    st=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),sigmaX=5,sigmaY=130);st=st/st.std();a*=(1-.05*np.clip(st-.6,0,2))[...,None]
+    yy,xx=np.mgrid[:h,:w];ed=np.minimum(np.minimum(xx,w-xx)/w,np.minimum(yy,h-yy)/h);f=nz(120)+.35*nz(30)+.16*nz(9)+.07*nz(3)-ed*7.5
+    t=np.quantile(f,1-tear*.30);gone=f>t;c=f+.10*nz(16)+.10*nz(5)>t-.42*(1+.5*nz(70)).clip(.15,2)
+    a[c]=np.array(core)*(1+.03*nz(4))[c][...,None]
+    sc=(nz(26)+.6*nz(6)>3.0)&~gone;a[sc]=np.array(core)*.97
+    al=np.where(gone,0,255).astype(np.uint8);Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
+def pasted(n,x,y,w,h,rot=0,z=.0012,peel=0,wr=1.,rough=.7):
+    # tutkallanmış afiş: ince kabarcık ve dikey kırışık; peel: sağ üst köşe sarkması
+    m,nt,b=pmat(n,rough,True,.3);b.inputs['Roughness'].default_value=rough
+    bumps(nt,b,[(ramp(nt,noisen(nt,9,5,2.6,.7,.62),.46,.60,0,1),.55*wr,.008),(noisen(nt,38,5,1.7,.8),.35*wr,.003),(noisen(nt,4,3),.4*wr,.01)]);o=random.random()*99
+    def zf(u,t,px,py):
+        q=z+.0016*(1+noise.noise(Vector((px*9+o,py*4,0))))
+        if peel:q+=peel*max(0,(u*.6+t-1.18)/.42)**1.7
+        return q
+    return grid(n,x,y,w,h,math.radians(rot),zf,m,60,60)

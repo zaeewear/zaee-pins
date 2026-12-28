@@ -32,7 +32,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 4 | Bereler ve aksesuar | yağmurlu vitrin camı, siluet kesim çıkartmalar, cam kalemi yazı | hazır: bere-04.jpg |
 | 5 | Triko ve kazak | ahşap masa, açık dergi, yün yumakları, sabah ışığı | hazır: triko-05.jpg |
 | 6 | Zip hoodie | siyah dolaplar, telefon flaşı, sprey yazı, fotokopi, etiket bandı, metal fermuar | hazır: zip-06.jpg |
-| 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | |
+| 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | hazır: tisort-07.jpg |
 | 8 | Kışlık eşofman | buğulu cam, kış günü | |
 | 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | |
 | 10 | HRDSTN | paslı çelik kepenk | |
