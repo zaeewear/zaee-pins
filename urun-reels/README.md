@@ -44,5 +44,6 @@ Pano düzeni oturumunun ilettiği kullanıcı isteği: "yavaş yavaş sırayla y
 Pano (kullanıcının 27 Aralık pano düzeni; görev metnindeki Accessories kuralının yerine geçer): günlük tek bere pini ZAEE Beanies 984247762254046171 panosuna gider, Accessories'e değil. Tişört 984247762254046103, taşlı hoodie/zip/eşofman 984247762254046104, Art Collection 984247762254046105.
 Not: 27 Aralık'ta Signature Premium Beanie'nin 10'dan fazla renk pini çıktı; yeni bereden önce list_pins ile çıkan renklere bak, gerekirse başka bere modeline geç.
 
-## 28 Aralık Pinterest payı: 1 pin
-Hesapta o gün en çok 65 pin (kullanıcı isteği, kampanya sohbeti iletti; tablo: dal claude/brave-shannon-l0w0uh, kampanya/GUNLUK_PLAN_2026-12-28.md). Yalnız 13:00 Reels'inin pini atılır. 09:00 ve 19:00 Reels pinleri ile bere sonraki günlere kalır, kayit.csv'de "pin bekliyor" yaz. Instagram'da üç Reels aynen çıkar. Aynı sohbetten yeni sayı gelirse ona uy.
+## Pinterest sınırı kalktı (28 Aralık 09:52)
+Kampanya sohbeti, kullanıcının "herkes normal günlük rutinine dönsün, sayıya takılmayın" dediğini iletti: 65'lik günlük pay bitti. Her Reels'in pini ve günlük bere yine atılır; create_schedule ile, list_schedules'ta (status scheduled) en az 10 dakika boş olan bir saate.
+Yayında n8n çağrısı onay penceresi açabiliyor; cevapsız kapanırsa hiçbir şey yayınlanmaz. Önce search_executions ile bak, sonra tekrar gönder.
