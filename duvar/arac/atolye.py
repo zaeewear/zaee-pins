@@ -833,3 +833,54 @@ def pebble(x,y,r,col,z=0):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1,location=(x,y,z+r*.42));o=bpy.context.object;s=R(0,99)
     for v in o.data.vertices:v.co*=1+.22*noise.noise(v.co*1.1+Vector((s,0,0)))+.03*noise.noise(v.co*5)
     o.scale=(r*R(.95,1.25),r*R(.75,1),r*.55);o.rotation_euler=(0,0,R(0,6));m=simple('tas',col,.75);nt=m.node_tree;b=nt.nodes['Principled BSDF'];nt.links.new(mixc(nt,ramp(nt,noisen(nt,3,8),.35,.65,0,1),col,tuple(c*.55 for c in col)),b.inputs['Base Color']);bumps(nt,b,[(noisen(nt,14,6),.4,.02)]);o.data.materials.append(m);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));return o
+def kraft(seed=0,col=(.36,.215,.115)):
+    # oluklu mukavva: lif, dalga çizgisi, sürtünme izi
+    m,nt,b=mat('koli');k=1+.10*math.sin(seed*2.3);c=tuple(v*k for v in col);q=mixc(nt,ramp(nt,noisen(nt,4+seed*.13,9,1,1,.65),.32,.70,0,1),tuple(v*.86 for v in c),tuple(v*1.12 for v in c));q=mixc(nt,ramp(nt,noisen(nt,90,6,.35,3,.7),.60,.74,0,.40),q,tuple(v*.62 for v in c));q=mixc(nt,ramp(nt,noisen(nt,9.3,10,1,.6,.72),.63,.69,0,.55),q,(.52,.37,.24))
+    nt.links.new(q,b.inputs['Base Color']);b.inputs['Roughness'].default_value=.82;b.inputs['Specular IOR Level'].default_value=.2;t=nt.nodes.new('ShaderNodeTexWave');t.inputs['Scale'].default_value=42;t.inputs['Distortion'].default_value=.3;co=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(co.outputs['Object'],t.inputs['Vector']);bumps(nt,b,[(t.outputs[0],.09,.0007),(noisen(nt,3.2,4),.4,.006),(noisen(nt,240,3),.10,.0004)]);return m
+def koli(x0,x1,y0,y1,z,seed,flap=None):
+    # ön yüzü hafif şişmiş, köşeleri ezik koli; flap: 'x' ya da 'y' yönünde kapak birleşimi
+    K=kraft(seed);w,h=x1-x0,y1-y0;box(x0+.002,x1-.002,y0+.002,y1-.002,z-.32,z-.004,K,.004)
+    def zf(u,t,px,py):
+        e=min(u*w,(1-u)*w,t*h,(1-t)*h);q=z+.0045*math.sin(math.pi*u)*math.sin(math.pi*t)-.0045*max(0,1-e/.006)**2+.0016*noise.noise(Vector((px*6+seed,py*6,0)))
+        for a,c in((0,0),(1,0),(0,1),(1,1)):q-=.007*(.5+.5*math.sin(seed*3+a*2+c*5))*max(0,1-math.hypot((u-a)*w,(t-c)*h)/.030)
+        if flap:
+            d=abs((px if flap=='y' else py)-.002);q-=.0045*max(0,1-d/.0035)
+        return q
+    grid('yuz',(x0+x1)/2,(y0+y1)/2,w,h,0,zf,K,150,150)
+    return lambda X,Y:zf((X-x0)/w,(Y-y0)/h,X-(x0+x1)/2,Y-(y0+y1)/2) if x0<=X<=x1 and y0<=Y<=y1 else z-.004
+def on(n,x,y,w,h,rot,H,dz=.0006,rough=.5,sp=.4,cor=(0,0,0,0),alpha=True,m=None,wr=.0005):
+    # yüzeye yapışan kâğıt/etiket/baskı
+    ra=math.radians(rot);o=R(0,99)
+    if m is None:m,nt,b=pmat(n,rough,alpha,sp);bumps(nt,b,[(noisen(nt,26,3),.10,.0012),(noisen(nt,300,3),.06,.0003)])
+    def zf(u,t,px,py):
+        q=H(x+px*math.cos(ra)-py*math.sin(ra),y+px*math.sin(ra)+py*math.cos(ra))+dz+wr*(1+noise.noise(Vector((px*30+o,py*30,0))))
+        for (a,c),k in zip(((0,1),(1,1),(0,0),(1,0)),cor):
+            if k:q+=k*max(0,1-math.hypot((u-a)*w,(t-c)*h)/(.30*min(w,h)))**1.7
+        return q
+    return grid(n,x,y,w,h,ra,zf,m,60,60)
+def ptapetex(fn,L_,w=150,seed=1,ppm=2600,W_=.052):
+    # ZAEE baskılı kahverengi ambalaj bandı
+    H_=int(W_*ppm);W=int(L_*ppm);r=np.random.default_rng(seed);im=Image.new('RGB',(W,H_),(176,124,70));l=LOGO.resize((int(H_*1.15),int(H_*1.15*LOGO.height/LOGO.width)),Image.LANCZOS);x=int(r.integers(-60,10));p=int(H_*1.9)
+    while x<W:im.paste((66,38,18),(x,(H_-l.height)//2),l.point(lambda v:int((255-v)*.92)));x+=p
+    a=np.array(im).astype('f4');n=cv2.GaussianBlur(r.normal(0,1,(H_,W)).astype('f4'),(0,0),sigmaX=16,sigmaY=5);n/=n.std();a*=(1+.035*n)[...,None];al=np.full((H_,W),242,np.uint8)
+    for s in(0,1):
+        e=np.abs(((np.arange(H_)/9)%1)-.5)*14
+        for y in range(H_):k=int(e[y])+1;al[y,:k]=0 if s==0 else al[y,:k];al[y,W-k:]=0 if s else al[y,W-k:]
+    Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
+def ptape(fn,x,y,L_,rot,H,dz=.0012,W_=.052):
+    ptapetex(fn,L_,seed=len(fn)+int(L_*100),W_=W_);m,nt,b=pmat(fn,.16,True,.55);b.inputs['Coat Weight'].default_value=.4;b.inputs['Coat Roughness'].default_value=.10;bumps(nt,b,[(ramp(nt,noisen(nt,20,4,1,3.2,.6),.45,.6,0,1),.35,.0014),(noisen(nt,120,2),.12,.0005)]);ra=math.radians(rot)
+    return grid(fn,x,y,L_,W_,ra,lambda u,t,px,py:H(x+px*math.cos(ra)-py*math.sin(ra),y+px*math.sin(ra)+py*math.cos(ra))+dz,m,140,10)
+def cargo(fn,slug,i,name,code,w=900,h=1200,b_=None,bg=(247,246,242),acc=(18,18,20),kind=0,seed=1,to='ALICI: SEN'):
+    # kargo etiketi: renkli ürün fotoğrafı, barkod, alanlar
+    r=np.random.default_rng(seed);im=Image.new('RGB',(w,h),bg);d=ImageDraw.Draw(im);M=F('SpaceMono_700Bold.ttf',30);A=lambda s:F('Anton_400Regular.ttf',s);ph=int(h*.60);m=34
+    d.rectangle((0,0,w,112),fill=acc);l=LOGO.resize((250,int(250*LOGO.height/LOGO.width)),Image.LANCZOS);im.paste(bg,(m,(112-l.height)//2),l.point(lambda v:255-v));d.text((w-m,56),['KARGO','ÖNCELİKLİ','DEPO 15'][kind],font=A(62),fill=bg,anchor='rm')
+    im.paste(cropn(slug,i,w-2*m,ph,b_,.35),(m,112+m));y=112+m+ph+18;s=104;f=A(s)
+    while f.getlength(name)>w-2*m:s-=3;f=A(s)
+    d.text((m,y+52),name,font=f,fill=(18,18,20),anchor='lm');y+=112;d.line((m,y,w-m,y),fill=(18,18,20),width=4)
+    d.text((m,y+30),to,font=M,fill=(18,18,20),anchor='lm');d.text((m,y+70),code,font=M,fill=(18,18,20),anchor='lm');d.text((m,y+110),'28.12.2026',font=M,fill=(18,18,20),anchor='lm')
+    x=w//2+10
+    while x<w-m-8:k=int(r.integers(2,10));d.rectangle((x,y+16,x+k,h-m),fill=(18,18,20));x+=k+int(r.integers(3,10))
+    al=Image.new('L',(w,h),0);ImageDraw.Draw(al).rounded_rectangle((0,0,w-1,h-1),26,fill=255);im.putalpha(al);im.save(f'tex/{fn}.png')
+def inkprint(fn,im,seed=1,al=.88):
+    # mukavvaya basılmış mürekkep (L maske): mürekkep yer yer tutmaz
+    m=np.array(im).astype('f4')/255;h,w=m.shape;r=np.random.default_rng(seed);n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.6);n/=n.std();n2=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),sigmaX=30,sigmaY=3);n2/=n2.std();a=m*np.clip(al-.10*(n>1.5)-.10*(n2>1.4)+.03*n2,0,1);Image.fromarray(np.dstack([np.full((h,w,3),(22,17,14),np.uint8),(a*255).clip(0,255).astype(np.uint8)])).save(f'tex/{fn}.png')
