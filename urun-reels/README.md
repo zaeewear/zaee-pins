@@ -54,3 +54,5 @@ Durdurma: kullanıcı "durdur" derse yayin.json'u {"dur": true} yapıp push et (
 28 Aralık: 13:00 Sakura = çalışma 4115, 19:00 Angel Füme = 4116 KURULDU. 11:43 ve 17:43 çalışmaları bunları YENİDEN YAYINLAMAZ.
 
 Bere pini: `araclar/bere.py` (scratchpad'de y.py, d.py yanında çalışır) büyük logolu 2:3 düzeni kurar; yakın çekimler kumaşın içinde kalsın, beyaz boşluk girmesin. Çıktılar `bere/`. 28 Aralık'ta tüm bere renklerinin tek pini zaten çıkmıştı; stoğu olan ve son günlerde çıkmamış renkle yeni görsel yapılır.
+
+28 Aralık Pinterest takvimi dolu. Boş saatler: 29 Aralık 21:33 (Angel Füme pini için), 22:23. Sakura pini 29 Aralık 20:30'da. Planlamadan önce yine list_schedules'a bak.
