@@ -61,3 +61,6 @@ Kullanıcı ilk 16 görseli kalitesiz ve gerçek dışı buldu. Yeni yöntem `ar
 - Duvar ve ışık gerçek taramadır: `dl.polyhaven.org` 4k doku (`Textures/jpg/4k/<ad>/<ad>_{diff,nor_gl,rough,disp}_4k.jpg`) ve 4k HDRI (`HDRIs/hdr/4k/<ad>_4k.hdr`), çalışma klasöründe `ph/` altına. Yazılımla çizilmiş yüzey yok.
 - Çıktı 2880x3600; keskinleştirme ve gölge açma yok. Süs eşyası az.
 - Yeni görseller, kullanıcı ilk örneği onayladıktan sonra yapılır.
+
+## v3 (geçerli olan)
+Ürün ve manken fotoğrafına ışık, ton ve gren uygulanmaz; orijinal renk ayrı katmanda basılır (`gercek.py` ikinci çekim + `birlestir.py`). Işık yalnız duvarda ve gölgede. `duvar/v2` renkleri soluk olduğu için paylaşılmaz.

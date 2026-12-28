@@ -2,7 +2,7 @@ from gercek import *
 random.seed(77)
 duvar('beige_wall_001',2.2,(.3,.1),.8,1.05,1.,kab=.5)
 B=(0,.05,1,.95);P='2m-motive-tasli-oversize-zip-hoodie'
-L=[(P,12,-.300,.350,.275,-2.2,4/3,B),('zaee-kapuson-nakisli-oversize-hoodie',11,.005,.372,.270,1.2,4/3,(0,0,1,1)),('yildiz-desenli-oversize-triko-kazak',5,.302,.345,.272,2.4,4/3,B),('star-premium-beanie',7,-.325,.005,.225,2.5,1,(.0,.17,1,.86)),('union-jack-desenli-premium-beanie',0,.328,.010,.225,-3,1,(.0,.17,1,.86)),('ayarlanabilir-paca-baggy-esofman-alti-2',10,-.290,-.340,.272,1.5,4/3,(0,0,1,.89)),('motive-2m-oversize-sweatshirt',9,.010,-.352,.278,-1.6,4/3,(0,0,1,1)),('cherry-kiss-tasli-oversize-tisort',3,.308,-.335,.268,1.8,4/3,B)]
+L=[(P,12,-.300,.350,.275,-2.2,4/3,B),('zaee-kapuson-nakisli-oversize-hoodie',11,.005,.372,.270,1.2,4/3,(.03,0,.97,.97)),('yildiz-desenli-oversize-triko-kazak',5,.302,.345,.272,2.4,4/3,B),('star-premium-beanie',7,-.325,.005,.225,2.5,1,(.0,.17,1,.86)),('union-jack-desenli-premium-beanie',0,.328,.010,.225,-3,1,(.0,.17,1,.86)),('ayarlanabilir-paca-baggy-esofman-alti-2',10,-.290,-.340,.272,1.5,4/3,(0,0,1,.89)),('motive-2m-oversize-sweatshirt',9,.010,-.352,.278,-1.6,4/3,(0,0,1,1)),('cherry-kiss-tasli-oversize-tisort',3,.308,-.335,.268,1.8,4/3,B)]
 for k,(s,i,x,y,w,r,o,b) in enumerate(L):
     baski(f'a{k}',foto(s,i,1700,int(1700*o),b,60),x,y,w,r,(R(0,.004),R(0,.004),R(.004,.014),R(.004,.014)),.0012,.42);a=math.radians(r);h=w*o/2-.002
     maske(f't{k}',x-h*math.sin(a)+R(-.02,.02),y+h*math.cos(a),R(.058,.078),r+R(-7,7),w=.024,seed=k+9,col=((240,236,226),(232,132,164))[k%2])

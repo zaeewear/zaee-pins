@@ -45,3 +45,19 @@ def logob(w):
     # büyük boyda pürüzsüz logo maskesi (siyah=255)
     l=LOGO.convert('L');k=4*w/l.width;l=l.resize((4*w,int(l.height*k)),Image.BICUBIC);a=255-cv2.GaussianBlur(np.array(l),(0,0),max(2,k*.8));return Image.fromarray(np.uint8(a>127)*255).resize((w,l.height//4),Image.LANCZOS)
 def foto(slug,i,w=1800,h=2400,b=(0,0,1,1),k=70,bias=.3,kagit=(246,245,241)):im=Image.new('RGB',(w,h),kagit);im.paste(crop(slug,i,w-2*k,h-2*k,b,bias),(k,k));return im
+# ---- ürün rengi koruması: fotoğraflar ayrı katmanda, ışıksız ve ton eşlemesiz basılır
+_BASKI=[];_baski0=baski
+def baski(*a,**k):e=_baski0(*a,**k);_BASKI.append(e);return e
+def cek(loc,look,fov,roll=0,exp=0,f=5.6):
+    s=sc.render.image_settings;s.file_format='PNG';s.color_depth='16'
+    shoot(loc,look,fov,roll=roll,exp=exp,fstop=f)
+    ho=bpy.data.materials.new('ho');ho.use_nodes=True;n=ho.node_tree;n.nodes.clear();o=n.nodes.new('ShaderNodeOutputMaterial');h=n.nodes.new('ShaderNodeHoldout');n.links.new(h.outputs[0],o.inputs[0])
+    for ob in sc.objects:
+        if ob.type!='MESH' or ob in _BASKI:continue
+        al=[m for m in ob.data.materials if m and m.name.startswith(ON)]
+        if al:   # bant: saydamlığı korunan örtücü
+            nt=al[0].node_tree;t=[x for x in nt.nodes if x.type=='TEX_IMAGE' and not x.image.name.split('.')[0].endswith('h')][0];hh=nt.nodes.new('ShaderNodeHoldout');tr=nt.nodes.new('ShaderNodeBsdfTransparent');mx=nt.nodes.new('ShaderNodeMixShader');nt.links.new(t.outputs['Alpha'],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(hh.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],[x for x in nt.nodes if x.type=='OUTPUT_MATERIAL'][0].inputs[0])
+        else:ob.data.materials.clear();ob.data.materials.append(ho)
+    for ob in _BASKI:
+        nt=ob.data.materials[0].node_tree;t=[x for x in nt.nodes if x.type=='TEX_IMAGE'][0];t.interpolation='Cubic';e=nt.nodes.new('ShaderNodeEmission');nt.links.new(t.outputs[0],e.inputs[0]);nt.links.new(e.outputs[0],[x for x in nt.nodes if x.type=='OUTPUT_MATERIAL'][0].inputs[0])
+    v=sc.view_settings;v.look='None';v.view_transform='Standard';v.exposure=0;v.gamma=1;sc.render.film_transparent=True;s.color_mode='RGBA';sc.camera.data.dof.use_dof=False;y=sc.cycles;y.use_denoising=False;y.use_adaptive_sampling=False;y.samples=max(24,SPP);y.pixel_filter_type='BLACKMAN_HARRIS';y.filter_width=1.1;y.max_bounces=0;sc.render.filepath=OUT.replace('.png','-foto.png');bpy.ops.render.render(write_still=True)
