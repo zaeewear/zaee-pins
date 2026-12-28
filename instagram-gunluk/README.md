@@ -55,3 +55,5 @@ Pinterest seçimi beklenmez: kullanıcı 28 Aralık sabahı normal rutine dönü
 - 003, 27 Aralık 2026: https://www.instagram.com/p/DhdT-Zcinvs/
 - 004, 28 Aralık 2026: https://www.instagram.com/p/DhfQNOwCmF2/
 - 005, 28 Aralık 2026: https://www.instagram.com/p/DhfrM-Uio71/
+- 004 Reels, 28 Aralık 2026 (Boom Bap 1035303666061396): https://www.instagram.com/reel/DhgVVjHByG3/
+- 006, 28 Aralık 2026: https://www.instagram.com/p/DhgVa_fitHM/
