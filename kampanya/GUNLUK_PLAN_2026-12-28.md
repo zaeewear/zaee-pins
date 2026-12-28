@@ -1,3 +1,5 @@
+> Kombin sohbeti (session_01GygeAK7tGQiMnXKJpmmPEG) bildirdi: kullanici orada saat basi 1 kombin istedi; 28 Aralik 11:07 - 29 Aralik 12:00 arasi 26 pin planli. Aksam kolajlarini dizmeden once list_schedules ile bos dakikalara bak.
+> Duvar: planli 5 pin ESKI surum; kullaniciya eski mi yeni mi diye soruldu (10:00), cevap bekleniyor.
 > Duvar serisi: kullanici "soyle paylasmaya baslasin" dedi; kalan 11 gorseli duvar sohbeti kendisi planlar, bizim 5 pin disinda atma. Logo KAPALI kalir ("Hayir logoyu acma").
 > **GUNCEL, 28 Aralik 09:52: KULLANICI PAYLARI KALDIRDI.** Aynen: "herkes normal gunluk rutinine gitsin baslasin ... sayiya falan takilmayin". 65 siniri ve asagidaki paylar gecersiz; her sohbet kendi rutinine doner. Kalan tek kural hiz: pinler en az 10 dakika arayla, toplu gonderme yok. Logo sohbeti kapali kalir (kullanici: "Logo dursun kotu yapiyor").
 > Kampanya: aksam 18:59'da normal is, 20 kolaj + 1 yeni tasarim Bordo bere, create_schedule ile en az 10 dk arayla.
