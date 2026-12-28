@@ -80,3 +80,11 @@ Kullanıcı 28 Aralık 01:13: "Yaptığın logolar çok kötü durdur"; aynı g�
 29 Aralık 00:06: "içine sinmeyen, gerçek gibi durmayan, çirkin olan logoları yapma, yoksa silerim. Bu taşlı çok kötü, yılanlı da çok kötü." 08 ZAEELUX ve 10 ZAEEDEN elendi, YAYINLANMAZ; benzeri (taş dizme, yılan yazı) yapılmaz.
 Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pin yok; yön kullanıcının beğendiği örnekten alınır.
 09 ZAEEAIR (`araclar/air.py`, şişme mont) yarım: deniz yatağı gibi duruyor, kurtulmazsa bırak.
+
+## Güncel yön (29 Aralık 2026, 02:05) - önceki satırlarla çelişirse bu geçerli
+- Kullanıcı: "Her yarım saatte bir tane paylaş", "Benden onay bekleme, veriyorum ben onayı", "yaptıklarının hepsini paylaş, sabah bakacağım". Yani gece yarım saatte 1, gündüz 2 saatte 1, onay beklenmez. Elenenler (02, 03, 07, 08, 10) yayınlanmaz.
+- 12 referans verdi: eskitilmiş dikey gotik harf, çatlak baskılı futbol armaları, tek renk aşınmış mühür, kaligrafi, parlak pembe el yazısı, krom + peluş zıtlığı, halı dokulu harf, bandana kumaşından harf, kırmızı neon tag, krom kemerli yazı. Kopyalanmaz.
+- Ders: güç harfin çiziminde ve gerçek baskı/mürekkep dokusunda. 2B baskı işçiliği (kazıma, serigrafi, nakış) 3D'den çok daha inandırıcı çıkıyor. 3D'ye ancak gerçek duruyorsa gir.
+- Brif: her işte yeni fikir, yazı, renk, malzeme, silüet; sürekli siyah zemin/krom/altın yok; rastgele yıldız, taç, taş yok; küçük boyda okunan silüet; yapay zekâ işi gibi durmayan, gerçek tasarımcı eli.
+- 11 ZAEE GRAVÜR (banknot kazıma, turuncudan turkuaza geçen mürekkep, bordo zemin): kazıma tekniği tekrarlanmaz.
+- Fikirler: gece otobüsü tabelası gibi tipo baskı ZAEENIGHT; tek çizgi halinde kesintisiz at/harf; ıstampa ve pul estetiği ZAEEPOST; batik/shibori harf; marküteri ahşap ZAEESTUDIO; kesik kâğıt katmanları ZAEEDUNE; yarış numarası ZAEERACE; plak etiketi ZAEESOUND; tren bileti tipografisi; op-art kabarık ZAEEWAVE.
