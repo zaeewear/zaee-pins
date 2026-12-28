@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import cv2
 J=json.load(open('web/J.json'));os.makedirs('tex',exist_ok=True)
 def get(p,i):
-    f=f'prod/{p[:22]}-{i}.png'
+    f=f'prod/{p[:90]}-{i}.png'  # kısa anahtar benzer adlı ürünleri karıştırıyordu
     if not os.path.exists(f):
         b=subprocess.run(['curl','-sL',f'https://cdn.myikas.com/images/{J[p][i]}/image_1080.webp'],capture_output=True).stdout
         Image.open(io.BytesIO(b)).convert('RGB').save(f)
@@ -884,3 +884,46 @@ def cargo(fn,slug,i,name,code,w=900,h=1200,b_=None,bg=(247,246,242),acc=(18,18,2
 def inkprint(fn,im,seed=1,al=.88):
     # mukavvaya basılmış mürekkep (L maske): mürekkep yer yer tutmaz
     m=np.array(im).astype('f4')/255;h,w=m.shape;r=np.random.default_rng(seed);n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.6);n/=n.std();n2=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),sigmaX=30,sigmaY=3);n2/=n2.std();a=m*np.clip(al-.10*(n>1.5)-.10*(n2>1.4)+.03*n2,0,1);Image.fromarray(np.dstack([np.full((h,w,3),(22,17,14),np.uint8),(a*255).clip(0,255).astype(np.uint8)])).save(f'tex/{fn}.png')
+def tiles(L,n='fayans',rough=.10,bump_=True):
+    # L: (x,y,kenar,(r,g,b),kalınlık) tek tek döşenmiş sırlı karolar; hepsi hafif farklı eğimde
+    V=[];Fc=[];C=[]
+    for x,y,s,c,t in L:
+        k=len(V);h=s/2;b=min(.0022,s*.06);ax,ay=random.gauss(0,.0045),random.gauss(0,.0045);dz=R(-.0004,.0004)
+        for q,z in((h,0),(h,t-b),(h-b*.35,t-b*.3),(h-b*1.1,t)):
+            for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1)):V.append((x+sx*q,y+sy*q,z+dz+(sx*q*ax+sy*q*ay if z else 0)))
+        for r in range(3):
+            for i in range(4):j=(i+1)%4;Fc.append((k+r*4+i,k+r*4+j,k+r*4+4+j,k+r*4+4+i));C.append(c)
+        Fc.append((k+12,k+13,k+14,k+15));C.append(c)
+    m,nt,bs=mat(n);bs.inputs['Roughness'].default_value=rough;bs.inputs['Coat Weight'].default_value=.6;bs.inputs['Coat Roughness'].default_value=.03;a=nt.nodes.new('ShaderNodeAttribute');a.attribute_name='Renk';d=ramp(nt,noisen(nt,7,8,1,1,.65),.55,.80,0,.10);nt.links.new(mixc(nt,d,a.outputs['Color'],(.52,.47,.38)),bs.inputs['Base Color']);nt.links.new(ramp(nt,noisen(nt,9,6),.45,.8,rough,rough+.16),bs.inputs['Roughness']);bumps(nt,bs,[(noisen(nt,14,2),.10,.0016)])
+    me=bpy.data.meshes.new(n);me.from_pydata(V,[],Fc);at=me.attributes.new('Renk','FLOAT_COLOR','FACE');at.data.foreach_set('color',[v for c in C for v in(*c,1)]);o=bpy.data.objects.new(n,me);me.materials.append(m);sc.collection.objects.link(o);return o
+def palm(d,hx,hy,ang,L_=.9,h=1.0,n=34,seed=1):
+    # palmiye dalı gölgesi: uç noktası (hx,hy) civarına düşer
+    r=random.Random(seed);d=Vector(d).normalized();k=h/-d.z;m=simple('palm',(0,0,0),1);V=[];Fc=[];P=[]
+    for i in range(n+1):t=i/n;a=ang-.75*t*t;P.append((P[-1][0]+math.cos(a)*L_/n,P[-1][1]+math.sin(a)*L_/n) if P else (0,0))
+    ox,oy=hx-d.x*k,hy-d.y*k
+    def q(p,b,w):
+        dx,dy=b[0]-p[0],b[1]-p[1];l=math.hypot(dx,dy) or 1;nx,ny=-dy/l*w,dx/l*w;c=((p[0]*.55+b[0]*.45),(p[1]*.55+b[1]*.45));j=len(V);z=h+r.uniform(-.05,.05);V.extend([(ox+a,oy+e,z) for a,e in((p[0],p[1]),(c[0]+nx,c[1]+ny),b,(c[0]-nx,c[1]-ny))]);Fc.append((j,j+1,j+2,j+3))
+    for i in range(n):q(P[i],P[i+1],.006)
+    for i in range(3,n+1):
+        t=i/n;a=ang-1.5*t*t*.5;l=.36*L_*(math.sin(math.pi*min(1,.18+t*.82))**.6+.12)
+        for s in(-1,1):b=a+s*(1.05-.55*t)+r.uniform(-.09,.09);q(P[i],(P[i][0]+math.cos(b)*l,P[i][1]+math.sin(b)*l),.0105*L_)
+    o=obj('palm',V,Fc,m,smooth=False)
+    for v in('camera','diffuse','glossy','transmission'):setattr(o,'visible_'+v,False)
+def postcard(fn,slug,i,w,h,name,hello,b_=None,ink=(255,255,255),font='CaveatBrush.ttf',seed=1):
+    # tırtıklı kenarlı, renkleri hafif solmuş tatil kartpostalı
+    r=np.random.default_rng(seed);im=Image.new('RGB',(w,h),(248,244,234));m=int(w*.045);bt=int(w*.13);p=cropn(slug,i,w-2*m,h-m-bt,b_,.35).convert('RGB');a=np.array(p).astype('f4');a=a*np.array([1.0,.985,.94])+np.array([6,5,8]);p=Image.fromarray(a.clip(0,255).astype(np.uint8))
+    im.paste(p,(m,m));d=ImageDraw.Draw(im);d.text((m+4,h-bt//2-2),name,font=F('SpaceMono_700Bold.ttf',int(w*.046)),fill=(20,62,120),anchor='lm');s=int(w*.075);d.text((w-m-4,h-bt//2-4),hello,font=F(font,s),fill=ink,anchor='rm')
+    al=np.zeros((h,w),'f4')+1;yy,xx=np.mgrid[:h,:w];q=int(w*.011);al[(xx<q*(.4+.6*abs(np.sin(yy/9.)))) | (w-1-xx<q*(.4+.6*abs(np.sin(yy/9.+1)))) | (yy<q*(.4+.6*abs(np.sin(xx/9.)))) | (h-1-yy<q*(.4+.6*abs(np.sin(xx/9.+2))))]=0
+    im.putalpha(Image.fromarray(np.uint8(cv2.GaussianBlur(al,(0,0),.8)*255)));im.save(f'tex/{fn}.png')
+def peg(x,y,rot=0,z=.012,col=(.62,.42,.22)):
+    # ahşap mandal
+    m=simple('mandal',col,.6);nt=m.node_tree;b=nt.nodes['Principled BSDF'];nt.links.new(mixc(nt,ramp(nt,noisen(nt,60,5,6,.5),.3,.7,0,1),col,tuple(c*.6 for c in col)),b.inputs['Base Color']);P=[]
+    for s in(-1,1):o=box(x+s*.0042-.0036,x+s*.0042+.0036,y-.034,y+.034,z,z+.009,m,.0012);P.append(o)
+    st=simple('yay',(.7,.7,.72),.25,1)
+    for k in range(3):P.append(torus(x,y+.004,z+.002+k*.0035,.0042,.0009,st))
+    return P
+def droplets(n,x0,x1,y0,y1,hf,seed=1):
+    r=random.Random(seed);m,nt,b=mat('damla');b.inputs['Transmission Weight'].default_value=1;b.inputs['IOR'].default_value=1.33;b.inputs['Roughness'].default_value=0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=20,ring_count=12,location=(0,0,-9));s=bpy.context.object;s.data.materials.append(m);s.data.polygons.foreach_set('use_smooth',[True]*len(s.data.polygons))
+    for _ in range(n):
+        x,y=r.uniform(x0,x1),r.uniform(y0,y1);q=min(.0062,.0011*math.exp(abs(r.gauss(0,.75))));o=bpy.data.objects.new('d',s.data);o.scale=(q*r.uniform(.85,1.1),q*r.uniform(.95,1.45),q*.5);o.location=(x,y,hf);sc.collection.objects.link(o)
