@@ -658,3 +658,48 @@ def painted(fn,text,font,size,w,h,seed=1,wear=.35):
     dx=(nz(14)*2.2).astype('f4');dy=(nz(14)*2.2).astype('f4');yy,xx=np.mgrid[:h,:w].astype('f4');m=cv2.remap(m,xx+dx,yy+dy,cv2.INTER_LINEAR)
     br=nz(2.2,22);f=nz(34)+.6*nz(9)+.35*nz(3);k=np.quantile(f,1-wear*.5);a=m*np.clip((k-f)*5+.5,0,1)*np.clip(.93+.07*br,.55,1);c=np.array([226,218,200],'f4')[None,None]*(1+.035*br+.02*nz(60))[...,None]
     Image.fromarray(np.dstack([c.clip(0,255).astype(np.uint8),(a.clip(0,1)*255).astype(np.uint8)])).save(f'tex/{fn}.png')
+def cropn(slug,i,tw,th,b_=None,bias=.5):
+    a=get(slug,i).convert('RGB');W_,H_=a.size
+    if b_:a=a.crop((int(b_[0]*W_),int(b_[1]*H_),int(b_[2]*W_),int(b_[3]*H_)))
+    k=max(tw/a.width,th/a.height);a=a.resize((int(a.width*k)+1,int(a.height*k)+1),Image.LANCZOS);x=(a.width-tw)//2;y=int((a.height-th)*bias);return a.crop((x,y,x+tw,y+th))
+def film45(fn,slug,i,code,w=1000,h=1260,b_=None,seed=1):
+    # büyük format dia: siyah kenar, çentikler, kenar yazısı
+    r=np.random.default_rng(seed);im=Image.new('RGB',(w,h),(7,6,8));m=52;im.paste(cropn(slug,i,w-2*m,h-2*m,b_),(m,m));a=np.array(im).astype('f4')/255;a[m:h-m,m:w-m]=np.clip((a[m:h-m,m:w-m]-.02)*1.04,0,1)**1.12
+    im=Image.fromarray(np.uint8(a*255));d=ImageDraw.Draw(im);f=F('SpaceMono_700Bold.ttf',25);d.text((m+6,h-m//2),code,font=f,fill=(226,150,40),anchor='lm');d.text((w-m-6,m//2),f'{int(r.integers(2,30))}A',font=f,fill=(226,150,40),anchor='rm')
+    al=Image.new('L',(w*2,h*2),0);q=ImageDraw.Draw(al);q.rounded_rectangle((0,0,w*2-1,h*2-1),22,fill=255)
+    for k,ww in enumerate((26,26,44)):x=w*2-190-k*78;q.polygon([(x-ww//2,0),(x+ww//2,0),(x+ww//2-6,22),(x-ww//2+6,22)],fill=0)
+    im.putalpha(al.resize((w,h),Image.LANCZOS));im.save(f'tex/{fn}.png')
+def strip35(fn,fr,neg=False,w=420,fh=430,code='ZAEE STAR'):
+    # 35mm şerit (dikey): delikler, kare numaraları; neg: turuncu maskeli negatif
+    gap=26;h=len(fr)*(fh+gap)+gap;base=(214,112,44) if neg else (8,7,9);im=Image.new('RGB',(w,h),base);d=ImageDraw.Draw(im);sm=66;f=F('SpaceMono_700Bold.ttf',19)
+    for k,(s,i,b_) in enumerate(fr):
+        a=cropn(s,i,w-2*sm,fh,b_,.35)
+        if neg:q=np.array(a).astype('f4')/255;q=(1-q)**1.1;q=q*np.array([.86,.50,.24])+np.array([.02,.01,.0]);a=Image.fromarray(np.uint8(q.clip(0,1)*255))
+        y=gap+k*(fh+gap);im.paste(a,(sm,y));ink=(90,30,10) if neg else (226,150,40)
+        for T_,yy in((f'{k+11}',y+60),(code,y+fh//2+40)):
+            t=Image.new('L',(260,24),0);ImageDraw.Draw(t).text((0,12),T_,font=f,fill=255,anchor='lm');t=t.rotate(90,expand=True);im.paste(ink,(2,yy-60),t)
+    al=Image.new('L',(w*2,h*2),255);q=ImageDraw.Draw(al);n=round(h/57)
+    for k in range(n):
+        y=(k+.5)*h/n
+        for x in(39,w-39):q.rounded_rectangle((x*2-23,y*2-32,x*2+23,y*2+32),10,fill=0)
+    im.putalpha(al.resize((w,h),Image.LANCZOS));im.save(f'tex/{fn}.png');return h/w
+def lith(fn,w,h,draw):
+    # siyah lith film: harfler ışık geçirir, iğne delikleri
+    m=Image.new('L',(w,h),0);draw(ImageDraw.Draw(m),m);r=np.random.default_rng(3);a=np.array(m).astype('f4')/255
+    for _ in range(26):cv2.circle(a,(int(r.integers(0,w)),int(r.integers(0,h))),int(r.integers(1,3)),.8,-1)
+    n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),40);n/=n.std();b=.028+.006*n;a=np.clip(b*(1-a)+.97*a,0,1);o=np.dstack([np.uint8(255*np.clip(a*c,0,1)**(1/2.2)) for c in(1.0,.93,.90)]);im=Image.fromarray(o);im.putalpha(255);im.save(f'tex/{fn}.png')
+def filmmat(fn,gl=.09):
+    m,nt,b=mat(fn);N=nt.nodes;t=N.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+fn+'.png');t.interpolation='Cubic';t.extension='EXTEND'
+    tr=N.new('ShaderNodeBsdfTransparent');gs=N.new('ShaderNodeBsdfGlossy');gs.inputs['Roughness'].default_value=.09;fr=N.new('ShaderNodeFresnel');fr.inputs[0].default_value=1.45;mx=N.new('ShaderNodeMixShader');nt.links.new(t.outputs[0],tr.inputs[0]);nt.links.new(fr.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(gs.outputs[0],mx.inputs[2])
+    c=N.new('ShaderNodeBsdfTransparent');mo=N.new('ShaderNodeMixShader');nt.links.new(t.outputs[1],mo.inputs[0]);nt.links.new(c.outputs[0],mo.inputs[1]);nt.links.new(mx.outputs[0],mo.inputs[2]);nt.links.new(mo.outputs[0],N.get('Material Output').inputs[0]);return m
+def film(fn,x,y,w,h,rot,z=.0006,curl=0,ax='y',wob=.0012):
+    # hafif kıvrık film; curl: ax ekseninde uçların kalkması (m)
+    o=R(0,99);return grid(fn,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+wob*(1+noise.noise(Vector((px*7+o,py*7,0))))+curl*abs(2*(t if ax=='y' else u)-1)**2.4,filmmat(fn),40,50)
+def mount(fn,slug,i,x,y,s,rot,z,b_=None,cap=None):
+    # plastik çerçeveli slayt
+    a=cropn(slug,i,520,520,b_,.4);a.putalpha(255);a.save(f'tex/{fn}.png');ra=math.radians(rot);q=s*.31;t=.0042;P=simple('slayt',(.74,.73,.70),.42)
+    for x0,x1,y0,y1 in((-s/2,s/2,q,s/2),(-s/2,s/2,-s/2,-q),(-s/2,-q,-q,q),(q,s/2,-q,q)):
+        e=box(x0,x1,y0,y1,0,t,P,0);e.location=(x,y,z);e.rotation_euler=(0,0,ra)
+    grid(fn,x,y,2*q,2*q,ra,lambda *_:z+t*.45,filmmat(fn),2,2)
+    if cap:
+        l=Image.new('L',(620,90),0);ImageDraw.Draw(l).text((310,45),cap,font=F('Caveat.ttf',78,650),fill=255,anchor='mm');im=Image.new('RGBA',l.size,(26,28,44,0));im.putalpha(l);im.save(f'tex/{fn}y.png');m,nt,b=pmat(fn+'y',.6,True);c=-(q+s/2)/2;grid(fn+'y',x-c*math.sin(ra),y+c*math.cos(ra),s*.86,s*.125,ra,lambda *_:z+t+.0002,m,1,1)

@@ -36,7 +36,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 8 | Kışlık eşofman | buğulu cam, kış günü | hazır: kislik-08.jpg |
 | 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | hazır: yikamali-09.jpg |
 | 10 | HRDSTN | paslı çelik kepenk | hazır: hrdstn-10.jpg |
-| 11 | Star serisi | ışıklı masa (light table), saydam filmler | |
+| 11 | Star serisi | ışıklı masa (light table), saydam filmler | hazır: star-11.jpg |
 | 12 | Kanat ve sırt tasarımları | asansör içi, çizik paslanmaz çelik | |
 | 13 | Bordo tonları | kadife kumaş üstü, sıcak lamba | |
 | 14 | Siyah koleksiyon | asfalt, tebeşir yazı | |
