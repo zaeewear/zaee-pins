@@ -52,3 +52,5 @@ Yayında n8n çağrısı onay penceresi açabiliyor; cevapsız kapanırsa hiçbi
 n8n `Ep1SJEwG6eDhBRJi` artık body'de `stok_url`, `renk` (sitedeki adıyla) zorunlu, `zaman` (UTC ISO, saatten 3 dk önce) isteğe bağlı alır. Saatinde kendisi yayin.json'a ve o rengin stoğuna bakar (en az 2 beden), sonra paylaşır. Yayınları kullanıcı uygulamadayken toplu kur, pencereyi beklemesin.
 Durdurma: kullanıcı "durdur" derse yayin.json'u {"dur": true} yapıp push et (en geç 5 dk önce); bekleyen yayınlar çıkmaz.
 28 Aralık: 13:00 Sakura = çalışma 4115, 19:00 Angel Füme = 4116 KURULDU. 11:43 ve 17:43 çalışmaları bunları YENİDEN YAYINLAMAZ.
+
+Bere pini: `araclar/bere.py` (scratchpad'de y.py, d.py yanında çalışır) büyük logolu 2:3 düzeni kurar; yakın çekimler kumaşın içinde kalsın, beyaz boşluk girmesin. Çıktılar `bere/`. 28 Aralık'ta tüm bere renklerinin tek pini zaten çıkmıştı; stoğu olan ve son günlerde çıkmamış renkle yeni görsel yapılır.
