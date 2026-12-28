@@ -429,3 +429,63 @@ def knittex(fn,slug,i,b_,w=800,h=900):
     e1=8+5*np.abs(np.sin(yy[:,0]*math.pi/17))+cv2.GaussianBlur(np.cumsum(r.normal(0,.8,h)).astype('f4')[None],(0,0),9)[0]*.4;e2=8+5*np.abs(np.sin(xx[0]*math.pi/15))+cv2.GaussianBlur(np.cumsum(r.normal(0,.8,w)).astype('f4')[None],(0,0),9)[0]*.4
     e1-=e1.min()-3;e2-=e2.min()-3;al=((xx>e1[:,None])&(xx<w-e1[::-1,None])&(yy>e2[None])&(yy<h-e2[None,::-1])).astype(np.uint8)*255
     Image.fromarray(np.dstack([np.array(a),al])).save(f'tex/{fn}.png')
+def xerox(fn,slug,i,w,h,b_=None,seed=1,con=1.5,torn=True,margin=40):
+    # siyah beyaz fotokopi: yüksek kontrast, toner çizgisi, yırtık alt kenar
+    a=get(slug,i).convert('L');W_,H_=a.size
+    if b_:a=a.crop((int(b_[0]*W_),int(b_[1]*H_),int(b_[2]*W_),int(b_[3]*H_)))
+    iw,ih=w-2*margin,h-2*margin;s=max(iw/a.width,ih/a.height);a=a.resize((int(a.width*s)+1,int(a.height*s)+1),Image.LANCZOS);x=(a.width-iw)//2;a=a.crop((x,0,x+iw,ih));r=np.random.default_rng(seed)
+    q=np.array(a).astype('f4')/255;q=np.clip((q-.42)*con+.55,0,1)**.75;q=np.clip(q+r.normal(0,.085,q.shape)*(q<.93),0,1);q=q*.9+.06
+    for _ in range(5):x=r.integers(0,iw);q[:,x:x+r.integers(1,4)]*=r.uniform(.8,.93)
+    P=np.full((h,w),.90,'f4');P[margin:margin+ih,margin:margin+iw]=np.minimum(q,.90);P+=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1)*.012;sp=r.random((h,w))<.00012;P[cv2.dilate(sp.astype(np.uint8),np.ones((2,2)))>0]=.2
+    al=np.full((h,w),255,np.uint8)
+    if torn:
+        e=cv2.GaussianBlur(np.cumsum(r.normal(0,2.4,w)).astype('f4')[None],(0,0),1.6)[0];e=e-e.min()+2
+        for x in range(w):
+            al[h-int(e[x]):,x]=0;P[max(0,h-int(e[x])-r.integers(3,14)):h-int(e[x]),x]=.95
+    g=(P.clip(0,1)*255)[...,None]*np.array([1,.99,.965]);Image.fromarray(np.dstack([g.clip(0,255).astype(np.uint8),al])).save(f'tex/{fn}.png')
+def dymo(fn,t,col=(24,24,26)):
+    f=F('Jost.ttf',100,650);w=int(f.getlength(t)+len(t)*14)+110;h=150;r=np.random.default_rng(len(t));l=Image.new('L',(w,h),0);d=ImageDraw.Draw(l);x=55
+    for ch in t:d.text((x,h//2+r.integers(-3,4)),ch,font=f,fill=255,anchor='lm');x+=f.getlength(ch)+14
+    m=np.array(l).astype('f4')/255;g=cv2.GaussianBlur(m,(0,0),9);a=np.array(col)[None,None]*(1+.35*g)[...,None];v=(m*np.clip(.86+.14*r.normal(0,1,m.shape),0,1))[...,None];a=a*(1-v)+np.array([238,238,234])*v
+    Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f'tex/{fn}.png');return w/h
+def label(fn,ar,x,y,rot,z=.004,h=.0105):
+    m,nt,b=pmat(fn,.22,sp=.6);t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+fn+'.png');bumps(nt,b,[(t.outputs[0],.5,.0008)])
+    e=grid(fn,x,y,h*ar,h,math.radians(rot),lambda u,t_,px,py:z+BASE[-1](x+px,y+py),m,30,3)
+def spray(fn,t,font,size,w,h,col=(236,234,228),seed=1,drips=14,at=None):
+    # sprey boya yazı: yumuşak kenar, benek, akıntı
+    r=np.random.default_rng(seed);l=Image.new('L',(w,h),0);d=ImageDraw.Draw(l);d.text(at or (w//2,h//2),t,font=F(font,size),fill=255,anchor='mm');m=np.array(l).astype('f4')/255
+    n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),30)*30;c=cv2.GaussianBlur(m,(0,0),7);c=np.clip((c-.25)*2.0,0,1)*(.90+.08*n);hz=cv2.GaussianBlur(m,(0,0),42);c=np.maximum(c,(r.random((h,w))<hz*.20)*r.uniform(.3,.9,(h,w)));c=cv2.GaussianBlur(c.astype('f4'),(0,0),.8)
+    dl=Image.new('L',(w,h),0);dd=ImageDraw.Draw(dl);ys,xs=np.where((m[:-30]>.5)&(m[30:]<.5))
+    for _ in range(drips):
+        k=r.integers(len(xs));x,y=xs[k],ys[k];L=int(r.uniform(60,420));wd=int(r.integers(7,14))
+        for s in range(0,L,3):dd.ellipse((x-wd*(1-.45*s/L)/1,y+s-wd,x+wd*(1-.45*s/L),y+s+wd),fill=235)
+        dd.ellipse((x-wd*.8,y+L-wd*.8,x+wd*.8,y+L+wd*1.5),fill=240)
+    c=np.maximum(c,np.array(dl.filter(ImageFilter.GaussianBlur(1.5)))/255.*.93);Image.fromarray(np.dstack([np.full((h,w,3),col,np.uint8),(c.clip(0,1)*255).astype(np.uint8)])).save(f'tex/{fn}.png')
+def decal(n,x,y,w,h,z,rough=.6,rot=0):
+    m,nt,b=pmat(n,rough,True,.3);return grid(n,x,y,w,h,math.radians(rot),lambda u,t,px,py:z+BASE[-1](x+px,y+py),m,2,2)
+def zipper(P,n=150,open_=.28,col=(.02,.02,.022),z=.004,metal=(.75,.70,.58)):
+    # P: orta hattın (x,y) noktaları; üst kısmı Y gibi açık metal fermuar
+    from mathutils import geometry
+    tp=simple('serit',col,.9);mt=simple('dis',metal,.25,1);Q=[]
+    for i in range(len(P)-1):
+        p0=Vector(P[max(0,i-1)]);p1=Vector(P[i]);p2=Vector(P[i+1]);p3=Vector(P[min(len(P)-1,i+2)])
+        for k in range(20):
+            t=k/20;Q.append(.5*((2*p1)+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3))
+    L=[0]
+    for a,b in zip(Q,Q[1:]):L.append(L[-1]+(b-a).length)
+    def at(s):
+        s*=L[-1];i=min(range(len(L)),key=lambda j:abs(L[j]-s));i=min(max(i,1),len(Q)-2);d=(Q[i+1]-Q[i-1]).normalized();return Q[i]+d*(s-L[i]),d
+    me=box(-.0024,.0024,-.0009,.0009,-.0011,.0011,mt,.0003)
+    for s in(-1,1):
+        v=[];f=[]
+        for i in range(n+1):
+            t=i/n;p,d=at(t);nn=Vector((-d.y,d.x));o=.0009+(.055*max(0,1-t/open_)**1.35 if t<open_ else 0);zz=z+BASE[-1](p.x,p.y)+.0015*math.sin(t*23)+(.007*max(0,1-t/open_) if t<open_ else 0)
+            for q in(o,o+.0135):v.append((p.x+nn.x*s*q,p.y+nn.y*s*q,zz))
+        f=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n)];e=obj('serit',v,f,tp);e.modifiers.new('s','SOLIDIFY').thickness=.0007
+        N=int(L[-1]/.0034)
+        for i in range(N):
+            t=(i+(.5 if s>0 else 0))/N;p,d=at(t);nn=Vector((-d.y,d.x));o=(.055*max(0,1-t/open_)**1.35 if t<open_ else 0);zz=z+BASE[-1](p.x,p.y)+.0015*math.sin(t*23)+(.007*max(0,1-t/open_) if t<open_ else 0)
+            g=bpy.data.objects.new('dis',me.data);g.location=(p.x+nn.x*s*(o+.0008),p.y+nn.y*s*(o+.0008),zz+.0008);g.rotation_euler=(0,0,math.atan2(nn.y,nn.x));sc.collection.objects.link(g)
+    me.location=(0,0,-5);p,d=at(open_);a=math.atan2(d.y,d.x);zz=z+BASE[-1](p.x,p.y)+.002
+    for (x0,x1,y0,y1,z0,z1) in((-.008,.007,-.0062,.0062,.001,.0045),(.004,.034,-.0045,.0045,.0050,.0068)):
+        o=box(x0,x1,y0,y1,z0,z1,mt,.001);o.location=(p.x,p.y,zz);o.rotation_euler=(0,0,a+(.35 if x1>.01 else 0))

@@ -11,7 +11,7 @@ Kullanıcının 28 Aralık 2026 gecesi 01:25 civarındaki isteği: "duvarı kağ
 - Her koleksiyonda HEPSİ değişir: yüzey (cam, duvar, beton zemin, masa...), kâğıt tipi ve boyu, başlık ve yazı düzeni, kamera açısı, ışık, eşyalar. ZAEE logolu "FW 26" başlıklı teknik kâğıt şablonu 1 ve 2'de kullanıldı, tekrar kullanma.
 - Gerçekçilik kıstası `denim-03.jpg`: telefonla elden çekilmiş gibi eğik açı, `hdri/` içindeki gerçek mekân ışığı, sert güneş ve pencere gölgesi, kâğıt kalınlığı ve kıvrımı, gerçek eşyalar, kadraj dışına taşan parçalar, düzgün olmayan dizilim.
 - Ürünler yalnız zaeegiyim.com.tr'deki gerçek görseller; ürün adı siteyle aynı. Uydurma özellik (gramaj, kumaş oranı) yazma, yalnız görselde veya ürün adında görüneni yaz.
-- Başka markanın logosu veya desenini andıran ürün (Alpinestars benzeri kupa, Bloom Denim, Hello Kitty, Spider vb.) girmez. HRD / HRDSTN kendi markamız.
+- Başka markanın logosu veya desenini andıran ürün (Alpinestars benzeri kupa, Bloom Denim, Planet zip, H. Star, SP., B*PE, Hello Kitty, Spider vb.) girmez. HRD / HRDSTN kendi markamız.
 - Beyaz ürün kâğıtta kaybolmasın.
 - Bantta Türkçe harfler için Caveat Brush kullan.
 - Son görsele yakından bak: gömülen kâğıt, kesilen yazı, üst üste binme. Küçük kusurda bütün kareyi değil `BOLGE=x0,x1,y0,y1` ile yalnız o bölgeyi çek, `yama.py` ile yapıştır.
@@ -31,7 +31,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 3 | Denim | beton atölye zemini, kraft kalıp kâğıdı, güneş | hazır: denim-03.jpg |
 | 4 | Bereler ve aksesuar | yağmurlu vitrin camı, siluet kesim çıkartmalar, cam kalemi yazı | hazır: bere-04.jpg |
 | 5 | Triko ve kazak | ahşap masa, açık dergi, yün yumakları, sabah ışığı | hazır: triko-05.jpg |
-| 6 | Zip hoodie | gece, siyah metal dolap kapağı, telefon flaşı | |
+| 6 | Zip hoodie | siyah dolaplar, telefon flaşı, sprey yazı, fotokopi, etiket bandı, metal fermuar | hazır: zip-06.jpg |
 | 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | |
 | 8 | Kışlık eşofman | buğulu cam, kış günü | |
 | 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | |
@@ -51,3 +51,4 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir seçim listesi ver.
 Yarı saydam veya karanlık sahnede ürünlere `light_linking` ile ayrı ışık ver (`04-bere.py`); yoksa ürünler loş kalıyor.
 `grade.py eski.png yeni.jpg .82`: üçüncü sayı 1'den küçükse gölgeleri açar. Yazı tipleri: Instrument Serif, Anton, Bebas Neue, Space Mono, Special Elite, Caveat, Caveat Brush, Jost.
+Fotoğrafların arka planına da bak: Ninja Premium'un gece çekiminde Porsche tabelası var, stüdyo çekimini (8) kullan.
