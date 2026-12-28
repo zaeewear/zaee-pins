@@ -510,3 +510,72 @@ def pasted(n,x,y,w,h,rot=0,z=.0012,peel=0,wr=1.,rough=.7):
         if peel:q+=peel*max(0,(u*.6+t-1.18)/.42)**1.7
         return q
     return grid(n,x,y,w,h,math.radians(rot),zf,m,60,60)
+def stamp(fn,slug,i,name,val,w=900,h=1180,box_=None,bg=(244,241,232),ink=(26,34,58),pm=True,seed=1):
+    # tırtıklı büyük posta pulu + damga
+    im=Image.new('RGB',(w,h),bg);d=ImageDraw.Draw(im);a=get(slug,i).convert('RGB');W_,H_=a.size
+    if box_:a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)))
+    m=78;tw,th=w-2*m,h-2*m-110;k=max(tw/a.width,th/a.height);a=a.resize((int(a.width*k)+1,int(a.height*k)+1),Image.LANCZOS);x=(a.width-tw)//2;y=(a.height-th)//2;im.paste(a.crop((x,y,x+tw,y+th)),(m,m));d.rectangle((m-6,m-6,m+tw+5,m+th+5),outline=ink,width=3)
+    d.text((m,m+th+62),name,font=F('InstrumentSerif_400Regular.ttf',66),fill=ink,anchor='lm');d.text((w-m,m+th+62),val,font=F('InstrumentSerif_400Regular_Italic.ttf',62),fill=ink,anchor='rm')
+    l=LOGO.resize((150,int(150*LOGO.height/LOGO.width)),Image.LANCZOS);lw=l.point(lambda v:255-v);im.paste((246,244,238),(m+22,m+24),lw)
+    if pm:
+        p=Image.new('L',(620,620),0);q=ImageDraw.Draw(p)
+        for r_ in(230,216,150):q.ellipse((310-r_,310-r_,310+r_,310+r_),outline=230,width=5)
+        q.text((310,285),'28.12.26',font=F('SpaceMono_700Bold.ttf',46),fill=230,anchor='mm');q.text((310,340),'KIŞ',font=F('SpaceMono_700Bold.ttf',46),fill=230,anchor='mm')
+        for c in range(4):q.line([(540+0*c,220+c*52),(620,220+c*52)],fill=230,width=5)
+        p=p.rotate(-14+seed*9%30,resample=3);g=np.random.default_rng(seed);n=cv2.GaussianBlur(g.normal(0,1,(620,620)).astype('f4'),(0,0),5)*9;pa=np.array(p)*np.clip(.75+.35*n,0,.9);im.paste((22,24,34),(w-470,h-560),Image.fromarray(pa.clip(0,255).astype(np.uint8)))
+    al=Image.new('L',(w,h),255);q=ImageDraw.Draw(al);r_=17
+    for x in np.linspace(0,w,round(w/50)+1):q.ellipse((x-r_,-r_,x+r_,r_),fill=0);q.ellipse((x-r_,h-r_,x+r_,h+r_),fill=0)
+    for y in np.linspace(0,h,round(h/50)+1):q.ellipse((-r_,y-r_,r_,y+r_),fill=0);q.ellipse((w-r_,y-r_,w+r_,y+r_),fill=0)
+    im.putalpha(al);im.save(f'tex/{fn}.png')
+def fogglass(fn,ow,oh,texts,seed=1,ppm=2000,drips=60):
+    # buğulu cam: dışarısı (mavi saat, kar, ışıklar) + parmakla yazı. texts: (yazı,font,boy_m,x,y,dönüş)
+    r=np.random.default_rng(seed);w,h=int(ow*ppm),int(oh*ppm);sw,sh=w//4,h//4;yy,xx=np.mgrid[:sh,:sw];t=(yy/sh)[...,None]
+    bg=np.array([.07,.13,.27])*(1-t)+np.array([.36,.42,.56])*t
+    im=Image.fromarray(np.uint8(bg.clip(0,1)*255));d=ImageDraw.Draw(im)
+    gl=int(sh*.76)
+    for k in range(46):
+        x=r.integers(-20,sw+20);H=r.uniform(.12,.42)*sh;W2=H*r.uniform(.17,.26);c=tuple(int(v) for v in np.array([24,38,58])*r.uniform(.7,1.7));base=gl+r.integers(-8,14)
+        for s in range(5):yb=base-H*s/5.5;d.polygon([(x-W2*(1-s/5.5),yb),(x+W2*(1-s/5.5),yb),(x,yb-H*.36)],fill=c)
+    d.rectangle((0,gl,sw,sh),fill=(150,170,198))
+    for k in range(5):
+        x=int(sw*(.08+.21*k+r.uniform(-.04,.04)));s=r.integers(34,60);d.polygon([(x-s,gl-s),(x,gl-s*1.7),(x+s,gl-s)],fill=(158,178,206));d.rectangle((x-s*.85,gl-s,x+s*.85,gl+6),fill=(40,38,44));d.rectangle((x-s*.5,gl-s*.75,x-s*.1,gl-s*.3),fill=(255,196,96));d.rectangle((x+s*.15,gl-s*.75,x+s*.5,gl-s*.3),fill=(255,184,84))
+    a=np.array(im).astype('f4')/255;lm=np.zeros_like(a)
+    for k in range(34):
+        x,y=r.integers(0,sw),int(gl-r.uniform(-.02,.34)*sh);cv2.circle(lm,(int(x),y),int(r.integers(7,15)),tuple(np.array([1.0,.60,.22])*r.uniform(1.0,2.6)),-1)
+    a+=lm
+    for k in range(700):cv2.circle(a,(int(r.integers(0,sw)),int(r.integers(0,sh))),int(r.integers(1,4)),(.80,.86,.95),-1)
+    sharp=cv2.resize(cv2.GaussianBlur(a,(0,0),5),(w,h),interpolation=cv2.INTER_CUBIC);blur=cv2.resize(cv2.GaussianBlur(a,(0,0),13),(w,h),interpolation=cv2.INTER_CUBIC)
+    M=Image.new('L',(w,h),0);d=ImageDraw.Draw(M)
+    for (s,f,hm,x,y,rot) in texts:
+        ft=F(f,int(hm*ppm));b=ft.getbbox(s);l=Image.new('L',(b[2]-b[0]+80,b[3]-b[1]+80),0);ImageDraw.Draw(l).text((40-b[0],40-b[1]),s,font=ft,fill=255);l=l.rotate(rot,expand=True,resample=3);M.paste(255,(int((x+ow/2)*ppm-l.width/2),int((oh/2-y)*ppm-l.height/2)),l)
+    m0=np.array(M);ys,xs=np.where((m0[:-24]>128)&(m0[24:]<128));tb=(oh/2-texts[0][4]+texts[0][2]*.62)*ppm;kk=ys<tb;ys,xs=ys[kk],xs[kk]
+    def drip(x,y,L,wd):
+        xf=x
+        for s in range(0,L,4):
+            xf+=r.normal(0,.5);k=wd*(.55+.45*s/L);d.ellipse((xf-k,y+s-k,xf+k,y+s+k),fill=255)
+        d.ellipse((xf-wd*1.35,y+L-wd,xf+wd*1.35,y+L+wd*2.2),fill=255)
+    for _ in range(drips):k=r.integers(len(xs));drip(xs[k],ys[k],int(r.uniform(50,520)),r.uniform(4,8))
+    for _ in range(26):drip(r.integers(0,w),r.integers(0,int(h*.75)),int(r.uniform(200,900)),r.uniform(3.5,6.5))
+    m=np.array(M).astype('f4')/255;n=cv2.resize(cv2.GaussianBlur(r.normal(0,1,(h//4,w//4)).astype('f4'),(0,0),3),(w,h))*6
+    m=np.clip((cv2.GaussianBlur(m,(0,0),3.5)+.10*n*(m>0)-.5)*5+.5,0,1)
+    n2=cv2.resize(cv2.GaussianBlur(r.normal(0,1,(h//8,w//8)).astype('f4'),(0,0),22),(w,h),interpolation=cv2.INTER_CUBIC);n2/=n2.std();fog=np.clip(.62+.13*n2,.25,.95)
+    fine=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.3);fine/=fine.std()
+    F_=blur*(1-.42*fog[...,None])+np.array([.50,.60,.76])*.42*fog[...,None];F_*=(1+.05*fine)[...,None]
+    rim=np.clip(cv2.GaussianBlur(m,(0,0),5)-m,0,1);C=sharp*.80;res=F_*(1-m[...,None])+C*m[...,None]+rim[...,None]*.22
+    dr=np.zeros((h,w),'f4');hi=np.zeros((h,w),'f4')
+    for _ in range(2600):
+        x,y=int(r.integers(8,w-8)),int(r.integers(8,h-8));q=int(min(9,1.5+r.exponential(1.9)))
+        cv2.ellipse(dr,(x,y),(q,int(q*1.2)),0,0,360,1,-1);cv2.circle(hi,(x-q//3,y+q//3),max(1,q//3),1,-1)
+    dr=cv2.GaussianBlur(dr,(0,0),.8)[...,None]*.32;res=res*(1-dr)+sharp*.7*dr+cv2.GaussianBlur(hi,(0,0),.8)[...,None]*.22
+    sn=np.clip((yy/sh-.90-.05*np.cos(xx/sw*6.28)-.012*np.sin(xx/23.))*18,0,1).astype('f4');sn=cv2.resize(cv2.GaussianBlur(sn,(0,0),5),(w,h))[...,None];res=res*(1-sn*.8)+np.array([.70,.79,.92])*sn*.8
+    Image.fromarray(np.uint8(res.clip(0,1)*255)).save(f'tex/{fn}.png');Image.fromarray(np.uint8((.42-.36*np.maximum(m,dr[...,0]*1.6)).clip(.04,1)*255)).save(f'tex/{fn}r.png')
+def fogplane(fn,x,y,w,h,z=0,e=1.0,fr=.10):
+    m,nt,b=pmat(fn,.4);t=next(n for n in nt.nodes if n.type=='TEX_IMAGE');nt.links.new(t.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=e
+    nt.links.new(mixc(nt,ramp(nt,noisen(nt,1),0,1,fr,fr),(0,0,0),(1,1,1)),b.inputs['Base Color'])
+    q=nt.nodes.new('ShaderNodeTexImage');q.image=bpy.data.images.load(S+'tex/'+fn+'r.png') if os.path.exists(S+'tex/'+fn+'r.png') else bpy.data.images.load(S+fn+'r.png');q.image.colorspace_settings.name='Non-Color';nt.links.new(q.outputs[0],b.inputs['Roughness']);b.inputs['Specular IOR Level'].default_value=.5
+    return grid(fn,x,y,w,h,0,lambda *a:z,m,2,2)
+def pantcut(slug,i,top=.24,bot=.93):
+    # yalnız eşofman kalsın: üstte el/tişört, altta ayakkabı silinir
+    p=cut(slug,i);a=np.array(p);H=a.shape[0];lum=a[...,:3].max(2);k=np.ones(lum.shape,bool);t=int(H*top);b=int(H*bot);k[:t]=lum[:t]<78;k[b:]=(a[b:,:,:3].min(2)<118)
+    m=np.uint8(k&(a[...,3]>100));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((7,7),np.uint8));n,lb,s,_=cv2.connectedComponentsWithStats(m)
+    m=np.uint8(lb==1+np.argmax(s[1:,4]));m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)));v=(a[...,:3].astype('f4')/255);a[...,:3]=np.uint8((v**.66*.93+.035).clip(0,1)*255);a[...,3]=np.minimum(a[...,3],cv2.GaussianBlur(m*255,(0,0),1));q=Image.fromarray(a);return q.crop(q.getbbox())

@@ -33,7 +33,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 5 | Triko ve kazak | ahşap masa, açık dergi, yün yumakları, sabah ışığı | hazır: triko-05.jpg |
 | 6 | Zip hoodie | siyah dolaplar, telefon flaşı, sprey yazı, fotokopi, etiket bandı, metal fermuar | hazır: zip-06.jpg |
 | 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | hazır: tisort-07.jpg |
-| 8 | Kışlık eşofman | buğulu cam, kış günü | |
+| 8 | Kışlık eşofman | buğulu cam, kış günü | hazır: kislik-08.jpg |
 | 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | |
 | 10 | HRDSTN | paslı çelik kepenk | |
 | 11 | Star serisi | ışıklı masa (light table), saydam filmler | |
