@@ -1,3 +1,7 @@
+> **GUNCEL, 28 Aralik 09:52: KULLANICI PAYLARI KALDIRDI.** Aynen: "herkes normal gunluk rutinine gitsin baslasin ... sayiya falan takilmayin". 65 siniri ve asagidaki paylar gecersiz; her sohbet kendi rutinine doner. Kalan tek kural hiz: pinler en az 10 dakika arayla, toplu gonderme yok. Logo sohbeti kapali kalir (kullanici: "Logo dursun kotu yapiyor").
+> Kampanya: aksam 18:59'da normal is, 20 kolaj + 1 yeni tasarim Bordo bere, create_schedule ile en az 10 dk arayla.
+> Duvar serisi: kullanici onayladi ("Paylas hepsini"), 5 pin planli: 12:45 mont-15, 15:30 bordo-13, 16:45 siyah-14, 17:35 bere-04, 18:05 kislik-08. Tekrar atma.
+
 # Pinterest, 28 Aralik 2026 (Istanbul gunu), toplam 65
 Kullanici (28 Aralik 00:59, kampanya kolajlari sohbeti): "sen yarinki duzeni 65'e tamamla herkes ona gore devam etsin herkesin dedigini tam orantili bir sekilde azalt".
 00:00'dan beri cikan 14. Kalan 51, bekleyen ve planlanan toplam 186 istege orantili bolundu (x0,274). Bere, gece ve logo pinleri dahil HER SEY sayilir.
