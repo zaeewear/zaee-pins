@@ -74,7 +74,7 @@
   "link_url": "https://zaeegiyim.com.tr/silent-ocean-nakisli-premium-baggy-ayarlanabilir-paca-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/3/207-silent-ocean-nakisli-premium-baggy-ayarlanabi.jpg",
   "idempotency_key": "zaee-t3-207",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-27T17:00+03:00"
  },
  {
@@ -273,7 +273,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaee-culture-script-oversize-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/3/121-zaee-culture-script-oversize-tisort.jpg",
   "idempotency_key": "zaee-t3-121",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-27T17:30+03:00"
  },
  {
@@ -379,7 +379,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaee-parfume-koleksiyonu",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/126-1-zaee-parfume-koleksiyonu-turuncu.jpg",
   "idempotency_key": "zaee-t4-126-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-28T10:00+03:00"
  },
  {
@@ -391,7 +391,7 @@
   "link_url": "https://zaeegiyim.com.tr/yarim-fermuarli-premium-triko-kazak",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/122-1-yarim-fermuarli-premium-triko-kazak-siyah.jpg",
   "idempotency_key": "zaee-t4-122-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-28T11:00+03:00"
  },
  {
@@ -403,7 +403,7 @@
   "link_url": "https://zaeegiyim.com.tr/777-premium-baggy-ayarlanabilir-paca-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/306-2-777-premium-baggy-ayarlanabilir-paca-esofman-alti-gri.jpg",
   "idempotency_key": "zaee-t5-306-2",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-28T12:30+03:00"
  },
  {
@@ -415,18 +415,20 @@
   "link_url": "https://zaeegiyim.com.tr/kislik-kumas-oversize-premium-basic-fermuarli-sweatshirt",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/361-3-kislik-kumas-oversize-basic-zip-hoodie-bordo.jpg",
   "idempotency_key": "zaee-t5-361-3",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T19:50+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253782496",
-  "title": "Premium Taşlı Gümüş Bileklik – Gümüş | ZAEE",
-  "description": "Premium Taşlı Gümüş Bileklik. Renk: Gümüş. Sipariş için linke dokun. #zaee #streetwear #aksesuar #kombin",
+  "title": "Taşlı Gümüş Bileklik | ZAEE",
+  "description": "Geniş baklaların her biri sıra sıra taşla dolu, kilit bölümü ise düz ve parlak bırakılmış. Tek başına takıldığında da bileği dolduran bir model.\n\n#erkekbileklik #taşlıbileklik #aksesuar #zaee",
   "alt_text": "Premium Taşlı Gümüş Bileklik – Gümüş",
   "link_url": "https://zaeegiyim.com.tr/premium-tasli-gumus-bileklik",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/201-1-premium-tasli-gumus-bileklik-gumus.jpg",
   "idempotency_key": "zaee-t4-201-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T23:45+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -442,13 +444,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Dragon Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Siyah | ZAEE",
-  "description": "Dragon Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Dragon Nakışlı Baggy Eşofman Altı, Siyah | ZAEE",
+  "description": "Siyah baggy eşofmanın cep altında küçük, beyaz bir ejderha nakışı var. Üç iplik şardonsuz kumaş kalıba ağırlık veriyor, paçalar ister bol ister büzgülü kullanılıyor.\n\n#baggyeşofman #nakışlıeşofman #streetwear #zaee",
   "alt_text": "Dragon Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Siyah",
   "link_url": "https://zaeegiyim.com.tr/dragon-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/329-1-dragon-nakisli-ayarlanabilir-paca-baggy-esofman-al-siyah.jpg",
   "idempotency_key": "zaee-t5-329-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T20:45+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -482,7 +485,8 @@
   "link_url": "https://zaeegiyim.com.tr/vnm-nakisli-premium-oversize-cropped-zipper",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/412-2-vnm-nakisli-premium-oversize-cropped-zipper-gri.jpg",
   "idempotency_key": "zaee-t5-412-2",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T08:30+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -515,7 +519,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-2-zaee-signature-premium-beanie-lacivert.jpg",
   "idempotency_key": "zaee-t5-428-2",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -564,13 +568,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253757338",
-  "title": "ZAEE Nakışlı Her Mevsim Giyilebilen Cropped Zip Hoodie – Siyah | ZAEE",
-  "description": "ZAEE Nakışlı Her Mevsim Giyilebilen Cropped Zip Hoodie. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #hoodie #ziphoodie #kombin",
+  "title": "ZAEE Nakışlı Cropped Zip Hoodie, Siyah | ZAEE",
+  "description": "Kısa kesim, geniş kol. Siyah cropped zip hoodie göğsünde yalnızca beyaz ZAEE nakışı taşıyor; metal fermuar önde ince bir çizgi gibi iniyor. Yüksek bel baggy altlarla boyu tam yerine oturuyor.\n\n#croppedhoodie #ziphoodie #streetwear #zaee",
   "alt_text": "ZAEE Nakışlı Her Mevsim Giyilebilen Cropped Zip Hoodie – Siyah",
   "link_url": "https://zaeegiyim.com.tr/zaee-nakisli-her-mevsim-giyilebilen-cropped-zip-hoodie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/425-1-zaee-nakisli-her-mevsim-giyilebilen-cropped-zip-ho-siyah.jpg",
   "idempotency_key": "zaee-t5-425-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T21:48+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -592,7 +597,8 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-2-star-premium-beanie-bordo.jpg",
   "idempotency_key": "zaee-t4-108-2",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T15:30+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -664,13 +670,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Raven Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri | ZAEE",
-  "description": "Raven Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı. Renk: Gri. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Raven Nakışlı Baggy Eşofman Altı, Gri | ZAEE",
+  "description": "Gri melanj kumaşın üzerinde yuvarlak formda beyaz bir kuzgun nakışı. Bel bağcıklı, paça ayarlanabilir, kalıp baştan sona geniş.\n\n#baggyeşofman #grieşofman #streetwear #zaee",
   "alt_text": "Raven Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri",
   "link_url": "https://zaeegiyim.com.tr/raven-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/381-1-raven-nakisli-ayarlanabilir-paca-premium-baggy-eso-gri.jpg",
   "idempotency_key": "zaee-t5-381-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T23:15+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -681,7 +688,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-3-zaee-signature-premium-beanie-bordo.jpg",
   "idempotency_key": "zaee-t5-428-3",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -719,13 +726,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "ZAEE FC Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Siyah | ZAEE",
-  "description": "ZAEE FC Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "ZAEE FC Nakışlı Baggy Eşofman Altı, Siyah | ZAEE",
+  "description": "Futbol armalarından yola çıkan ZAEE FC nakışı, siyah baggy eşofmanın önünde küçük ölçekte duruyor. Üç iplik şardonsuz kumaş, ayarlanabilir paça.\n\n#baggyeşofman #zaeefc #siyaheşofman #streetwear",
   "alt_text": "ZAEE FC Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Siyah",
   "link_url": "https://zaeegiyim.com.tr/zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/421-1-zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-a-siyah.jpg",
   "idempotency_key": "zaee-t5-421-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T01:45+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -763,13 +771,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Dragon Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Siyah | ZAEE",
-  "description": "Dragon Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Gotik Harf Nakışlı Baggy Eşofman Altı, Siyah | ZAEE",
+  "description": "Dragon serisinin bu modelinde nakış, ejderha gibi kıvrılan gotik bir harf formunda. Siyah kumaş, yan cepler ve isteğe göre daralan paça.\n\n#baggyeşofman #nakışlıeşofman #gotik #zaee",
   "alt_text": "Dragon Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Siyah",
   "link_url": "https://zaeegiyim.com.tr/dragon-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/023-1-dragon-nakisli-ayarlanabilir-paca-premium-bag-siyah.jpg",
   "idempotency_key": "zaee-t4-023-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T09:33+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -819,13 +828,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Wolf Baggy Eşofman Altı – Siyah | ZAEE",
-  "description": "Wolf Baggy Eşofman Altı. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Wolf Nakışlı Baggy Eşofman Altı, Siyah | ZAEE",
+  "description": "Tek çizgiyle çizilmiş kurt başı, siyah kumaşın üzerinde beyaz nakış olarak duruyor. Geniş paça, bağcıklı bel, üç iplik şardonsuz kumaş.\nStok durumu için linke dokun.\n\n#baggyeşofman #kurtnakışı #streetwear #zaee",
   "alt_text": "Wolf Baggy Eşofman Altı – Siyah",
   "link_url": "https://zaeegiyim.com.tr/wolf-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/024-1-wolf-baggy-esofman-alti-siyah.jpg",
   "idempotency_key": "zaee-t4-024-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T07:30+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -847,7 +857,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-4-zaee-signature-premium-beanie-pembe.jpg",
   "idempotency_key": "zaee-t5-428-4",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -951,13 +961,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Creation Premium Baggy Ayarlanabilir Paça Eşofman Altı – Siyah | ZAEE",
-  "description": "Creation Premium Baggy Ayarlanabilir Paça Eşofman Altı. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Creation Baskılı Baggy Eşofman Altı, Siyah | ZAEE",
+  "description": "Birbirine uzanan iki el, ince bir çerçeve içinde küçük bir baskıya dönüşmüş. Gerisi sade: siyah kumaş, geniş kalıp, ayarlanabilir paça.\nStok durumu için linke dokun.\n\n#baggyeşofman #sanat #siyaheşofman #zaee",
   "alt_text": "Creation Premium Baggy Ayarlanabilir Paça Eşofman Altı – Siyah",
   "link_url": "https://zaeegiyim.com.tr/creation-premium-baggy-ayarlanabilir-paca-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/028-1-creation-premium-baggy-ayarlanabilir-paca-eso-siyah.jpg",
   "idempotency_key": "zaee-t4-028-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T12:35+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1013,7 +1024,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-5-zaee-signature-premium-beanie-beyaz.jpg",
   "idempotency_key": "zaee-t5-428-5",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1101,7 +1112,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-3-star-premium-beanie-pembe.jpg",
   "idempotency_key": "zaee-t4-108-3",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1190,18 +1201,19 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-6-zaee-signature-premium-beanie-altin-sarisi.jpg",
   "idempotency_key": "zaee-t5-428-6",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762254046103",
-  "title": "Düğmeli Uzun Kollu Premium Tişört – Siyah | ZAEE",
-  "description": "Düğmeli Uzun Kollu Premium Tişört. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #tişört #uzunkollu #kombin",
+  "title": "Düğmeli Uzun Kollu Tişört, Siyah | ZAEE",
+  "description": "Yakadan göğse inen dört düğme, geri kalanı düz siyah. Tek başına da giyiliyor, açık bir gömleğin ya da zip hoodie'nin altına da giriyor.\n\n#uzunkollutişört #düğmelitişört #siyahtişört #zaee",
   "alt_text": "Düğmeli Uzun Kollu Premium Tişört – Siyah",
   "link_url": "https://zaeegiyim.com.tr/dugmeli-uzun-kollu-premium-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/335-1-dugmeli-uzun-kollu-premium-tisort-siyah.jpg",
   "idempotency_key": "zaee-t5-335-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T10:50+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1234,7 +1246,7 @@
   "link_url": "https://zaeegiyim.com.tr/union-jack-desenli-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/120-1-union-jack-desenli-premium-beanie-pembe.jpg",
   "idempotency_key": "zaee-t4-120-1",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1455,7 +1467,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-8-zaee-signature-premium-beanie-tasli.jpg",
   "idempotency_key": "zaee-t5-428-8",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1598,7 +1610,7 @@
   "link_url": "https://zaeegiyim.com.tr/union-jack-desenli-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/120-3-union-jack-desenli-premium-beanie-tasli.jpg",
   "idempotency_key": "zaee-t4-120-3",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1642,7 +1654,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-1-star-premium-beanie-siyah.jpg",
   "idempotency_key": "zaee-t4-108-1",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -1934,13 +1946,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253771720",
-  "title": "Graffiti Desenli Oversize Triko Kazak – Siyah | ZAEE",
-  "description": "Graffiti Desenli Oversize Triko Kazak. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #kazak #kışkombini #kombin",
+  "title": "Graffiti Desenli Triko Kazak, Siyah | ZAEE",
+  "description": "Göğüsteki beyaz graffiti yazısı aşağı doğru akan çizgilerle bitiyor, aynı desen iki kolda da devam ediyor. Siyah triko, ribanalı yaka ve oversize kalıp.\n\n#trikokazak #oversizekazak #graffiti #zaee",
   "alt_text": "Graffiti Desenli Oversize Triko Kazak – Siyah",
   "link_url": "https://zaeegiyim.com.tr/graffiti-desenli-oversize-triko-kazak",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/346-1-graffiti-desenli-oversize-triko-kazak-siyah.jpg",
   "idempotency_key": "zaee-t5-346-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T22:15+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -2028,7 +2041,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-9-zaee-signature-premium-beanie-pembe-02.jpg",
   "idempotency_key": "zaee-t5-428-9",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -2304,7 +2317,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-6-star-premium-beanie-pembe-02.jpg",
   "idempotency_key": "zaee-t4-108-6",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -2392,7 +2405,7 @@
   "link_url": "https://zaeegiyim.com.tr/union-jack-desenli-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/120-5-union-jack-desenli-premium-beanie-desen-02.jpg",
   "idempotency_key": "zaee-t4-120-5",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -2887,7 +2900,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-4-star-premium-beanie-siyah-tasli.jpg",
   "idempotency_key": "zaee-t4-108-4",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -2942,7 +2955,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-7-zaee-signature-premium-beanie-siyah-tasli.jpg",
   "idempotency_key": "zaee-t5-428-7",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3196,7 +3209,7 @@
   "link_url": "https://zaeegiyim.com.tr/dis-desenli-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/220-2-dis-desenli-premium-beanie-desen-01.jpg",
   "idempotency_key": "zaee-t4-220-2",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3240,7 +3253,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-5-star-premium-beanie-tasli.jpg",
   "idempotency_key": "zaee-t4-108-5",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3295,7 +3308,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/428-10-zaee-signature-premium-beanie-vintage-lacivert.jpg",
   "idempotency_key": "zaee-t5-428-10",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3487,13 +3500,14 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253771720",
-  "title": "Desenli Oversize Triko Kazak – Siyah | ZAEE",
-  "description": "Desenli Oversize Triko Kazak. Renk: Siyah. Sipariş için linke dokun. #zaee #streetwear #kazak #kışkombini #kombin",
+  "title": "Alev Desenli Triko Kazak, Siyah | ZAEE",
+  "description": "Omuzlara ve kollara dağılan gri alev desenleri kırık beyaz bir hatla çevrili, gövdenin altı ise düz siyah. Bisiklet yaka, oversize kalıp; sırtında da aynı desen var.\n\n#trikokazak #desenlikazak #oversizekazak #zaee",
   "alt_text": "Desenli Oversize Triko Kazak – Siyah",
   "link_url": "https://zaeegiyim.com.tr/desenli-oversize-triko-kazak",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/444-1-desenli-oversize-triko-kazak-siyah.jpg",
   "idempotency_key": "zaee-t5-444-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-29T00:45+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3725,7 +3739,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/108-7-star-premium-beanie-vintage-lacivert.jpg",
   "idempotency_key": "zaee-t4-108-7",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -3769,7 +3783,7 @@
   "link_url": "https://zaeegiyim.com.tr/dis-desenli-premium-beanie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/220-1-dis-desenli-premium-beanie-siyah.jpg",
   "idempotency_key": "zaee-t4-220-1",
-  "yayinlandi": false
+  "yayinlandi": true
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
@@ -4143,7 +4157,8 @@
   "link_url": "https://zaeegiyim.com.tr/siyah-oversize-deri-mont-1",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/509-1-oversize-premium-bomber-deri-ceket-siyah.jpg",
   "idempotency_key": "zaee-t5-509-1",
-  "yayinlandi": false
+  "yayinlandi": false,
+  "planlandi": "2026-12-28T21:20+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
