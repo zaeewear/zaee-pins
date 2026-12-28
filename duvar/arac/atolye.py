@@ -741,3 +741,55 @@ def scratched(col=(.50,.51,.52)):
         else:mx=N.new('ShaderNodeMath');mx.operation='MAXIMUM';nt.links.new(tot,mx.inputs[0]);nt.links.new(s,mx.inputs[1]);tot=mx.outputs[0]
     q=mixc(nt,tot,q,(.80,.80,.79));nt.links.new(q,b.inputs['Base Color']);sm=noisen(nt,4.5,8,1,1,.65);nt.links.new(mixc(nt,ramp(nt,sm,.40,.62,0,1),(.24,.24,.24),(.40,.40,.40)),b.inputs['Roughness']);b.inputs['Anisotropic'].default_value=.6
     bumps(nt,b,[(br,.05,.0005),(tot,.35,.0004),(noisen(nt,1.6,1),.22,.006)]);return m
+def velvet(x0,x1,y0,y1,H,col=(.085,.003,.010),sh=(1,.10,.14)):
+    m,nt,b=mat('kadife');b.inputs['Roughness'].default_value=.85;b.inputs['Specular IOR Level'].default_value=.12;b.inputs['Sheen Weight'].default_value=1;b.inputs['Sheen Roughness'].default_value=.28;b.inputs['Sheen Tint'].default_value=(*sh,1)
+    n1=noisen(nt,5,8,1,1,.62);nt.links.new(mixc(nt,ramp(nt,n1,.35,.65,0,1),tuple(c*.70 for c in col),tuple(c*1.5 for c in col)),b.inputs['Base Color']);bumps(nt,b,[(noisen(nt,9,8,1,1,.65),.55,.006),(noisen(nt,850,2),.55,.0007)])
+    return grid('kadife',(x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0,0,lambda u,t,px,py:H((x0+x1)/2+px,(y0+y1)/2+py),m,320,320)
+def stitched(fn,text,font,size,w,h,ppm):
+    # altın iplik sarma nakış: iplik yönü, kalınlık haritası
+    l=Image.new('L',(w,h),0);ImageDraw.Draw(l).text((w//2,h//2),text,font=F(font,size),fill=255,anchor='mm');m=np.array(l);r=np.random.default_rng(1);yy,xx=np.mgrid[:h,:w].astype('f4')
+    dt=cv2.distanceTransform(np.uint8(m>128),cv2.DIST_L2,5);hgt=np.clip(dt/14,0,1)**.55;n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),3);n/=n.std();ph=(yy*.94+xx*.34)/5.2+.18*n;th=.5+.5*np.cos(ph*2*np.pi);jag=np.roll(m,2,1)*(th>.5)+m*(th<=.5)
+    hh=np.clip(hgt*.65+.35*th*(dt>0),0,1);tone=.72+.28*th+.05*n;c=np.array([222,164,74],'f4')[None,None]*tone[...,None];c[(dt>0)&(dt<5)]*=.72
+    Image.fromarray(np.dstack([c.clip(0,255).astype(np.uint8),np.uint8(jag)])).save(f'tex/{fn}.png');Image.fromarray(np.uint8(hh*255)).save(f'tex/{fn}h.png')
+def gildmat(fn,rough=.5,metal=.95,mr=.24,bumpd=.0010,alpha=True):
+    # fn.png renk, fnh.png yaldız/kabartma maskesi
+    m,nt,b=pmat(fn,rough,alpha,.35);t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+fn+'h.png');t.image.colorspace_settings.name='Non-Color';t.extension='EXTEND';g=ramp(nt,t.outputs[0],.02,.12,0,1)
+    nt.links.new(ramp(nt,g,0,1,0,metal),b.inputs['Metallic']);nt.links.new(ramp(nt,g,0,1,rough,mr),b.inputs['Roughness']);bumps(nt,b,[(t.outputs[0],.8,bumpd),(noisen(nt,260,3),.08,.0004)]);return m
+GOLD=(226,172,86)
+def _gsave(fn,im,g,al):
+    a=np.array(im.convert('RGB')).astype('f4');k=(np.array(g).astype('f4')/255)[...,None];a=a*(1-k)+np.array(GOLD,'f4')*k;Image.fromarray(np.dstack([a.clip(0,255).astype(np.uint8),np.array(al)])).save(f'tex/{fn}.png');g.save(f'tex/{fn}h.png')
+def decocard(fn,slug,i,w,h,name,no,b_=None,bg=(52,8,16)):
+    # yaldızlı art deco program kartı
+    im=Image.new('RGB',(w,h),bg);g=Image.new('L',(w,h),0);d=ImageDraw.Draw(g);m=88;bt=190
+    im.paste(cropn(slug,i,w-2*m,h-m-bt,b_,.3),(m,m))
+    for o,wd in((26,5),(42,2)):
+        c=46;x0,y0,x1,y1=o,o,w-o,h-o;d.line([(x0+c,y0),(x1-c,y0),(x1-c,y0+c),(x1,y0+c),(x1,y1-c),(x1-c,y1-c),(x1-c,y1),(x0+c,y1),(x0+c,y1-c),(x0,y1-c),(x0,y0+c),(x0+c,y0+c),(x0+c,y0)],fill=255,width=wd)
+    d.rectangle((m-8,m-8,w-m+7,h-bt+7),outline=255,width=3)
+    s=84;f=F('InstrumentSerif_400Regular_Italic.ttf',s)
+    while f.getlength(name)>w-2*m-20:s-=2;f=F('InstrumentSerif_400Regular_Italic.ttf',s)
+    d.text((w//2,h-bt//2-16),name,font=f,fill=255,anchor='mm')
+    for k in range(-4,5):d.line([(w//2,h-58),(w//2+k*13,h-58-(26-abs(k)*3))],fill=255,width=2)
+    al=Image.new('L',(w*2,h*2),0);ImageDraw.Draw(al).rounded_rectangle((0,0,w*2-1,h*2-1),30,fill=255);_gsave(fn,im,g,al.resize((w,h),Image.LANCZOS))
+def ticket(fn,slug,i,name,sira,koltuk,b_=None,bg=(238,224,196),ink=(84,12,24),w=1400,h=600,seed=1):
+    # koçanlı tiyatro bileti
+    r=np.random.default_rng(seed);im=Image.new('RGB',(w,h),bg);d=ImageDraw.Draw(im);g=Image.new('L',(w,h),0);dg=ImageDraw.Draw(g);im.paste(cropn(slug,i,400,h-64,b_,.3),(32,32));X=470;sx=1130
+    d.text((X,54),'ZAEE TİYATROSU',font=F('SpaceMono_700Bold.ttf',34),fill=ink,anchor='lm');d.line((X,86,sx-40,86),fill=ink,width=3)
+    s=112;f=F('InstrumentSerif_400Regular.ttf',s)
+    while f.getlength(name)>sx-X-40:s-=3;f=F('InstrumentSerif_400Regular.ttf',s)
+    d.text((X,190),name,font=f,fill=ink,anchor='lm');d.text((X,285),'bordo gecesi, tek perde',font=F('InstrumentSerif_400Regular_Italic.ttf',56),fill=ink,anchor='lm');d.line((X,342,sx-40,342),fill=ink,width=3)
+    for k,(a,b) in enumerate((('SIRA',sira),('KOLTUK',koltuk),('TARİH','28.12'))):x=X+k*205;d.text((x,382),a,font=F('SpaceMono_700Bold.ttf',26),fill=ink,anchor='lm');d.text((x,450),b,font=F('SpaceMono_700Bold.ttf',62),fill=ink,anchor='lm')
+    l=LOGO.resize((210,int(210*LOGO.height/LOGO.width)),Image.LANCZOS);im.paste(ink,(X,h-78),l.point(lambda v:255-v))
+    t=Image.new('L',(h-60,200),0);q=ImageDraw.Draw(t);q.text((t.width//2,60),name[:20],font=F('InstrumentSerif_400Regular.ttf',62),fill=255,anchor='mm');q.text((t.width//2,140),f'No {r.integers(1000,9999)}  {sira}-{koltuk}',font=F('SpaceMono_700Bold.ttf',42),fill=255,anchor='mm');t=t.rotate(90,expand=True);im.paste(ink,(sx+40,30),t)
+    al=Image.new('L',(w*2,h*2),255);q=ImageDraw.Draw(al)
+    for y in range(24,h,24):q.ellipse((sx*2-7,y*2-7,sx*2+7,y*2+7),fill=0)
+    for x,y in((sx,0),(sx,h),(0,0),(w,0),(0,h),(w,h)):q.ellipse((x*2-44,y*2-44,x*2+44,y*2+44),fill=0)
+    n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),45);n/=n.std();a=np.array(im).astype('f4')*(1+.02*n)[...,None];im=Image.fromarray(a.clip(0,255).astype(np.uint8));im.putalpha(al.resize((w,h),Image.LANCZOS));im.save(f'tex/{fn}.png')
+def card3(n,x,y,w,h,rot,H,m=None,rough=.6,bend=.004,th=.0009,extra=.0006):
+    # kıvrımlı kumaşın üstünde duran sert kart: en yüksek noktalara yaslanır
+    ra=math.radians(rot);G=[]
+    for i in range(15):
+        for j in range(15):
+            px,py=(i/14-.5)*w,(j/14-.5)*h;X,Y=x+px*math.cos(ra)-py*math.sin(ra),y+px*math.sin(ra)+py*math.cos(ra);G.append((px,py,H(X,Y)))
+    A=np.array([(p,q,1) for p,q,_ in G]);z=np.array([g[2] for g in G]);c=np.linalg.lstsq(A,z,rcond=None)[0];off=(z-A@c).max()*.86+extra
+    if m is None:m,nt,b=pmat(n,rough,True,.35);bumps(nt,b,[(noisen(nt,260,3),.10,.0005),(noisen(nt,4,3),.2,.003)])
+    o=R(0,99);e=grid(n,x,y,w,h,ra,lambda u,t,px,py:c[0]*px+c[1]*py+c[2]+off+bend*((2*u-1)**2*.5+(2*t-1)**2*.5)*(.5+noise.noise(Vector((o,u*1.3,t*1.3)))),m,30,30);q=e.modifiers.new('s','SOLIDIFY');q.thickness=th;q.offset=-1;return e
