@@ -98,4 +98,4 @@ Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rat
 4. csv'de once `planlandi`, son pinden sonra tek list_pins ile dogrulayip `yayinlandi`.
 5. Gunluk sayi siniri YOK: kullanici 28 Aralik 09:52 "sayiya falan takilmayin ... normal gunluk rutininize geri donun" dedi, 65 siniri kalkti. Aksam isi 20 kolaj + 1 bere. Hiz kurali surer: en az 10 dakika ara, toplu gonderme yok; rate_limited birikirse kullaniciya yaz.
 6. Kullanici (28 Aralik 00:46, bu sohbette): bu gece durduralim, kuyruktakiler ciksin, gerisi yarina; yarin gun icinde once bekleyen paylasimlar devam etsin, aksam yeniden denensin, "gittigi kadar"; hiz siniri gelirse yine durdurulur. Yani 28 Aralik 18:59: once bekleyenler bitti mi bak, sonra 10 dakika arayla planla; rate_limited gorulurse kalanlari iptal edip ertesi aksama birak ve yaz.
-7. 28 Aralik paylari ve saatleri: `kampanya/GUNLUK_PLAN_2026-12-28.md`. O gun bizden 20+1 yerine 5+1.
+7. 28 Aralik paylari ve saatleri: `kampanya/GUNLUK_PLAN_2026-12-28.md`. Paylar 09:52de kalkti: o aksam da 20+1.
