@@ -793,3 +793,43 @@ def card3(n,x,y,w,h,rot,H,m=None,rough=.6,bend=.004,th=.0009,extra=.0006):
     A=np.array([(p,q,1) for p,q,_ in G]);z=np.array([g[2] for g in G]);c=np.linalg.lstsq(A,z,rcond=None)[0];off=(z-A@c).max()*.86+extra
     if m is None:m,nt,b=pmat(n,rough,True,.35);bumps(nt,b,[(noisen(nt,260,3),.10,.0005),(noisen(nt,4,3),.2,.003)])
     o=R(0,99);e=grid(n,x,y,w,h,ra,lambda u,t,px,py:c[0]*px+c[1]*py+c[2]+off+bend*((2*u-1)**2*.5+(2*t-1)**2*.5)*(.5+noise.noise(Vector((o,u*1.3,t*1.3)))),m,30,30);q=e.modifiers.new('s','SOLIDIFY');q.thickness=th;q.offset=-1;return e
+def blackcut(slug,i,g=.70,lift=.03):
+    # siyah ürün silüeti: gölgeler açılır ki kumaş görünsün
+    p=cut(slug,i);a=np.array(p);v=a[...,:3].astype('f4')/255;a[...,:3]=np.uint8((v**g*.95+lift).clip(0,1)*255);q=Image.fromarray(a);return q.crop(q.getbbox())
+class Chalk:
+    # tebeşir çizimi: metre koordinatıyla çalışır, sonuç tek maske
+    def __init__(s,w,h,ppm=1700,seed=1):s.w,s.h,s.k=w,h,ppm;s.W,s.H=int(w*ppm),int(h*ppm);s.a=np.zeros((s.H,s.W),'f4');s.r=np.random.default_rng(seed)
+    def px(s,x,y):return (x+s.w/2)*s.k,(s.h/2-y)*s.k
+    def stroke(s,P,wd=.007,al=.9,wob=.0022,passes=2):
+        P=[Vector(p) for p in P]
+        for q in range(passes):
+            im=np.zeros((s.H,s.W),np.uint8);o=[];ph=s.r.uniform(0,9,4);L=0
+            for a,b in zip(P,P[1:]):
+                n=max(2,int((b-a).length/.004));d=(b-a).normalized();nn=Vector((-d.y,d.x))
+                for t in range(n):
+                    p=a+(b-a)*(t/n);L+=.004;e=wob*(math.sin(L*21+ph[0])+.6*math.sin(L*57+ph[1])+.3*math.sin(L*130+ph[2]));o.append(s.px(p.x+nn.x*e,p.y+nn.y*e))
+            o.append(s.px(P[-1].x,P[-1].y));cv2.polylines(im,[np.array(o,np.float32).round().astype(np.int32)],False,255,max(2,int(wd*s.k*s.r.uniform(.75,1.05))),cv2.LINE_AA);s.a=np.maximum(s.a,im/255.*al*(1 if q==0 else .75))
+    def text(s,t,font,size,x,y,rot=0,al=.9,wght=None,hatch=False,anchor='mm'):
+        f=F(font,int(size*s.k),wght) if wght else F(font,int(size*s.k));b=f.getbbox(t);l=Image.new('L',(b[2]-b[0]+60,b[3]-b[1]+60),0);ImageDraw.Draw(l).text((30-b[0],30-b[1]),t,font=f,fill=255);l=l.rotate(rot,expand=True,resample=3);X,Y=s.px(x,y);X=int(X-l.width/2);Y=int(Y-l.height/2);m=np.array(l).astype('f4')/255
+        if hatch:
+            k=max(3,int(.0065*s.k));e=np.ones((k,k),np.uint8);u=np.uint8(m>.5);ed=u-cv2.erode(u,e);yy,xx=np.mgrid[:m.shape[0],:m.shape[1]].astype('f4');n=cv2.GaussianBlur(s.r.normal(0,1,m.shape).astype('f4'),(0,0),18);n/=n.std();hh=(np.cos((xx+yy*.9)/(.0078*s.k)*2*np.pi/1.35+n*1.1)>-.25)*(.62+.12*n);m=np.maximum(ed*.98,u*hh.clip(0,1))
+        s.a[Y:Y+m.shape[0],X:X+m.shape[1]]=np.maximum(s.a[Y:Y+m.shape[0],X:X+m.shape[1]],m*al)
+    def around(s,al_,x,y,w,rot,gap=.010,wd=.007):
+        h=int(w*al_.height/al_.width*s.k);l=al_.resize((int(w*s.k),h));pad=int(.05*s.k);c=Image.new('L',(l.width+2*pad,l.height+2*pad),0);c.paste(l,(pad,pad));c=c.rotate(rot,expand=True);u=np.uint8(np.array(c)>120)*255
+        E=lambda v:cv2.dilate(u,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(v*s.k)*2+1,)*2));u2=cv2.GaussianBlur(E(gap),(0,0),.006*s.k);cs,_=cv2.findContours(np.uint8(u2>127),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);X,Y=s.px(x,y);X-=c.width/2;Y-=c.height/2
+        q=max(cs,key=cv2.contourArea)[::14,0];P=[((X+a)/s.k-s.w/2,s.h/2-(Y+b)/s.k) for a,b in q];s.stroke(P+P[:4],wd,.92,.0010)
+    def save(s,fn):
+        d=cv2.GaussianBlur(s.a,(0,0),.010*s.k)*.16;n=cv2.GaussianBlur(s.r.normal(0,1,(s.H//8,s.W//8)).astype('f4'),(0,0),9);n=cv2.resize(n/n.std(),(s.W,s.H));o=np.clip(s.a*(.88+.10*n)+d*(1+.4*n),0,1);Image.fromarray(np.uint8(o*255)).save(f'tex/{fn}.png')
+def asphalt(chalk,w,h,col=(.034,.034,.036)):
+    # iri taneli asfalt; tebeşir yalnız tanelerin tepesine tutunur
+    m,nt,b=mat('asfalt');N=nt.nodes;c=N.new('ShaderNodeTexCoord')
+    def vor(sc_,f='F1'):v=N.new('ShaderNodeTexVoronoi');v.feature=f;v.inputs['Scale'].default_value=sc_;nt.links.new(c.outputs['Object'],v.inputs['Vector']);return v
+    v=vor(290);h1=ramp(nt,v.outputs['Distance'],.05,.62,1,0);sp=N.new('ShaderNodeSeparateColor');nt.links.new(v.outputs['Color'],sp.inputs[0]);g=mixc(nt,ramp(nt,sp.outputs[0],.55,1,0,1),col,tuple(k*4.2 for k in col));g=mixc(nt,ramp(nt,sp.outputs[1],.86,.90,0,.7),g,(.26,.245,.22));g=mixc(nt,ramp(nt,h1,.15,.6,1,0),g,(.010,.010,.011));g=mixc(nt,ramp(nt,noisen(nt,2.4,8,1,1,.62),.35,.68,0,.45),g,(.085,.082,.078))
+    e=vor(1.15,'DISTANCE_TO_EDGE');wn=N.new('ShaderNodeTexNoise');wn.inputs['Scale'].default_value=6;wn.inputs['Detail'].default_value=8;nt.links.new(c.outputs['Object'],wn.inputs['Vector']);ad=N.new('ShaderNodeVectorMath');ad.operation='MULTIPLY_ADD';nt.links.new(wn.outputs[1],ad.inputs[0]);ad.inputs[1].default_value=(.20,.20,0);nt.links.new(c.outputs['Object'],ad.inputs[2]);nt.links.new(ad.outputs[0],e.inputs['Vector']);cr=ramp(nt,e.outputs[0],.0012,.0055,0,1);g=mixc(nt,cr,(.006,.006,.006),g)
+    mp=N.new('ShaderNodeMapping');mp.vector_type='TEXTURE';mp.inputs['Location'].default_value=(-w/2,-h/2,0);mp.inputs['Scale'].default_value=(w,h,1);nt.links.new(c.outputs['Object'],mp.inputs['Vector']);t=N.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+chalk+'.png');t.image.colorspace_settings.name='Non-Color';t.extension='CLIP';nt.links.new(mp.outputs[0],t.inputs[0])
+    th=N.new('ShaderNodeMath');th.operation='MULTIPLY_ADD';nt.links.new(t.outputs[0],th.inputs[0]);th.inputs[1].default_value=1.12;nt.links.new(h1,th.inputs[2]);k=ramp(nt,th.outputs[0],.74,1.12,0,1);z=N.new('ShaderNodeMath');z.operation='MULTIPLY';nt.links.new(k,z.inputs[0]);nt.links.new(ramp(nt,t.outputs[0],.02,.35,0,1),z.inputs[1]);g=mixc(nt,z.outputs[0],g,(.80,.79,.76))
+    nt.links.new(g,b.inputs['Base Color']);b.inputs['Roughness'].default_value=.86;b.inputs['Specular IOR Level'].default_value=.25;bumps(nt,b,[(h1,.7,.0015),(noisen(nt,600,3),.3,.0006),(cr,.8,.004),(noisen(nt,3,3),.3,.01)]);return m
+def pebble(x,y,r,col,z=0):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1,location=(x,y,z+r*.42));o=bpy.context.object;s=R(0,99)
+    for v in o.data.vertices:v.co*=1+.22*noise.noise(v.co*1.1+Vector((s,0,0)))+.03*noise.noise(v.co*5)
+    o.scale=(r*R(.95,1.25),r*R(.75,1),r*.55);o.rotation_euler=(0,0,R(0,6));m=simple('tas',col,.75);nt=m.node_tree;b=nt.nodes['Principled BSDF'];nt.links.new(mixc(nt,ramp(nt,noisen(nt,3,8),.35,.65,0,1),col,tuple(c*.55 for c in col)),b.inputs['Base Color']);bumps(nt,b,[(noisen(nt,14,6),.4,.02)]);o.data.materials.append(m);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));return o

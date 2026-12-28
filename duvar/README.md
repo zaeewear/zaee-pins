@@ -39,7 +39,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 11 | Star serisi | ışıklı masa (light table), saydam filmler | hazır: star-11.jpg |
 | 12 | Kanat ve sırt tasarımları | asansör içi, çizik paslanmaz çelik | hazır: kanat-12.jpg |
 | 13 | Bordo tonları | kadife kumaş üstü, sıcak lamba | hazır: bordo-13.jpg |
-| 14 | Siyah koleksiyon | asfalt, tebeşir yazı | |
+| 14 | Siyah koleksiyon | asfalt, tebeşir yazı | hazır: siyah-14.jpg |
 | 15 | Mont ve kışlık | karton koliler ve ambalaj bandı | |
 | 16 | Şort ve yazlık | beyaz fayans duvar, sert güneş | |
 
