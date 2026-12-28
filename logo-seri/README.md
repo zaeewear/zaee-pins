@@ -72,10 +72,11 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 ## Pin hızı (28 Aralık 2026, Pano düzeni sohbetinin aktardığına göre kullanıcı: "yavaş yavaş sırayla, spam yemeyelim")
 - Göndermeden önce list_pins (status deferred, sonra queued). Kuyruk doluysa tasarımı yap, "Hazır bekleyen"e yaz, pini kuyruk boşalınca at.
 - Aynı turdaki iki pin arasında en az 10 dakika (ikincisi create_schedule ile). Kuyruk açılınca birikenleri toplu atma.
-- Kullanıcı 29 Aralık 00:02: "devam et kanka paylaşmaya aynı düzen". Onay beklenmez; kalite kapısı ve hız kuralı sürer.
+- Kullanıcı 29 Aralık 00:02: "devam et kanka paylaşmaya aynı düzen". 29 Aralık 00:06'daki sert ret üzerine görevler kapatıldı; kullanıcı yön verene kadar yayın yok.
 - rate_limited olan pin yeniden gönderilmez.
 
 ## Kalite dersi (28-29 Aralık)
 Kullanıcı 28 Aralık 01:13: "Yaptığın logolar çok kötü durdur"; aynı gün 23:54: "logolara başla". Sayı değil kalite: turda 1 tasarım yeter.
-İyi yön: yazıyla nesneyi birleştiren tek güçlü fikir (ör. gövdesiyle Zaee yazan yılan), gerçek 3D malzeme, kusursuz yakın plan. Hazır fontu düz dizmek yok.
+29 Aralık 00:06: "içine sinmeyen, gerçek gibi durmayan, çirkin olan logoları yapma, yoksa silerim. Bu taşlı çok kötü, yılanlı da çok kötü." 08 ZAEELUX ve 10 ZAEEDEN elendi, YAYINLANMAZ; benzeri (taş dizme, yılan yazı) yapılmaz.
+Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pin yok; yön kullanıcının beğendiği örnekten alınır.
 09 ZAEEAIR (`araclar/air.py`, şişme mont) yarım: deniz yatağı gibi duruyor, kurtulmazsa bırak.
