@@ -54,3 +54,4 @@ Pinterest seçimi beklenmez: kullanıcı 28 Aralık sabahı normal rutine dönü
 - 002 Reels, 27 Aralık 2026 (Drift Skunk, Company Money): https://www.instagram.com/reel/DhdGjPmObWq/
 - 003, 27 Aralık 2026: https://www.instagram.com/p/DhdT-Zcinvs/
 - 004, 28 Aralık 2026: https://www.instagram.com/p/DhfQNOwCmF2/
+- 005, 28 Aralık 2026: https://www.instagram.com/p/DhfrM-Uio71/
