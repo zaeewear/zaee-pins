@@ -60,13 +60,11 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 11. ZAEEMINT: banknot gravürü ve giyoş çizgileri
 12. ZAEEDREAM: 70'ler psikedelik harfler, daireyi dolduran lettering
 13. ZAEERIOT: yırtık kâğıtlardan fidye notu kolajı
-14. ZAEELUX: denim üstünde taş işleme el yazısı
 15. ZAEEUNITED: lale motifli dokuma futbol arması
 16. ZAEE: kare kufi mantığında tek renk mühür
 17. ZAEESIGNAL: flip-dot tabela
 18. ZAEEFLUX: akan sıvı krom, açık renk zemin
 19. ZAEEHEAT: ısı haritası renkleri
-20. ZAEEDEN: nakış yılan ve elma
 
 ## Hazır bekleyen
 - 07 ZAEETOWN `pin/07-zaeetown.jpg` (yeni 3D sürüm, idempotency_key "zaee-logo-07b"). Başlık: "ZAEETOWN, 3D Graffiti Lettering | ZAEE". Açıklama: "Vişne kırmızısı lake yüzeyli, krom çerçeveli keskin graffiti harfler. Son E'nin alt kolu oka dönüşüyor, altta parlak krom TOWN yazısı ve beton duvar var. #zaee #graffiti #lettering #streetwear" 
@@ -78,5 +76,7 @@ Aşağıdaki fikir sırası öneridir; daha güçlü fikir varsa o yapılır.
 - 28 Aralık günü logo payı 2 pin: kuyruktaki ZAEELOOM + 10:35'te 1 ONAYLI logo (Kampanya kolajları sohbetinin aktardığına göre kullanıcı hesabı günde 65'e tamamlatıp herkesi orantılı azalttı). O gün başka logo pini atılmaz; kullanıcı bu sohbette başka derse o geçerli. Kalan onaylılar sonraki günlere.
 - rate_limited olan pin yeniden gönderilmez.
 
-## Sonraki turda önce bak
-- 06 (a15513c9) "deferred / rate_limited": Pinterest hız sınırı, PinBridge kendisi yeniden dener. Yeniden GÖNDERME; çıkınca pinterest_id yaz.
+## Kalite dersi (28-29 Aralık)
+Kullanıcı 28 Aralık 01:13: "Yaptığın logolar çok kötü durdur"; aynı gün 23:54: "logolara başla". Sayı değil kalite: turda 1 tasarım yeter.
+İyi yön: yazıyla nesneyi birleştiren tek güçlü fikir (ör. gövdesiyle Zaee yazan yılan), gerçek 3D malzeme, kusursuz yakın plan. Hazır fontu düz dizmek yok.
+09 ZAEEAIR (`araclar/air.py`, şişme mont) yarım: deniz yatağı gibi duruyor, kurtulmazsa bırak.
