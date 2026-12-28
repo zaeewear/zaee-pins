@@ -10,3 +10,8 @@ Kullanıcı, 28 Aralık 2026: eski "siyah triko + kot" kombin pini (89 beğeni) 
 Kurallar: yalnız gerçek site görseli, ürün değiştirilmez. Başka marka, kulüp, karakter logosu yok. Aynı üst parça ve renk tekrar edilmez, art arda iki gün aynı renk paleti olmaz, tişört/triko/hoodie/zip/mont/raglan dönüşümlü. Renkler birbirine bağlansın (desenin rengi altta veya berede). Metin hafızadaki pinterest-dili notuna göre.
 Sitede kot, pantolon ve ayakkabının mankensiz görseli yok; mankenden kesme (kullanıcı beğenmedi). Kullanıcı düz görsel verirse havuza ekle.
 Pano: ZAEE Outfit Ideas 984247762253750373.
+
+## Oran ve notlar (kullanıcı, 28 Aralık 2026: "gerçek bir tasarımcı gibi", bunlar standart)
+- Üst kocaman, alt küçük durmasın: alt parça her kombinde aynı boyda (850), üst onun yaklaşık 0,60'ı (hoodie 0,64), genişliği altın en çok 1,06 katı. `kombin.py` kendisi ayarlar.
+- Çok küçük ürün notları: ince çizgiyle üst (ad, renk, 3 detay) ve alt (ad, renk, 2 detay); aksesuarların altında ad ve renk; sağ üstte kombin numarası. Fazlası eklenmez.
+- Notlar `sira.json` içinde her parçanın `not` alanında; yalnız ürün sayfasında yazan veya görselde görünen bilgi.

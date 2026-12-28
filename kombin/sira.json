@@ -10,7 +10,14 @@
    "vid": [
     "35acb001-ebea-4c45-894a-e24f7c7eb2f8"
    ],
-   "stok": 3
+   "stok": 3,
+   "not": [
+    "Desenli Triko",
+    "Siyah",
+    "Oversize kalıp",
+    "Bisiklet yaka",
+    "Ribanalı manşet"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -20,7 +27,13 @@
    "vid": [
     "d6e9b726-9424-4eb5-aea6-2730795d1ff8"
    ],
-   "stok": 32
+   "stok": 32,
+   "not": [
+    "Baggy Eşofman",
+    "Gri",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -31,7 +44,11 @@
     "vid": [
      "4889d4d4-a388-49a9-8acf-b439c87c32b4"
     ],
-    "stok": 8
+    "stok": 8,
+    "not": [
+     "Zstudio Beanie",
+     "Siyah"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -41,7 +58,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -51,7 +72,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/001-siyah-triko-gri.jpg",
@@ -73,7 +98,14 @@
    "vid": [
     "b8c50515-4ab8-4748-998c-11bf17d0de0e"
    ],
-   "stok": 25
+   "stok": 25,
+   "not": [
+    "Diş Desenli Triko",
+    "Bordo",
+    "Oversize kalıp",
+    "Bisiklet yaka",
+    "Ribanalı manşet"
+   ]
   },
   "alt": {
    "slug": "phoenix-nakisli-premium-oversize-esofman-alti",
@@ -83,7 +115,13 @@
    "vid": [
     "c5d81e00-6f83-4ca0-ae04-a09ccf49e122"
    ],
-   "stok": 34
+   "stok": 34,
+   "not": [
+    "Baggy Eşofman",
+    "Siyah",
+    "Bol kesim",
+    "Lastikli bel"
+   ]
   },
   "aks": [
    {
@@ -94,7 +132,11 @@
     "vid": [
      "09bf0a0c-5a03-4cf5-b98e-fcd2f4c8b504"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Diş Desenli Beanie",
+     "Kırmızı"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -104,7 +146,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "premium-tasli-gumus-bileklik",
@@ -114,7 +160,11 @@
     "vid": [
      "a9c2f540-6a33-4660-ba3b-a14c67ba2efb"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Zincir Bileklik",
+     "Taşlı"
+    ]
    }
   ],
   "dosya": "kombin/pin/002-bordo-dis-triko-siyah.jpg",
@@ -136,7 +186,14 @@
    "vid": [
     "9b946a2e-8109-4d39-ae64-5caf8ddb49e9"
    ],
-   "stok": 42
+   "stok": 42,
+   "not": [
+    "Script Zip Hoodie",
+    "Lacivert",
+    "Özel yıkama",
+    "Göğüste script baskı",
+    "Kanguru cep"
+   ]
   },
   "alt": {
    "slug": "777-premium-baggy-ayarlanabilir-paca-esofman-alti",
@@ -146,7 +203,13 @@
    "vid": [
     "3ebed892-d94f-4a31-b3ab-13f7e8d68ab5"
    ],
-   "stok": 18
+   "stok": 18,
+   "not": [
+    "777 Baggy",
+    "Gri",
+    "777 detayı",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -157,7 +220,11 @@
     "vid": [
      "3caa7778-3241-4712-806b-29ce316ad6bc"
     ],
-    "stok": 8
+    "stok": 8,
+    "not": [
+     "Signature Beanie",
+     "Lacivert"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -167,7 +234,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -177,7 +248,11 @@
     "vid": [
      "58c09647-fefe-4190-bd86-810d59423fde"
     ],
-    "stok": 5
+    "stok": 5,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    }
   ],
   "dosya": "kombin/pin/003-lacivert-script-zip-gri.jpg",
@@ -199,7 +274,14 @@
    "vid": [
     "1afb38a1-a111-48cd-9247-c931debf8e17"
    ],
-   "stok": 40
+   "stok": 40,
+   "not": [
+    "Zaee Culture Tişört",
+    "Kırık Beyaz",
+    "%100 pamuk",
+    "Oversize kalıp",
+    "Çiçekli grafik baskı"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -209,7 +291,13 @@
    "vid": [
     "edfc3aa3-0d7a-4ab0-82eb-8af7bce47ebc"
    ],
-   "stok": 26
+   "stok": 26,
+   "not": [
+    "Baggy Eşofman",
+    "Pembe",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -220,7 +308,11 @@
     "vid": [
      "336a2bb3-e516-4fb4-addb-3fc1dc520289"
     ],
-    "stok": 4
+    "stok": 4,
+    "not": [
+     "Zstudio Beanie",
+     "Bebek Pembesi"
+    ]
    },
    {
     "slug": "zaee-okul-cantasi",
@@ -230,7 +322,11 @@
     "vid": [
      "6d18153f-a410-4b81-a5a7-b2e0d5a63fb8"
     ],
-    "stok": 10
+    "stok": 10,
+    "not": [
+     "Sırt Çantası",
+     "Pembe"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -240,7 +336,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/004-culture-tisort-pembe.jpg",
@@ -262,7 +362,14 @@
    "vid": [
     "93583c78-3ca4-4b2a-a8b4-1fd82bc0cacc"
    ],
-   "stok": 1
+   "stok": 1,
+   "not": [
+    "Deri Bomber",
+    "Bordo",
+    "Oversize kalıp",
+    "Klasik yaka",
+    "Gizli fermuar"
+   ]
   },
   "alt": {
    "slug": "phoenix-nakisli-premium-oversize-esofman-alti",
@@ -272,7 +379,13 @@
    "vid": [
     "c5d81e00-6f83-4ca0-ae04-a09ccf49e122"
    ],
-   "stok": 34
+   "stok": 34,
+   "not": [
+    "Baggy Eşofman",
+    "Siyah",
+    "Bol kesim",
+    "Lastikli bel"
+   ]
   },
   "aks": [
    {
@@ -283,7 +396,11 @@
     "vid": [
      "bf7c49fd-3deb-4dba-8616-20f2e63f6e62"
     ],
-    "stok": 7
+    "stok": 7,
+    "not": [
+     "Signature Beanie",
+     "Bordo, taşlı"
+    ]
    },
    {
     "slug": "premium-tasli-cuban-kolye",
@@ -293,7 +410,11 @@
     "vid": [
      "dd255389-ed87-4488-b1c6-4a49714022fa"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Cuban Kolye",
+     "Taşlı"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -303,7 +424,11 @@
     "vid": [
      "8fba0a9c-341a-4bd7-867e-522ed94e158f"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    }
   ],
   "dosya": "kombin/pin/005-bordo-deri-siyah.jpg",
@@ -325,7 +450,14 @@
    "vid": [
     "89b01d95-9e3d-4359-ac21-ea8050b45efe"
    ],
-   "stok": 2
+   "stok": 2,
+   "not": [
+    "Yıldız Desenli Triko",
+    "Haki Yeşil",
+    "Oversize kesim",
+    "Yıldızlı desen",
+    "Ribanalı yaka ve kol"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -335,7 +467,13 @@
    "vid": [
     "964999ae-02f1-4d42-b82b-deb9f684cb54"
    ],
-   "stok": 2
+   "stok": 2,
+   "not": [
+    "Baggy Eşofman",
+    "Haki Yeşil",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -346,7 +484,11 @@
     "vid": [
      "6036e666-41ca-4fee-9e1c-019d96a78159"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Signature Beanie",
+     "Siyah"
+    ]
    },
    {
     "slug": "zaee-okul-cantasi",
@@ -356,7 +498,11 @@
     "vid": [
      "bce61d42-ca7d-4b0b-b68f-6f5f62da7f80"
     ],
-    "stok": 8
+    "stok": 8,
+    "not": [
+     "Sırt Çantası",
+     "Siyah"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -366,7 +512,11 @@
     "vid": [
      "f6ef2e5b-a689-41e2-aa5c-2a69d622ee56"
     ],
-    "stok": 5
+    "stok": 5,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    }
   ],
   "dosya": "kombin/pin/006-haki-triko-haki.jpg",
@@ -388,7 +538,14 @@
    "vid": [
     "cdd7e3ea-b5e9-4aab-94a8-15e415d0e0e4"
    ],
-   "stok": 17
+   "stok": 17,
+   "not": [
+    "ZAEE Club Hoodie",
+    "Siyah",
+    "Oversize kalıp",
+    "Taçlı ZA monogramı",
+    "Kanguru cep"
+   ]
   },
   "alt": {
    "slug": "zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
@@ -398,7 +555,13 @@
    "vid": [
     "aaad8ec1-f03e-4c63-b07d-07cc1d9d5f91"
    ],
-   "stok": 16
+   "stok": 16,
+   "not": [
+    "ZAEE FC Baggy",
+    "Gri",
+    "ZAEE FC nakışı",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -409,7 +572,11 @@
     "vid": [
      "1ffa2661-b12f-40ab-a17b-afae45b9f240"
     ],
-    "stok": 10
+    "stok": 10,
+    "not": [
+     "Signature Beanie",
+     "Beyaz"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -419,7 +586,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -429,7 +600,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/007-club-hoodie-gri.jpg",
@@ -451,7 +626,14 @@
    "vid": [
     "def0e467-3374-419b-bb5a-e4a195a7426c"
    ],
-   "stok": 19
+   "stok": 19,
+   "not": [
+    "Script Raglan",
+    "Saks Mavi",
+    "Raglan kol",
+    "Kollarda script baskı",
+    "Göğüste küçük nakış"
+   ]
   },
   "alt": {
    "slug": "777-premium-baggy-ayarlanabilir-paca-esofman-alti",
@@ -461,7 +643,13 @@
    "vid": [
     "3ebed892-d94f-4a31-b3ab-13f7e8d68ab5"
    ],
-   "stok": 18
+   "stok": 18,
+   "not": [
+    "777 Baggy",
+    "Gri",
+    "777 detayı",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -472,7 +660,11 @@
     "vid": [
      "2284e28d-2a85-48e8-87ba-75064be0c7c1"
     ],
-    "stok": 5
+    "stok": 5,
+    "not": [
+     "Zstudio Beanie",
+     "Lacivert"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -482,7 +674,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    },
    {
     "slug": "premium-tasli-gumus-bileklik",
@@ -492,7 +688,11 @@
     "vid": [
      "a9c2f540-6a33-4660-ba3b-a14c67ba2efb"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Zincir Bileklik",
+     "Taşlı"
+    ]
    }
   ],
   "dosya": "kombin/pin/008-saks-raglan-gri.jpg",
@@ -514,7 +714,14 @@
    "vid": [
     "b7d36f08-3baa-47b6-b317-87c68d8b6684"
    ],
-   "stok": 1
+   "stok": 1,
+   "not": [
+    "Yarım Fermuarlı Triko",
+    "Kırık Beyaz",
+    "Dik yaka",
+    "Hafif crop kesim",
+    "Ribanalı kol ve etek"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -524,7 +731,13 @@
    "vid": [
     "964999ae-02f1-4d42-b82b-deb9f684cb54"
    ],
-   "stok": 2
+   "stok": 2,
+   "not": [
+    "Baggy Eşofman",
+    "Haki Yeşil",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -535,7 +748,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -545,7 +762,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -555,7 +776,11 @@
     "vid": [
      "82eb2e27-e25d-445b-ad64-2bd3232a222c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    }
   ],
   "dosya": "kombin/pin/009-krem-triko-haki.jpg",
@@ -577,7 +802,14 @@
    "vid": [
     "42f52b64-9804-4ddf-ab43-0636cfe82127"
    ],
-   "stok": 23
+   "stok": 23,
+   "not": [
+    "Diş Desenli Triko",
+    "Beyaz",
+    "Oversize kalıp",
+    "Bisiklet yaka",
+    "Ribanalı manşet"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -587,7 +819,13 @@
    "vid": [
     "49933f71-ea51-43bd-8869-5fb5aac9810c"
    ],
-   "stok": 16
+   "stok": 16,
+   "not": [
+    "Baggy Eşofman",
+    "Bordo",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -598,7 +836,11 @@
     "vid": [
      "4a4627bb-eac4-4c08-8cae-314e7aff0849"
     ],
-    "stok": 6
+    "stok": 6,
+    "not": [
+     "Signature Beanie",
+     "Bordo"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -608,7 +850,11 @@
     "vid": [
      "8fba0a9c-341a-4bd7-867e-522ed94e158f"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    },
    {
     "slug": "premium-tasli-gumus-bileklik",
@@ -618,7 +864,11 @@
     "vid": [
      "a9c2f540-6a33-4660-ba3b-a14c67ba2efb"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Zincir Bileklik",
+     "Taşlı"
+    ]
    }
   ],
   "dosya": "kombin/pin/010-beyaz-dis-bordo.jpg",
@@ -640,7 +890,14 @@
    "vid": [
     "37aac767-8250-41c1-bd16-f53f7620d2bb"
    ],
-   "stok": 5
+   "stok": 5,
+   "not": [
+    "Ekose Gömlek",
+    "Gri",
+    "Düşük omuz",
+    "İç tişört detayı",
+    "Lastikli bel"
+   ]
   },
   "alt": {
    "slug": "phoenix-nakisli-premium-oversize-esofman-alti",
@@ -650,7 +907,13 @@
    "vid": [
     "c5d81e00-6f83-4ca0-ae04-a09ccf49e122"
    ],
-   "stok": 34
+   "stok": 34,
+   "not": [
+    "Baggy Eşofman",
+    "Siyah",
+    "Bol kesim",
+    "Lastikli bel"
+   ]
   },
   "aks": [
    {
@@ -661,7 +924,11 @@
     "vid": [
      "4889d4d4-a388-49a9-8acf-b439c87c32b4"
     ],
-    "stok": 8
+    "stok": 8,
+    "not": [
+     "Zstudio Beanie",
+     "Siyah"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -671,7 +938,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    },
    {
     "slug": "premium-tasli-cuban-kolye",
@@ -681,7 +952,11 @@
     "vid": [
      "dd255389-ed87-4488-b1c6-4a49714022fa"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Cuban Kolye",
+     "Taşlı"
+    ]
    }
   ],
   "dosya": "kombin/pin/011-ekose-siyah.jpg",
@@ -703,7 +978,14 @@
    "vid": [
     "d5458d76-49b8-4586-9b18-9167d70ac195"
    ],
-   "stok": 4
+   "stok": 4,
+   "not": [
+    "Yıldız Desenli Triko",
+    "Pembe",
+    "Oversize kesim",
+    "Yıldızlı desen",
+    "Ribanalı yaka ve kol"
+   ]
   },
   "alt": {
    "slug": "sakura-nakisli-baggy-ayarlanabilir-paca-esofman-alti",
@@ -713,7 +995,13 @@
    "vid": [
     "7d0c9cdd-f2df-424e-931d-3c7ee339b0ec"
    ],
-   "stok": 48
+   "stok": 48,
+   "not": [
+    "Sakura Baggy",
+    "Siyah",
+    "Sakura nakışı",
+    "Bağcıklı bel"
+   ]
   },
   "aks": [
    {
@@ -724,7 +1012,11 @@
     "vid": [
      "42bad0f4-9afb-46d5-a332-abfef1ce3466"
     ],
-    "stok": 6
+    "stok": 6,
+    "not": [
+     "Signature Beanie",
+     "Pembe"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -734,7 +1026,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -744,7 +1040,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/012-pembe-triko-sakura.jpg",
@@ -766,7 +1066,14 @@
    "vid": [
     "ff1780cf-23a5-4ec5-8701-bdb23bf9a51a"
    ],
-   "stok": 15
+   "stok": 15,
+   "not": [
+    "Zaeestudio Tişört",
+    "Siyah",
+    "%100 pamuk",
+    "Oversize kesim",
+    "Önde logo baskı"
+   ]
   },
   "alt": {
    "slug": "basic-ayarlanabilir-paca-baggy-esofman-alti",
@@ -776,7 +1083,13 @@
    "vid": [
     "d6e9b726-9424-4eb5-aea6-2730795d1ff8"
    ],
-   "stok": 32
+   "stok": 32,
+   "not": [
+    "Baggy Eşofman",
+    "Gri",
+    "Bol kesim",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -787,7 +1100,11 @@
     "vid": [
      "6036e666-41ca-4fee-9e1c-019d96a78159"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Signature Beanie",
+     "Siyah"
+    ]
    },
    {
     "slug": "premium-tasli-gumus-bileklik",
@@ -797,7 +1114,11 @@
     "vid": [
      "94b4ce68-184d-433f-9bd7-fe0cbd997deb"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Zincir Bileklik",
+     "Taşlı"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -807,7 +1128,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/013-logo-tisort-gri.jpg",
@@ -829,7 +1154,14 @@
    "vid": [
     "0986e1e6-a0ab-4a75-811c-74d20a5a038e"
    ],
-   "stok": 11
+   "stok": 11,
+   "not": [
+    "Kürklü Zip Hoodie",
+    "Siyah",
+    "Kürklü kapüşon",
+    "Çift yönlü fermuar",
+    "Oversize kalıp"
+   ]
   },
   "alt": {
    "slug": "zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
@@ -839,7 +1171,13 @@
    "vid": [
     "0fc4f34a-8a2c-4cb9-a60f-308a4e41e1dc"
    ],
-   "stok": 5
+   "stok": 5,
+   "not": [
+    "ZAEE FC Baggy",
+    "Siyah",
+    "ZAEE FC nakışı",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -850,7 +1188,11 @@
     "vid": [
      "4889d4d4-a388-49a9-8acf-b439c87c32b4"
     ],
-    "stok": 8
+    "stok": 8,
+    "not": [
+     "Zstudio Beanie",
+     "Siyah"
+    ]
    },
    {
     "slug": "star-baskili-crossbody-bag",
@@ -860,7 +1202,11 @@
     "vid": [
      "3d8d76d2-269b-4ac5-82f6-02faf222176c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "Star Crossbody",
+     "Siyah"
+    ]
    },
    {
     "slug": "zaee-parfume-koleksiyonu",
@@ -870,7 +1216,11 @@
     "vid": [
      "82eb2e27-e25d-445b-ad64-2bd3232a222c"
     ],
-    "stok": 2
+    "stok": 2,
+    "not": [
+     "ZAEE Parfüme",
+     "Eau de Parfum"
+    ]
    }
   ],
   "dosya": "kombin/pin/014-kurklu-zip-siyah.jpg",
@@ -892,7 +1242,14 @@
    "vid": [
     "2029968b-3bf9-474e-a0f3-7bd9d80d9c4a"
    ],
-   "stok": 16
+   "stok": 16,
+   "not": [
+    "Script Raglan",
+    "Bordo",
+    "Raglan kol",
+    "Kollarda script baskı",
+    "Göğüste küçük nakış"
+   ]
   },
   "alt": {
    "slug": "444-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
@@ -902,7 +1259,13 @@
    "vid": [
     "758f1ad7-747f-4665-9bbb-62c9032cac3c"
    ],
-   "stok": 48
+   "stok": 48,
+   "not": [
+    "444 Baggy",
+    "Bordo",
+    "444 nakışı",
+    "Ayarlanabilir paça"
+   ]
   },
   "aks": [
    {
@@ -913,7 +1276,11 @@
     "vid": [
      "496f89ca-aae3-44c3-a08d-b16845825c6a"
     ],
-    "stok": 10
+    "stok": 10,
+    "not": [
+     "Star Beanie",
+     "Bordo"
+    ]
    },
    {
     "slug": "premium-tasli-gumus-bileklik",
@@ -923,7 +1290,11 @@
     "vid": [
      "a9c2f540-6a33-4660-ba3b-a14c67ba2efb"
     ],
-    "stok": 1
+    "stok": 1,
+    "not": [
+     "Zincir Bileklik",
+     "Taşlı"
+    ]
    },
    {
     "slug": "round-black-gozluk",
@@ -933,7 +1304,11 @@
     "vid": [
      "ed9b1059-b578-45d4-8680-1029d4e3579e"
     ],
-    "stok": 3
+    "stok": 3,
+    "not": [
+     "Round Gözlük",
+     "Siyah"
+    ]
    }
   ],
   "dosya": "kombin/pin/015-bordo-raglan-bordo.jpg",
