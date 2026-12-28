@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAEE çekim paketi</title>
+<meta name="claude:search" content="ZAEE ürünleri için ChatGPT çekim paketi. Ürün kartlarından referans fotoğrafı kaydedilir, hazır çekim metni kopyalanır ve biten ürün işaretlenir. Arama, tür filtresi ve öncelikli ürün listesi vardır. Beyaz stüdyo görünümlü, siyah beyaz ürün kataloğu; prompt kütüphanesi, çekim listesi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f3f3f1);--dim:light-dark(#5c5c5c,#a9a9a6);--line:light-dark(#dcdcda,#333);--pan:light-dark(#f3f3f1,#1d1d1d);--red:light-dark(#c3141c,#ff6a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header{padding-top:32px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;font-stretch:115%;margin:0 0 12px;text-wrap:balance}
+ol{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px}
+ol li{max-width:44ch}ol b{color:var(--red)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line)}
+.bar div{max-width:1240px;margin:auto;padding:10px max(16px,3vw);display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+input,select,button,.b{font:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:4px}
+button{cursor:pointer;font-weight:600}
+.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#say{margin:16px 0;color:var(--dim)}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 18px}
+article{display:flex;flex-direction:column;gap:8px}
+.pic{padding:0;border:0;background:#f3f3f1;height:300px;border-radius:4px;overflow:hidden}
+.pic i{display:block;height:100%;max-width:100%;aspect-ratio:320/420;margin:auto;background-size:800% 600%}
+h2{font-size:16px;line-height:1.3;margin:0;font-weight:600;flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);cursor:pointer}
+label input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+.done .pic{opacity:.4}
+#more{display:block;margin:32px auto 56px;padding:0 28px}
+dialog{border:0;padding:0;width:min(1000px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);border-radius:6px}
+dialog::backdrop{background:#000a}
+dialog>div{padding:18px;display:grid;gap:14px}
+.sh{overflow-x:auto;background:#fff}.sh img{height:min(46vh,460px);display:block}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pan);padding:14px;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.b{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:560px){.bar div{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}#g{grid-template-columns:1fr 1fr;gap:24px 12px}.pic{height:210px}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>ChatGPT çekim paketi</h1>
+<ol><li><b>Fotoğrafı kaydet</b>, ChatGPT'de yeni sohbete yükle.</li><li><b>Metni kopyala</b>, aynı sohbete yapıştır ve gönder.</li><li>Sonuçta nakış veya yazı bozuksa <button id="fix">düzeltme metnini kopyala</button></li></ol></header>
+<div class="bar"><div><input id="q" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><select id="c" aria-label="Ürün türü"><option value="">Tüm türler</option></select><select id="f" aria-label="Liste"><option value="p">Önce yapılacaklar</option><option value="a">Tüm ürünler</option><option value="n">Yapılmayanlar</option><option value="d">Yapılanlar</option></select></div></div>
+<main><p id="say" role="status">Ürünler yükleniyor…</p><div id="g"></div><button id="more" hidden>Daha fazla göster</button></main>
+<dialog id="dlg" aria-labelledby="dn"><div><h2 id="dn"></h2><div class="sh"><img id="di" alt=""></div><div class="row"><button class="k" id="dc">Metni kopyala</button><button id="ds">Fotoğrafı kaydet</button><a class="b" id="dl">Ürün sayfası</a><button id="dx">Kapat</button></div><pre id="dt"></pre></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i), T=o=>`Create one photorealistic fashion campaign photo, portrait 2:3. The attached sheet shows ONE real product from several views. Dress the model in exactly this product.
+
+MODEL AND POSE: ${o.m}
+STYLING: ${o.s}
+STUDIO: seamless white to off-white studio backdrop, large softbox light, natural soft shadow on the floor, full body in frame including shoes. Real adult professional model, natural skin texture, correct anatomy, sharp fabric detail. Premium streetwear lookbook, shot on a full-frame camera with an 85mm lens.
+
+PRODUCT RULES (most important): copy the product exactly from the sheet. ${o.d} If the sheet shows several colours, use the colour of the leftmost picture. Do not redraw, simplify, move, resize or mirror the artwork or lettering. Keep the colour, cut, seams, zips, pockets and hems. Do not add any logo, text or new design. Only one photo, no collage, no text on the image.`;
+const FIX='The artwork does not match the product. Compare it with the attached sheet and fix only the product: same shapes, same colours, same position and size. Keep the model, pose and light.';
+const low=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let A=[],lim=48,cur=null,done=new Set,dl=null;
+try{done=new Set(JSON.parse(localStorage.getItem('zaee-cekim')||'[]'))}catch{}
+const keep=()=>{try{localStorage.setItem('zaee-cekim',JSON.stringify([...done]))}catch{}};
+const flash=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1800)};
+const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t);flash(b,'Kopyalandı')}catch{flash(b,'Kopyalanamadı');if(cur){const r=document.createRange();r.selectNodeContents($('dt'));getSelection().removeAllRanges();getSelection().addRange(r)}}};
+const cut=async o=>{const r=await fetch(`r/${String(o.x/6|0).padStart(2,'0')}.jpg`);if(!r.ok)throw Error('foto');const u=URL.createObjectURL(await r.blob()),im=new Image;im.src=u;await im.decode();const v=document.createElement('canvas');v.width=o.w;v.height=1000;v.getContext('2d').drawImage(im,0,o.x%6*1000,o.w,1000,0,0,o.w,1000);URL.revokeObjectURL(u);return new Promise((y,n)=>v.toBlob(b=>b?y(b):n(Error('foto')),'image/jpeg',.93))};
+let shown='';
+const open=o=>{cur=o;$('dn').textContent=o.n;$('di').removeAttribute('src');cut(o).then(b=>{if(cur!==o)return;URL.revokeObjectURL(shown);$('di').src=shown=URL.createObjectURL(b)}).catch(()=>{});$('di').alt=o.n;$('dt').textContent=T(o);$('dl').href=o.u;if(!$('dlg').open)$('dlg').showModal()};
+const save=async(b,o)=>{
+  if(!dl){open(o);$('say').textContent='Fotoğrafa basılı tut veya sağ tıkla, sonra resmi kaydet.';return}
+  try{await dl.save({filename:`zaee-${o.i}.jpg`,data:await cut(o)});flash(b,'Kaydedildi')}catch{flash(b,'Kaydedilmedi')}};
+const list=()=>{const q=low($('q').value.trim()),c=$('c').value,f=$('f').value;
+  return A.filter(o=>(!q||low(o.n).includes(q))&&(!c||o.c===c)&&(q&&f==='p'||f==='a'||(f==='p'?o.p:f==='d'?done.has(o.i):!done.has(o.i))))};
+const card=o=>{const e=document.createElement('article');e.className=done.has(o.i)?'done':'';
+  const p=document.createElement('button');p.className='pic';p.setAttribute('aria-label',o.n+', ayrıntı');const im=document.createElement('i'),n=o.x%48;im.style.backgroundImage=`url(k/${o.x/48|0}.jpg)`;im.style.backgroundPosition=`${n%8/7*100}% ${(n/8|0)/5*100}%`;p.append(im);p.onclick=()=>open(o);
+  const h=document.createElement('h2');h.textContent=o.n;
+  const w=document.createElement('div');w.className='two';
+  const s=document.createElement('button');s.textContent='Fotoğrafı kaydet';s.onclick=()=>save(s,o);
+  const k=document.createElement('button');k.className='k';k.textContent='Metni kopyala';k.onclick=()=>copy(k,T(o));w.append(s,k);
+  const l=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.id='x'+o.i;x.checked=done.has(o.i);x.onchange=()=>{x.checked?done.add(o.i):done.delete(o.i);e.className=x.checked?'done':'';keep();say()};l.append(x,'Yapıldı');
+  e.append(p,h,w,l);return e};
+const say=()=>{const L=list();$('say').textContent=L.length?`${L.length} ürün listede, toplam ${done.size}/${A.length} yapıldı`:'Bu aramaya uyan ürün yok.'};
+const draw=()=>{const L=list();$('g').replaceChildren(...L.slice(0,lim).map(card));$('more').hidden=L.length<=lim;say()};
+for(const i of['q','c','f'])$(i).addEventListener('input',()=>{lim=48;draw()});
+$('more').onclick=()=>{lim+=48;draw()};
+$('fix').onclick=e=>copy(e.target,FIX);$('dc').onclick=e=>copy(e.target,T(cur));$('ds').onclick=e=>save(e.target,cur);
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclose=()=>cur=null;
+fetch('urunler.json').then(r=>r.json()).then(j=>{A=j;A.forEach((o,x)=>o.x=x);for(const c of[...new Set(A.map(o=>o.c))]){const o=document.createElement('option');o.value=o.textContent=c;$('c').append(o)}draw()}).catch(()=>$('say').textContent='Ürün listesi açılamadı, sayfayı yenile.');
+window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+}
+</script></body></html>
