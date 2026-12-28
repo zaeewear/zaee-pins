@@ -15,6 +15,9 @@ U={'002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(52
    '009':dict(on='nf_on',ar='nf_ar',jean='gri',ac=0.97,V=[(405,356),(463,400),(522,455),(531,458),(540,455),(601,400),(665,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
    '010':dict(on='kz_on',golge=True,dx=-11,ar='kz_ar',jean='gri',ac=0.8,V=[(572,349),(581,407),(616,456),(650,475),(683,479),(728,473),(773,438),(792,390),(790,349)],ad='Yıldız Desenli Oversize Triko Kazak'),
    '011':dict(on='gm_on',dx=-11,ar='gm_ar',jean='buz',ac=0.95,V=[(412,225),(415,313),(441,336),(479,345),(511,347),(554,340),(588,325),(607,310),(606,225)],ad='Ekose Oversize Gömlek'),
+   '013':dict(on='cl_on',ar='cl_ar',jean='buz',ac=.8,V=[(406, 325), (425, 350), (450, 375), (492, 401), (530, 431), (562, 457), (595, 431), (635, 398), (672, 375), (700, 350), (722, 320)],ad='ZAEE Club Baskılı Oversize Hoodie'),
+   '014':dict(on='mb_on',ar='mb_ar',jean='gri',ac=1.0,V=[(372, 310), (400, 340), (425, 366), (450, 397), (480, 432), (505, 464), (518, 482), (527, 485), (538, 482), (547, 464), (575, 434), (607, 397), (640, 355), (670, 312), (688, 285)],ad='2M Motive Taşlı Oversize Zip Hoodie'),
+   '015':dict(on='dt_on',dx=-11,ar='dt_ar',jean='buz',ac=.8,V=[(466, 382), (470, 400), (480, 421), (500, 445), (520, 455), (540, 461), (560, 463), (580, 461), (600, 455), (620, 445), (642, 421), (652, 400), (656, 382)],ad='Diş Desenli Oversize Triko Kazak'),
    '012':dict(on='rg_on',dx=-11,ar='rg_ar',jean='gri',ac=1.0,V=[(507,424),(512,450),(529,481),(560,512),(607,523),(653,515),(693,484),(708,450),(710,424)],ad='Script Raglan Uzun Kollu Tişört')}
 def kes(n,ac,S=2.,golge=False):
     im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255

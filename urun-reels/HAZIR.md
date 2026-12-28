@@ -10,3 +10,12 @@ Kullanıcı sabah başka seçim yaparsa ona uy. Toplu görünüm: hazir-28-arali
 Linkler: /script-baskili-raglan-oversize-uzun-kollu-tisort , /angel-pullu-oversize-zip-hoodie , /ekose-oversize-ic-tisort-detayli-gomlek , /yildiz-desenli-oversize-triko-kazak ; Sakura'nın uzun linki: tara.py'de "Sakura Nakışlı Oversize Double Zip Hoodie".
 kur.py'de tanımlı, sonra kullanılabilir: 006 NMT Siyah, 007 Angel Siyah, 009 NMT Füme (aynı ürün yakında çıktı, 30 gün bekle). Reddedildi: 008 Desert Soul Füme, sitedeki ön ve arka fotoğrafın rengi farklı.
 stok.py 28 Aralık'ta düzeltildi: eskisi bazı sayfalarda yanlış ürünü (bere) okuyordu.
+
+## 29 Aralık için hazır (28 Aralık 17:50)
+| Klasör | Ürün (sitedeki renk) | Kot | Puan | Sıra | Stok |
+|---|---|---|---|---|---|
+| 013-zaee-club-siyah | ZAEE Club Baskılı Oversize Hoodie, Siyah | buz | 93 | 29 Ara 09:00 | S3 M5 L4 XL5 |
+| 014-2m-motive-baby-blue | 2M Motive Taşlı Oversize Zip Hoodie, Baby Blue | gri | 94 | 29 Ara 13:00 | S1 M10 L8 XL3 |
+| 015-dis-triko-siyah | Diş Desenli Oversize Triko Kazak, Siyah | buz | 92 | 29 Ara 19:00 | XS1 M5 L8 |
+Linkler: /zaee-club-baskili-oversize-hoodie , /2m-motive-tasli-oversize-zip-hoodie , /dis-desenli-oversize-triko-kazak
+Sonraki adaylar: 2M Motive öteki renkler (30 gün bekle), Yıldız triko Pembe (stok 1'er), cropped zip'ler (VNM, ZAEE Edition, ZAEE Nakışlı). H. Star zip başka markaya benziyor, alma.
