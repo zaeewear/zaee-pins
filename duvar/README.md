@@ -52,3 +52,12 @@ Bant logoyu veya FW 26'yı kapatmasın. Sabah görsellerle birlikte kısa bir se
 Yarı saydam veya karanlık sahnede ürünlere `light_linking` ile ayrı ışık ver (`04-bere.py`); yoksa ürünler loş kalıyor.
 `grade.py eski.png yeni.jpg .82`: üçüncü sayı 1'den küçükse gölgeleri açar. Yazı tipleri: Instrument Serif, Anton, Bebas Neue, Space Mono, Special Elite, Caveat, Caveat Brush, Jost.
 Fotoğrafların arka planına da bak: Ninja Premium'un gece çekiminde Porsche tabelası var, stüdyo çekimini (8) kullan.
+
+## v2: gerçekçilik düzeltmesi (28 Aralık 2026)
+
+Kullanıcı ilk 16 görseli kalitesiz ve gerçek dışı buldu. Yeni yöntem `arac/gercek.py` ve `arac/ton.py`, ilk örnek `arac/g1-mont.py`, çıktılar `v2/`:
+
+- Ürün fotoğrafı `image_3840.webp` ile çekilir (en büyük boy), `image_1080` kullanılmaz.
+- Duvar ve ışık gerçek taramadır: `dl.polyhaven.org` 4k doku (`Textures/jpg/4k/<ad>/<ad>_{diff,nor_gl,rough,disp}_4k.jpg`) ve 4k HDRI (`HDRIs/hdr/4k/<ad>_4k.hdr`), çalışma klasöründe `ph/` altına. Yazılımla çizilmiş yüzey yok.
+- Çıktı 2880x3600; keskinleştirme ve gölge açma yok. Süs eşyası az.
+- Yeni görseller, kullanıcı ilk örneği onayladıktan sonra yapılır.
