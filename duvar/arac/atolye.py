@@ -579,3 +579,36 @@ def pantcut(slug,i,top=.24,bot=.93):
     p=cut(slug,i);a=np.array(p);H=a.shape[0];lum=a[...,:3].max(2);k=np.ones(lum.shape,bool);t=int(H*top);b=int(H*bot);k[:t]=lum[:t]<78;k[b:]=(a[b:,:,:3].min(2)<118)
     m=np.uint8(k&(a[...,3]>100));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((7,7),np.uint8));n,lb,s,_=cv2.connectedComponentsWithStats(m)
     m=np.uint8(lb==1+np.argmax(s[1:,4]));m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)));v=(a[...,:3].astype('f4')/255);a[...,:3]=np.uint8((v**.66*.93+.035).clip(0,1)*255);a[...,3]=np.minimum(a[...,3],cv2.GaussianBlur(m*255,(0,0),1));q=Image.fromarray(a);return q.crop(q.getbbox())
+def aqua(fn,slug,i,w,h,name,dye,box_=None,seed=1,edge=.055):
+    # kenarı elle yırtılmış suluboya kâğıdı: baskının sınırı suyla dağılmış, alttan boya emmiş
+    r=np.random.default_rng(seed)
+    def nz(s):
+        n=cv2.GaussianBlur(r.normal(0,1,(h//4+2,w//4+2)).astype('f4'),(0,0),max(.6,s/4));n=cv2.resize(n,(w,h),interpolation=cv2.INTER_CUBIC);return (n-n.mean())/n.std()
+    yy,xx=np.mgrid[:h,:w].astype('f4');a=get(slug,i).convert('RGB');W_,H_=a.size
+    if box_:a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)))
+    m=int(w*.075);tw,th=w-2*m,h-2*m-int(w*.10);k=max(tw/a.width,th/a.height);a=a.resize((int(a.width*k)+1,int(a.height*k)+1),Image.LANCZOS);x=(a.width-tw)//2;y=(a.height-th)//2;pic=np.full((h,w,3),238,'f4');pic[m:m+th,m:m+tw]=np.array(a.crop((x,y,x+tw,y+th)))
+    d=np.minimum(np.minimum(xx-m,m+tw-xx),np.minimum(yy-m,m+th-yy));e=np.clip((d-6-7*nz(30)-5*nz(8))/5,0,1)
+    P=np.array([240,235,222],'f4')[None,None]*(1+.012*nz(3)+.012*nz(90))[...,None]
+    P=P*(1-e[...,None])+P/240*pic*e[...,None]*.97+6*e[...,None]
+    # boya: alttan yükselen, kenarında koyu halka bırakan leke
+    f=(yy/h-.80)*7+.55*nz(130)+.22*nz(40)+.07*nz(10);s=np.clip(f,0,1);ring=np.exp(-((f-.03)/.05)**2)
+    f2=(np.hypot((xx/w-r.uniform(.1,.9))*w/h,yy/h-r.uniform(.05,.3))-r.uniform(.05,.10))*-14+.4*nz(60)+.15*nz(12);ring2=np.exp(-((f2-.05)/.09)**2);al=np.clip(.10*(s>0)+.52*s+.35*ring+.16*np.clip(f2,0,1)+.22*ring2,0,.85)[...,None]
+    P=P*(1-al)+P*np.array(dye)/255*al
+    im=Image.fromarray(P.clip(0,255).astype(np.uint8));ImageDraw.Draw(im).text((m+8,h-int(w*.085)),name,font=F('SpaceMono_700Bold.ttf',int(w*.05)),fill=(28,30,38),anchor='lm')
+    ed=np.minimum(np.minimum(xx,w-xx),np.minimum(yy,h-yy))-w*.012-w*.004*nz(26)-w*.003*nz(6);A=np.clip(ed/1.5,0,1);q=np.array(im).astype('f4');q=q*(1+.05*np.clip(1-ed/9,0,1))[...,None]
+    Image.fromarray(np.dstack([q.clip(0,255).astype(np.uint8),(A*255).astype(np.uint8)])).save(f'tex/{fn}.png')
+def swatch(fn,slug,i,box_,w=700,h=700,z=34):
+    # gerçek ürün kumaşından zikzak makasla kesilmiş parça
+    a=get(slug,i).convert('RGB');W_,H_=a.size;a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)));k=max(w/a.width,h/a.height);a=a.resize((int(a.width*k)+1,int(a.height*k)+1),Image.LANCZOS).crop((0,0,w,h))
+    yy,xx=np.mgrid[:h,:w];t=lambda v:np.abs((v%z)-z/2)*1.0;A=(yy>t(xx))&(h-yy>t(xx))&(xx>t(yy))&(w-xx>t(yy));q=np.array(a);Image.fromarray(np.dstack([q,cv2.GaussianBlur(np.uint8(A)*255,(0,0),.8)])).save(f'tex/{fn}.png')
+def wetfloor(paint,px0,px1,py0,py1,lvl=.52,a=(.27,.265,.25),b_=(.15,.147,.14),pcol=(.72,.70,.64)):
+    # ıslak beton: su birikintisi (ayna), etrafında koyu ıslak halka, aşınmış şablon boya
+    m,nt,b=mat('islak');N=nt.nodes;c=N.new('ShaderNodeTexCoord')
+    q=mixc(nt,ramp(nt,noisen(nt,1.7,12,1,.8,.68),.36,.66,0,1),a,b_);q=mixc(nt,ramp(nt,noisen(nt,9,10,1,1,.72),.5,.72,0,.5),q,(.34,.33,.31));q=mixc(nt,ramp(nt,noisen(nt,240,3),.58,.75,0,.6),q,(.08,.078,.075))
+    mp=N.new('ShaderNodeMapping');mp.vector_type='TEXTURE';mp.inputs['Location'].default_value=(px0,py0,0);mp.inputs['Scale'].default_value=(px1-px0,py1-py0,1);nt.links.new(c.outputs['Object'],mp.inputs['Vector'])
+    t=N.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+paint+'.png');t.extension='CLIP';t.image.colorspace_settings.name='Non-Color';nt.links.new(mp.outputs[0],t.inputs[0])
+    w1=ramp(nt,noisen(nt,22,8,1,1,.62),.50,.60,1,.22);mu=N.new('ShaderNodeMath');mu.operation='MULTIPLY';nt.links.new(t.outputs[0],mu.inputs[0]);nt.links.new(w1,mu.inputs[1]);q=mixc(nt,mu.outputs[0],q,pcol)
+    n=noisen(nt,1.55,5,1,1.25,.52);wet=ramp(nt,n,lvl-.075,lvl-.035,0,1);pud=ramp(nt,n,lvl,lvl+.012,0,1)
+    dk_=N.new('ShaderNodeMix');dk_.data_type='RGBA';dk_.blend_type='MULTIPLY';nt.links.new(wet,dk_.inputs[0]);nt.links.new(q,dk_.inputs[6]);dk_.inputs[7].default_value=(.40,.40,.42,1);nt.links.new(dk_.outputs[2],b.inputs['Base Color'])
+    r1=mixc(nt,wet,(.62,.62,.62),(.24,.24,.24));r1=mixc(nt,pud,r1,(.015,.015,.015));nt.links.new(r1,b.inputs['Roughness'])
+    h=mixc(nt,pud,noisen(nt,280,4),(.5,.5,.5));h2=mixc(nt,pud,noisen(nt,7,6),(.5,.5,.5));bumps(nt,b,[(h2,.35,.006),(h,.3,.0010),(noisen(nt,5,2),.025,.004)]);b.inputs['Specular IOR Level'].default_value=.55;return m
