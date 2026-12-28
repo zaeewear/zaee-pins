@@ -53,11 +53,10 @@ def f27():
     return K(im,b,I)
 @L(28,'ZAEESWAN','Tek çizgi amblem, flok baskı','Vişne çürüğü penye','Z harfini bir kez kırmadan, kuğu boynu gibi kıvırarak çizdik. Harf mi kuş mu olduğuna bakan karar veriyor.','Göğüs amblemi, şapka')
 def f28():
-    im=ground('jersey','#4A1428',28);n=stroke([(560,610),(700,520),(870,540),(920,680),(800,850),(620,1010),(520,1180),(620,1330),(860,1370),(1110,1290),(1240,1090)],lambda u:np.interp(u,[0,.05,.16,.42,.7,.88,1],[26,54,58,56,118,150,8]));bk=pg([(585,585),(430,672),(600,655)]);w=np.zeros((M,N))
-    for i in range(5):w=np.maximum(w,stroke([(700+i*34,1330-i*6),(840+i*42,1180-i*36),(960+i*48,1010-i*52),(1130+i*28,900-i*66)],lambda u:58*np.sin(np.pi*np.clip(u*.9+.05,0,1))**.7+4))
-    gap=np.zeros((M,N))
-    for i in range(5):gap=np.maximum(gap,stroke([(726+i*34,1345-i*6),(866+i*42,1196-i*36),(986+i*48,1026-i*52),(1150+i*28,920-i*66)],9))
-    m=np.maximum(n,w)*(1-gap*(X>690)*(Y>560));m=m*(1-disk(690,592,12));im=puff(im,m,'#F6E9E1',10,.5,.02,.8);im=puff(im,bk,'#F08A4B',9,.5,.02,.6);wv=np.zeros((M,N))
+    im=ground('jersey','#4A1428',28);n=stroke([(560,610),(700,520),(870,540),(920,680),(800,850),(620,1010),(520,1180),(620,1330),(860,1370),(1110,1290),(1240,1090)],lambda u:np.interp(u,[0,.05,.16,.42,.7,.88,1],[26,54,58,56,118,150,8]));bk=pg([(585,585),(430,672),(600,655)]);w=np.zeros((M,N));gap=np.zeros((M,N))
+    for i in range(6):
+        t=np.radians(-28-i*13);l=440+i*34-(i>4)*40;f=pg(petal(735+i*3,1330-i*14,l,t,50));e=grow(f,9)*(1-f);w=np.maximum(w*(1-e),f);gap=np.maximum(gap*(1-f),e)
+    m=np.maximum(n*(1-gap),w);m=m*(1-disk(690,592,12));im=puff(im,m,'#F6E9E1',10,.5,.02,.8);im=puff(im,bk,'#F08A4B',9,.5,.02,.6);wv=np.zeros((M,N))
     for i in range(3):wv=np.maximum(wv,stroke([(430+i*90,1500+i*52),(600+i*50,1475+i*52),(800,1505+i*52),(1000-i*50,1475+i*52),(1180-i*90,1500+i*52)],14))
     im=puff(im,wv,'#F6E9E1',7,.4,.02,.6);return puff(im,tx('ZAEE','poiretone',640,1690,960,1770,.3)*0+tx('ZAEE','federo',650,1690,950,1770,.35),'#F6E9E1',5,.4,.02,.3)
 @L(29,'ZAEEFLUX','Çizgi kaydırma, op-art','Krem penye','Tek bir harf bile çizilmedi. Düz inen şeritler, ZAEE\'nin olduğu yerde yana kayıyor ve göz kelimeyi kendi tamamlıyor.','Tişört, poster')
@@ -108,11 +107,11 @@ def f38():
     for lo,hi,c,k in((548,590,'#7A1E3A',0),(610,690,'#7A1E3A',1)):
         ry=np.maximum(ry,aa(q-lo)*aa(hi-q)) if k==0 else np.maximum(ry,aa(q-lo)*aa((.36-np.abs(a*32/6.283%1-.5))*60)*aa(hi+22*np.sin(a*16)-q))
     im=ink(im,wear(aa(R+0-q),2,.15),'#FBE7C2');im=ink(im,wear(m,3,.2),'#7A1E3A');return ink(im,wear(ry,4,.2),'#7A1E3A')
-@L(39,'ZAEEBRU','Ebru dokusu dolgu','Suya bastırılmış kâğıt etkisi, krem zemin','Ebruda desen suyun üstünde kurulur, kâğıt yalnızca onu alır. Aynı teknenin iki farklı anı var: biri harfin içinde, diğeri hiç basılmadı.','İpek fular, gömlek astarı')
+@L(39,'ZAEEBRU','Ebru dokusu dolgu','Suya bastırılmış kâğıt etkisi, gece mavisi zemin','Ebruda desen suyun üstünde kurulur, kâğıt yalnızca onu alır. Aynı teknenin iki farklı anı var: biri harfin içinde, diğeri hiç basılmadı.','İpek fular, gömlek astarı')
 def f39():
-    im=ground('paper','#F3ECDD',39);x,y=X.copy(),Y.copy()
+    im=ground('paper','#16293B',39);x,y=X.copy(),Y.copy()
     for k,(a,p,o) in enumerate(((46,210,0),(30,120,1),(17,64,2))):x=x+a*np.sin(y/p*2+k)+a*.6*noise(p*1.5,k,2);y=y+a*np.sin(x/p*1.6+k*2)+a*.6*noise(p*1.5,k+9,2)
-    cb=(np.abs(((X)/84%1)-.5)*2)**1.5;y=y-cb*74;b=(y/58+.25*noise(200,4,2));j=np.floor(b).astype(int);r=rng(39);P=np.array([hx(c) for c in('#123B5D','#E9DCC0','#C73E3A','#1F7A6D','#E9DCC0','#E0A030','#5B2345')]);C=P[r.integers(0,7,900)[j%900]];f=b-j;C=C*(1-.35*np.exp(-(np.minimum(f,1-f)*58/2.2)**2))[...,None];m=tx('ZAEE','abrilfatface',130,560,1470,1420,-.02,False);im=im*(1-.12*shadow(m,3,4,5))[...,None];return mix(im,np.clip(C*(1+.03*noise(2,7,1))[...,None],0,1),m)
+    cb=(np.abs(((X)/84%1)-.5)*2)**1.5;y=y-cb*74;b=(y/58+.25*noise(200,4,2));j=np.floor(b).astype(int);r=rng(39);P=np.array([hx(c) for c in('#4E93B8','#F3E6CB','#D5453E','#2B9A88','#F3E6CB','#E9AC38','#D98AA0')]);C=P[r.integers(0,7,900)[j%900]];f=b-j;C=C*(1-.35*np.exp(-(np.minimum(f,1-f)*58/2.2)**2))[...,None];m=tx('ZAEE','abrilfatface',130,560,1470,1420,-.02,False);im=im*(1-.12*shadow(m,3,4,5))[...,None];return mix(im,np.clip(C*(1+.03*noise(2,7,1))[...,None],0,1),m)
 @L(40,'ZAEESELÇUK','Yıldız ve haç karo örgüsü','Sırlı turkuaz ve kobalt çini','Selçuklu saraylarında duvarlar sekiz köşeli yıldız ve haç karolarla örülürdü. Geometriye dokunmadık, ortadaki dört yıldıza kendi harflerimizi yerleştirdik.','İpek gömlek, kapüşon astarı')
 def f40():
     S=400.;x=(X%S)-S/2;y=((Y+0)%S)-S/2;i=(X//S).astype(int);j=(Y//S).astype(int);sq=lambda x,y,r:r-np.maximum(np.abs(x),np.abs(y));dm=lambda x,y,r:r-(np.abs(x)+np.abs(y))/1.4142;R=S/2/1.4142+0;st=np.maximum(sq(x,y,R),dm(x,y,R));star=st>0;d=np.abs(st)

@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../ar
 import lib
 from lib import *
 from scipy.ndimage import map_coordinates
-FF=[lib.FD,'/tmp/claude-0/s/162512435947/scratchpad/kf/']
+FF=[lib.FD,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../fontlar/katalog/')]
 def fpath(f):
     for d in FF:
         if os.path.exists(d+f+'.ttf'):return d+f+'.ttf'

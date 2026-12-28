@@ -25,18 +25,19 @@ def f73():
     im=ground('twill','#EBC9B8',73);u=44;i=np.floor(X/u).astype(int);j=np.floor(Y/u).astype(int);K=np.zeros((M,N));Zp=[(0,0),(1,0),(1,1),(1,2),(2,2)] if 0 else [(0,0),(1,0),(2,0),(2,1),(1,1),(0,1)]
     x,y=X-Y*0,Y;row=np.floor(y/(u*4)).astype(int);v=y/u-row*4;c=x/u+row*2;cell=np.floor(c/8);w=c-cell*8
     inZ=((v<1)&(w<5))|((v>=3)&(w<5))|((v>=1)&(v<3)&(w>=(3-v)*1.5+.0)&(w<(3-v)*1.5+2));m=inZ*1.;m=gf(m,.7);im=ink(im,wear(m,1,.1),'#A63A26');s=((row//1)%4==1)&(cell%3==1)&inZ;return ink(im,gf(s*1.,.7),'#1F2F4A')
-@L(74,'ZAEEKAMUFLAJ','Dört renk rotasyon baskı','Ripstop pamuk','Askeri desen saklanmak için, bizimki bulunmak için. Lekelerin hepsi harf; önce kamuflaj görünüyor, sonra ZAEE.','Kargo pantolon, anorak')
+@L(74,'ZAEEKAMUFLAJ','Dört renk rotasyon baskı','Ripstop pamuk','Askeri desen saklanmak için, bizimki bulunmak için. Zemindeki yeşil lekelerin her biri de Z, A ve E harfi, turuncu olanlar adımızı söylüyor.','Kargo pantolon, anorak')
 def f74():
     im=ground('twill','#A7A27E',74);r=rng(12);T_={c:glyph(c,'bowlbyone') for c in 'ZAEE'}
-    for c,n,sz,k in(('#6E7350',17,560,1),('#3D4A36',17,440,2),('#1F2621',13,330,4),('#D7743A',9,300,3)):
+    for c,n,sz,k in(('#6E7350',17,560,1),('#3D4A36',17,440,2),('#1F2621',13,330,4),('#D7743A',9,560,3)):
         m=np.zeros((M,N));P=[]
         for _ in range(4000):
             p=(r.uniform(0,N),r.uniform(0,M))
             if all(np.hypot(p[0]-a[0],p[1]-a[1])>sz*.86 for a in P):P.append(p)
             if len(P)>=n:break
+        if k==3:P=[(440,560),(1150,620),(420,1380),(1130,1440)]
         for i,(x,y) in enumerate(P):
-            g=T_['ZAEE'[i%4]];h,w=g.shape;f=sz/h;t=np.radians(r.uniform(-28,28));u=((X-x)*np.cos(t)+(Y-y)*np.sin(t))/f+w/2;v=(-(X-x)*np.sin(t)+(Y-y)*np.cos(t))/f+h/2;m=np.maximum(m,remap(g.astype('f4'),u,v))
-        d=sdf(gf(m,6)>.5)+noise(70,k,2)*7;im=ink(im,aa(gf(d,2)),c,.96)
+            g=T_['ZAEE'[i%4]];h,w=g.shape;f=sz/h;t=np.radians(r.uniform(-28,28)*(.45 if k==3 else 1));u=((X-x)*np.cos(t)+(Y-y)*np.sin(t))/f+w/2;v=(-(X-x)*np.sin(t)+(Y-y)*np.cos(t))/f+h/2;m=np.maximum(m,remap(g.astype('f4'),u,v))
+        d=sdf(gf(m,6)>.5)+noise(70,k,2)*(5 if k==3 else 7);im=im*(1-aa(gf(d,2))[...,None])+ground('twill',c,74)*aa(gf(d,2))[...,None]
     return im
 @L(75,'ZAEEMENDİL','Bandana kompozisyonu, tek renk','Safran sarısı pamuk','Bandana cepten sarkan ilk aksesuarımızdı. Şal desenini bıraktık; bordür noktalardan, köşeler lalelerden, ortası dönen dört Z\'den oluştu.','Bandana, astar')
 def f75():
@@ -131,7 +132,7 @@ def f80():
     im=mix(im,R,ln([(1010,560),(590,1500)],0+5)*0);im=mix(im,R,ln([(480,1370),(480,1500)],5)*0);im=mix(im,R,np.maximum.reduce([ln([(420,620),(1160,620)],5),pg([(400,620),(436,606),(436,634)]),pg([(1180,620),(1144,606),(1144,634)])]));im=mix(im,R,tx('DÜZ BOY İPLİĞİ','leaguegothic',610,570,970,602,.12));im=mix(im,K,tx('ZAEE','bowlbyone',420,1370,760,1480,.0));im=mix(im,K,tx('ÖN PARÇA  2 KAT KES','leaguegothic',420,1505,880,1540,.05));im=mix(im,K,tx('1','bowlbyone',1060,1360,1180,1510))
     for x,y in((160,250),(1440,250),(160,1750),(1440,1750)):im=mix(im,K,np.maximum.reduce([ln([(x-34,y),(x+34,y)],3),ln([(x,y-34),(x,y+34)],3),band(disk(x,y,20),0,3)]))
     im=im*(1-.16*np.exp(-((X-560)/6)**2)-.12*np.exp(-((Y-1130)/7)**2))[...,None];return im
-@L(81,'ZAEEBULMACA','Çengel bulmaca dizgisi','Gazete kâğıdı','Pazar gazetesinin arka sayfası. Yedi kelimenin hepsi bizim dükkândan çıkıyor ve yalnızca biri renkli.','Tişört sırtı, gazete ambalaj')
+@L(81,'ZAEEBULMACA','Çengel bulmaca dizgisi','Gazete kâğıdı','Pazar gazetesinin arka sayfası. Dokuz kelime kumaştan, sokaktan ve Ankara\'dan geliyor, yalnızca biri renkli.','Tişört sırtı, gazete ambalaj')
 def f81():
     im=ground('paper','#E4DDCB',81)*(1+.03*noise(2.4,3,1))[...,None];W=[('ZAEE',4,5,0),('KAZAK',4,2,1),('ANKARA',5,3,1) ,('EPRİK',7,5,1),]
     G={}
@@ -181,7 +182,7 @@ def f84():
     for i,(c,co,an) in enumerate((('Z','#EBCB97',20),('A','#C77B47',75),('E','#F0DBB2',-30),('E','#B4532F',50))):
         m=tx(c,'chonburi',320+i*246,810,320+i*246+226,1190,0,False);im=im*(1-.6*band(m,-3,0))[...,None];im=mix(im,wd(co,an,20+i,1.1),m)
     l,_=light(gf(noise(900,5,1),40)*40,-42,55);return np.clip(im*(.55+.60*l)[...,None],0,1)
-@L(85,'ZAEEKİRAZ','Emaye rozet','Pirinç çerçeve, lacivert keçe','Yaka rozeti, bir kıyafete eklenebilen en küçük cümledir. Kirazların sapı Z çiziyor, emaye bölmeleri ince pirinç tellerle ayrıldı.','Rozet, fermuar ucu')
+@L(85,'ZAEEKİRAZ','Emaye rozet','Pirinç çerçeve, lacivert keçe','Yaka rozeti, bir kıyafete eklenebilen en küçük cümledir. Her kirazın üstünde bir Z var, emaye bölmeleri ince pirinç tellerle ayrılıyor.','Rozet, fermuar ucu')
 def f85():
     im=ground('felt','#25346B',85);a=stroke([(620,1130),(640,900),(760,680),(960,560)],24);b=stroke([(1000,1220),(990,980),(940,760),(960,560)],24);c1,c2=disk(610,1270,185),disk(1000,1360,185);lf=pg(petal(940,565,330,np.pi-.05,92));lf2=pg(petal(960,570,270,.25,74));zz=np.maximum(tx('Z','bowlbyone',535,1200,685,1340),tx('Z','bowlbyone',925,1290,1075,1430));P=[(a,'#2F7D4F'),(b,'#2F7D4F'),(c1,'#D42A3C'),(c2,'#D42A3C'),(lf,'#3FA268'),(lf2,'#3FA268')];al=np.zeros((M,N))
     for m,_ in P:al=np.maximum(al,m)
@@ -210,7 +211,7 @@ def f88():
         if s==3:f=ink(f,((X//46+Y//46)%2==0)*rect(1040,60,1500,340),'#F3A0A8')
         im=lay(im,ground('paper','#F7F2E6',s+9)*(1+.05*noise(5,s,2))[...,None],aa(d+w),.85,11);im=mix(im,f,aa(d))
     cr=noise(260,31,2)+.35*noise(60,32,2);l,_=light(gf(cr,3)*7);return np.clip(im*(.42+.78*l)[...,None],0,1)
-@L(89,'ZAEELALE','Saten sarma, gölgeli iplik','Nar çiçeği saten','Üç lalenin ortadaki yaprağı A harfi. İplik rengi tek tek değişmedi, koyudan açığa üç tonla geçti.','Saten bomber sırtı')
+@L(89,'ZAEELALE','Saten sarma, gölgeli iplik','Nar çiçeği saten','Ortadaki lalenin yaprağında bir A saklı. İplik rengi tek tek değişmedi, koyudan açığa üç tonla geçti.','Saten bomber sırtı')
 def f89():
     im=ground('twill','#E9E1D0',89);
     def tul(cx,cy,s,c1,c2,c3,an,im,k):
@@ -243,7 +244,7 @@ def f92():
     g=np.maximum(tx('ZA','anton',430,430,1130,980,.04,False),tx('EE','anton',430,1040,1130,1590,.04,False));S=np.zeros((M,N));n=230
     for i in range(1,n):S=np.maximum(S,np.roll(g,(int(i*.72),i),(0,1))*(1-i/n*.62))
     S=S*(1-g);dist=gf(S,1.2)*.35+gf(S,7)*.65;b=1+.012*noise(3,1,1)+.014*noise(30,2,3)+.02*noise(700,3,1);l,_=light(gf(noise(16,4,3),1)*.8+gf(g,1.2)*2);C=hx('#EFECE6')*(b*(.45+.72*l)*(1.02-.10*(X+Y)/3600))[...,None];im=C*(1-dist*.80)[...,None]+hx('#5B6B9A')*(dist*.16)[...,None];return np.clip(im,0,1)
-@L(93,'ZAEEORİGAMİ','Kâğıt katlama, dört ton','Mercan zemin','Bir kareyi kesmeden sekiz kez katla, ortaya bir harf çıkar. Tonların hepsi aynı kâğıt; değişen yalnızca yüzün ışığa açısı.','Ambalaj, tişört göğsü')
+@L(93,'ZAEEORİGAMİ','Kâğıt katlama, dört ton','Mercan zemin','Harfler şerit kâğıdın katlanışı gibi kuruldu. Tonların hepsi aynı kâğıt, değişen yalnızca yüzün ışığa açısı.','Ambalaj, tişört göğsü')
 def f93():
     im=ground('paper','#EE6A57',93);T_=['#FBF3E3','#E8D8BD','#CDB694','#A98E6B'];F=[]
     def tri(x,y,s,L_):
@@ -257,7 +258,7 @@ def f93():
     for P,t in F:
         m=pg(P);P=np.array(P);c=P.mean(0);g=((X-P[:,0].min())/(np.ptp(P[:,0])+1)*.5+(Y-P[:,1].min())/(np.ptp(P[:,1])+1)*.5);im=im*(1-.28*shadow(m,3,5,5)*al)[...,None];im=mix(im,np.clip(ground('paper',T_[t],3)*(1.05-.12*g)[...,None],0,1),m);im=np.clip(im+(band(m,0,2.2)*.05)[...,None],0,1)
     return im
-@L(94,'ZAEEPİST','Tartan pist, kulvar çizgisi','Tartan zemin','Pistin virajı normalde yumuşaktır, biz iki kez keskin döndük. Beş kulvar yan yana Z çiziyor, her birinin numarası çıkışta.','Eşofman sırtı, spor çantası')
+@L(94,'ZAEEPİST','Tartan pist, kulvar çizgisi','Tartan zemin','Pistin virajı normalde yumuşaktır, biz iki kez keskin döndük. Beş kulvar yan yana Z çiziyor, numaraları başlangıç çizgisinde.','Eşofman sırtı, spor çantası')
 def f94():
     gr=noise(2.6,1,2)*.09+noise(7,2,1)*.05;im=np.clip(hx('#2F6E57')*(1+gr)[...,None],0,1);P=[(100,520),(1090,520),(1220,600),(1200,730),(470,1300),(400,1420),(500,1500),(1620,1500)];A=np.array([(-60,520),(900,520)]);from scipy.interpolate import CubicSpline as CS
     def rnd(P,r):
@@ -267,7 +268,7 @@ def f94():
     c=rnd([(-80,560),(1230,560),(370,1440),(1700,1440)],250);m=np.zeros((M,N),'u1');cv2.polylines(m,[np.round(c*16).astype(np.int32)],False,255,1,cv2.LINE_8,4);D=edt(m==0);w=62.;im=mix(im,np.clip(hx('#C4472E')*(1+gr)[...,None],0,1),aa(w*2.5+6-D));s=np.linspace(0,1,9);k=c;t=cKDTree(c0:=np.c_[np.interp(np.linspace(0,1,4000),np.linspace(0,1,len(c)),c[:,0]),np.interp(np.linspace(0,1,4000),np.linspace(0,1,len(c)),c[:,1])]);_,I=t.query(np.c_[X.ravel(),Y.ravel()],1,workers=2);I=I.reshape(M,N).clip(1,3998);tg=c0[I+1]-c0[I-1];sg=np.sign((X-c0[I][...,0])*tg[...,1]-(Y-c0[I][...,1])*tg[...,0]);sd=D*sg
     L_=np.zeros((M,N))
     for i in range(6):L_=np.maximum(L_,aa(3.6-np.abs(sd-(i-2.5)*w)))
-    for i in range(5):yy=560-(i-2)*w*1.0;L_=np.maximum(L_,rotm(tx(str(i+1),'saira',172,yy-20,208,yy+20),0));
+    for i in range(5):yy=560-(i-2)*w*1.0;L_=np.maximum(L_,rotm(tx(str(i+1),'bowlbyone',165,yy-21,215,yy+21),0));
     L_=np.maximum(L_,rect(120,560-w*2.5,130,560+w*2.5));L_=np.maximum(L_,tx('ZAEE','racingsansone',1080,1640,1500,1770,.03));return ink(im,wear(L_,4,.18,4),'#F5F1E6')
 @L(95,'ZAEEGECE','Bina cephesi, yanan pencereler','Gece mavisi penye','Eve geç dönenler bilir, her apartmanda birkaç ışık hep yanıktır. O gece yananlar yan yana gelip adımızı yazdı.','Hoodie sırtı')
 def f95():

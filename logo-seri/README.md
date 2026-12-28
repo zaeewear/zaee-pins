@@ -88,3 +88,8 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - Brif: her işte yeni fikir, yazı, renk, malzeme, silüet; sürekli siyah zemin/krom/altın yok; rastgele yıldız, taç, taş yok; küçük boyda okunan silüet; yapay zekâ işi gibi durmayan, gerçek tasarımcı eli.
 - 11 ZAEE GRAVÜR (banknot kazıma, turuncudan turkuaza geçen mürekkep, bordo zemin): kazıma tekniği tekrarlanmaz.
 - Fikirler: gece otobüsü tabelası gibi tipo baskı ZAEENIGHT; tek çizgi halinde kesintisiz at/harf; ıstampa ve pul estetiği ZAEEPOST; batik/shibori harf; marküteri ahşap ZAEESTUDIO; kesik kâğıt katmanları ZAEEDUNE; yarış numarası ZAEERACE; plak etiketi ZAEESOUND; tren bileti tipografisi; op-art kabarık ZAEEWAVE.
+
+## Katalog ve pin sırası (29 Aralık 2026, 02:35) - geçerli düzen
+- 100 logoluk dergi hazır: `katalog-pdf/zaee-100-logo.pdf` (111 sayfa). Kod: `katalog/` (m.py motor, b1-b4 tasarımlar, dergi.py dizgi). Çizim: `cd katalog; python3 b4.py 90` (CIK=çıktı klasörü).
+- Sıradaki pinler `sira.csv` içinde, görselleri `pin/` klasöründe hazır. Her turda kayit.csv'de olmayan ilk satır atılır, idempotency_key "zaee-logo-<pin_no>". Metin hikâyeden yazılır.
+- Sıra bitince katalogdan kullanıcının seçtikleri, seçim yoksa yeni fikir.
