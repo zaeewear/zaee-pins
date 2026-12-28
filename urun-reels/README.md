@@ -56,3 +56,7 @@ Durdurma: kullanıcı "durdur" derse yayin.json'u {"dur": true} yapıp push et (
 Bere pini: `araclar/bere.py` (scratchpad'de y.py, d.py yanında çalışır) büyük logolu 2:3 düzeni kurar; yakın çekimler kumaşın içinde kalsın, beyaz boşluk girmesin. Çıktılar `bere/`. 28 Aralık'ta tüm bere renklerinin tek pini zaten çıkmıştı; stoğu olan ve son günlerde çıkmamış renkle yeni görsel yapılır.
 
 28 Aralık Pinterest takvimi dolu. Boş saatler: 29 Aralık 21:33 (Angel Füme pini için), 22:23. Sakura pini 29 Aralık 20:30'da. Planlamadan önce yine list_schedules'a bak.
+
+## Zamanlı yayınlarda çalışma görevi (28 Aralık akşamı)
+29 Aralık'ın üç Reels'i KURULU: 09:00 = 4363, 13:00 = 4364, 19:00 = 4365. 07:43, 11:43, 17:43 çalışmaları kurulu olanı YENİDEN YAYINLAMAZ; kayit.csv'deki n8n numarasına bakar: "waiting" ise bekler ve saatinden ~3 dk sonra (send_later) linkleri okur, sonra ses.py, kayit.csv, n8n tablosu, Pinterest pini, kullanıcıya bildirim. Hata verdiyse nedenini okuyup eksik hesabı tamamlar.
+Boş vakitte (en iyi 17:43 çalışması) ERTESİ günün üç Reels'i hazırlanır ve `zaman` ile hemen kurulur; böylece onay pencereleri kullanıcının uyumadığı saatte açılır.
