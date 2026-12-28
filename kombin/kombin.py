@@ -37,7 +37,7 @@ def notyaz(d,x,y,n,L,anc='l',cizgi=None):
     return y
 def kenar(C,y,x0,x1):
     """y satirinda parcanin sag kenari (1000'lik olcek)"""
-    r=np.where(C[round(y*S),round(x0*S):round(x1*S)].min(1)<.93)[0];return x0+r.max()/S
+    r=np.where(C[round(y*S),round(x0*S):round(x1*S)].min(1)<.975)[0];return x0+r.max()/S
 def yap(o,kl,cik):
     C=np.ones((H,W,3),'f4')
     u=al(kl,o['ust']['img']);a=al(kl,o['alt']['img'])
@@ -45,7 +45,7 @@ def yap(o,kl,cik):
     TABAN,AB,ARA=1398,850,8
     kap='hoodie' in o['ust']['slug'];oran=o['ust'].get('oran',.64 if kap else .595)
     r=min(530/a.shape[1],AB/a.shape[0]);ah=a.shape[0]*r;aw=a.shape[1]*r
-    r=min(aw*1.06/u.shape[1],AB*oran/u.shape[0]);uw,uh=u.shape[1]*r,u.shape[0]*r
+    r=min(aw*1.06/u.shape[1],AB*oran/u.shape[0],(TABAN-ah-ARA-46)/u.shape[0]);uw,uh=u.shape[1]*r,u.shape[0]*r
     CX=318;ay=TABAN-ah;uy=ay-ARA-uh
     koy(C,u,CX,uy,uw);koy(C,a,CX,ay,aw)
     A=[(al(kl,x['img']),GEN[tur(x)],x) for x in o['aks']]
