@@ -14,8 +14,8 @@ def comp(k):
     ys,xs=np.where(a>.5); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
     p=12; y0=max(0,y0-p);x0=max(0,x0-p);y1=min(a.shape[0],y1+p);x1=min(a.shape[1],x1+p)
     cut=np.dstack([im[...,:3],a])[y0:y1,x0:x1]
-    s=min(1,2110/cut.shape[0],1700/cut.shape[1])
-    if s<1:
+    s=min(1.5,2110/cut.shape[0],1700/cut.shape[1])
+    if s!=1:
         pm=cut.copy(); pm[...,:3]*=pm[...,3:]
         ch=[np.asarray(Image.fromarray(pm[...,c]).resize((round(cut.shape[1]*s),round(cut.shape[0]*s)),Image.LANCZOS)) for c in range(4)]
         pm=np.dstack(ch).clip(0,1)
