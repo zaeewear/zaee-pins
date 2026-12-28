@@ -47,3 +47,8 @@ Not: 27 Aralık'ta Signature Premium Beanie'nin 10'dan fazla renk pini çıktı;
 ## Pinterest sınırı kalktı (28 Aralık 09:52)
 Kampanya sohbeti, kullanıcının "herkes normal günlük rutinine dönsün, sayıya takılmayın" dediğini iletti: 65'lik günlük pay bitti. Her Reels'in pini ve günlük bere yine atılır; create_schedule ile, list_schedules'ta (status scheduled) en az 10 dakika boş olan bir saate.
 Yayında n8n çağrısı onay penceresi açabiliyor; cevapsız kapanırsa hiçbir şey yayınlanmaz. Önce search_executions ile bak, sonra tekrar gönder.
+
+## Önceden onaylı zamanlı yayın (28 Aralık; kullanıcı: "pencere şimdiden açılsın, bir daha dönemem")
+n8n `Ep1SJEwG6eDhBRJi` artık body'de `stok_url`, `renk` (sitedeki adıyla) zorunlu, `zaman` (UTC ISO, saatten 3 dk önce) isteğe bağlı alır. Saatinde kendisi yayin.json'a ve o rengin stoğuna bakar (en az 2 beden), sonra paylaşır. Yayınları kullanıcı uygulamadayken toplu kur, pencereyi beklemesin.
+Durdurma: kullanıcı "durdur" derse yayin.json'u {"dur": true} yapıp push et (en geç 5 dk önce); bekleyen yayınlar çıkmaz.
+28 Aralık: 13:00 Sakura = çalışma 4115, 19:00 Angel Füme = 4116 KURULDU. 11:43 ve 17:43 çalışmaları bunları YENİDEN YAYINLAMAZ.
