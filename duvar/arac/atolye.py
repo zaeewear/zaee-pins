@@ -612,3 +612,49 @@ def wetfloor(paint,px0,px1,py0,py1,lvl=.52,a=(.27,.265,.25),b_=(.15,.147,.14),pc
     dk_=N.new('ShaderNodeMix');dk_.data_type='RGBA';dk_.blend_type='MULTIPLY';nt.links.new(wet,dk_.inputs[0]);nt.links.new(q,dk_.inputs[6]);dk_.inputs[7].default_value=(.40,.40,.42,1);nt.links.new(dk_.outputs[2],b.inputs['Base Color'])
     r1=mixc(nt,wet,(.62,.62,.62),(.24,.24,.24));r1=mixc(nt,pud,r1,(.015,.015,.015));nt.links.new(r1,b.inputs['Roughness'])
     h=mixc(nt,pud,noisen(nt,280,4),(.5,.5,.5));h2=mixc(nt,pud,noisen(nt,7,6),(.5,.5,.5));bumps(nt,b,[(h2,.35,.006),(h,.3,.0010),(noisen(nt,5,2),.025,.004)]);b.inputs['Specular IOR Level'].default_value=.55;return m
+def riso(fn,slug,i,w,h,name,ink,paper=(236,229,212),box_=None,seed=1,dot=7,font='Anton_400Regular.ttf'):
+    # iki renk riso baskı: noktalı ton, kayık kalıp, mürekkep boşlukları
+    r=np.random.default_rng(seed);a=get(slug,i).convert('RGB');W_,H_=a.size
+    if box_:a=a.crop((int(box_[0]*W_),int(box_[1]*H_),int(box_[2]*W_),int(box_[3]*H_)))
+    bh=int(h*.17);m=int(w*.05);tw,th=w-2*m,h-m-bh;k=max(tw/a.width,th/a.height);a=a.resize((int(a.width*k)+1,int(a.height*k)+1),Image.LANCZOS);x=(a.width-tw)//2;y=int((a.height-th)*.4);a=np.array(a.crop((x,y,x+tw,y+th)).convert('L')).astype('f4')/255
+    lo,hi=np.percentile(a,2),np.percentile(a,80);a=np.clip((a-lo)/(hi-lo),0,1)**.85
+    yy,xx=np.mgrid[:th,:tw].astype('f4')
+    def ht(v,ang,d):
+        c,s=math.cos(ang),math.sin(ang);u=(xx*c+yy*s)*2*math.pi/d;t=(-xx*s+yy*c)*2*math.pi/d;return np.clip(((1-v)-(.5+.25*(np.cos(u)+np.cos(t))))*4+.5,0,1)
+    K=ht(np.clip(a*1.15,0,1),.78,dot);C=ht(np.clip(.35+a*.75,0,1),.26,dot);KK=np.zeros((h,w),'f4');CC=np.zeros((h,w),'f4');KK[m:m+th,m:m+tw]=K;CC[m:m+th,m:m+tw]=C;CC=np.roll(CC,(5,-6),(0,1))
+    l=Image.new('L',(w,h),0);d=ImageDraw.Draw(l);s=int(bh*.9);f=F(font,s)
+    while f.getlength(name)>tw*.98:s-=2;f=F(font,s)
+    b=d.textbbox((0,0),name,font=f);d.text((m-b[0],m+th+(bh-(b[3]-b[1]))//2-b[1]),name,font=f,fill=255)
+    if f.getlength(name)<tw*.72:lg=LOGO.resize((int(tw*.24),int(tw*.24*LOGO.height/LOGO.width)),Image.LANCZOS);l.paste(255,(w-m-lg.width,m+th+(bh-lg.height)//2),lg.point(lambda v:255-v))
+    T=np.array(l).astype('f4')/255;KK=np.maximum(KK,T);n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),1.1);n/=n.std();n2=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype('f4'),(0,0),50);n2/=n2.std();cov=np.clip(.93-.10*(n>1.1)-.35*(n>2.2)+.04*n2,0,1)
+    P=np.array(paper,'f4')[None,None]*(1+.012*n)[...,None]
+    P=P*(1-(CC*cov)[...,None]*(1-np.array(ink,'f4')/255));P=P*(1-(KK*cov)[...,None]*(1-np.array([34,32,40],'f4')/255));Image.fromarray(P.clip(0,255).astype(np.uint8)).save(f'tex/{fn}.png')
+def vinyl(fn,im,w,h,border=26,rad=60,circle=False,col=(246,246,243)):
+    # parlak vinil etiket: yuvarlak köşe, ince beyaz kenar
+    k=max((w-2*border)/im.width,(h-2*border)/im.height);im=im.resize((int(im.width*k)+1,int(im.height*k)+1),Image.LANCZOS);x=(im.width-(w-2*border))//2;y=(im.height-(h-2*border))//2;im=im.crop((x,y,x+w-2*border,y+h-2*border)).convert('RGB')
+    def mk(W_,H_,r_):
+        q=Image.new('L',(W_*2,H_*2),0);d=ImageDraw.Draw(q);d.ellipse((0,0,W_*2-1,H_*2-1),fill=255) if circle else d.rounded_rectangle((0,0,W_*2-1,H_*2-1),r_*2,fill=255);return q.resize((W_,H_),Image.LANCZOS)
+    o=Image.new('RGB',(w,h),col);o.paste(im,(border,border),mk(im.width,im.height,max(4,rad-border)));o.putalpha(mk(w,h,rad));o.save(f'tex/{fn}.png')
+PITCH=.078;DEP=.011
+def slat(X,Y):t=(Y/PITCH)%1;return -DEP*abs(2*t-1)**5
+def slatp(X,Y):t=(Y/PITCH)%1;return -DEP*.62*abs(2*t-1)**4+.0004
+def shutter(x0,x1,y0,y1,col=(.045,.075,.072)):
+    # oluklu kepenk: solmuş boya, pas lekesi, aşağı akan pas izi
+    m,nt,b=mat('kepenk');N=nt.nodes;q=mixc(nt,ramp(nt,noisen(nt,2.2,9,1,1,.6),.35,.68,0,1),col,tuple(c*1.7+.01 for c in col))
+    big=noisen(nt,3.1,12,1,1,.7);st=noisen(nt,7,8,3.2,.35,.62);sm=noisen(nt,26,10,1,1,.72)
+    ru=mixc(nt,ramp(nt,noisen(nt,40,8),.35,.65,0,1),(.20,.062,.016),(.075,.024,.010));f1=ramp(nt,big,.555,.615,0,1);f2=ramp(nt,st,.57,.72,0,.75);f3=ramp(nt,sm,.635,.665,0,1)
+    q=mixc(nt,f2,q,(.13,.050,.018));q=mixc(nt,f1,q,ru);q=mixc(nt,f3,q,ru)
+    c=N.new('ShaderNodeTexCoord');s=N.new('ShaderNodeSeparateXYZ');nt.links.new(c.outputs['Object'],s.inputs[0]);g=ramp(nt,s.outputs[2],-DEP*.98,-DEP*.45,1,0);q=mixc(nt,g,q,(.016,.011,.008))
+    nt.links.new(q,b.inputs['Base Color']);rr=mixc(nt,f1,(.36,.36,.36),(.85,.85,.85));nt.links.new(mixc(nt,f3,rr,(.8,.8,.8)),b.inputs['Roughness']);b.inputs['Metallic'].default_value=.15
+    bumps(nt,b,[(sm,.35,.0012),(big,.5,.002),(noisen(nt,2.1,2),.5,.012)])
+    n=int((y1-y0)/PITCH*26);return grid('kepenk',(x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0,0,lambda u,t,px,py:slat(0,(y0+y1)/2+py),m,2,n)
+def painted(fn,text,font,size,w,h,seed=1,wear=.35):
+    # fırçayla boyanmış yazı, altından pas çıkmış
+    r=np.random.default_rng(seed);l=Image.new('L',(w,h),0);f_=F(font,size);sp_=size*.045;tw_=sum(f_.getlength(c) for c in text)+sp_*(len(text)-1);x_=(w-tw_)/2;d_=ImageDraw.Draw(l)
+    for c in text:d_.text((x_,h//2),c,font=f_,fill=255,anchor='lm');x_+=f_.getlength(c)+sp_
+    m=np.array(l).astype('f4')/255
+    def nz(s,sx=1):
+        n=cv2.GaussianBlur(r.normal(0,1,(h//2,w//2)).astype('f4'),(0,0),sigmaX=s*sx/2,sigmaY=s/2);n=cv2.resize(n,(w,h));return n/n.std()
+    dx=(nz(14)*2.2).astype('f4');dy=(nz(14)*2.2).astype('f4');yy,xx=np.mgrid[:h,:w].astype('f4');m=cv2.remap(m,xx+dx,yy+dy,cv2.INTER_LINEAR)
+    br=nz(2.2,22);f=nz(34)+.6*nz(9)+.35*nz(3);k=np.quantile(f,1-wear*.5);a=m*np.clip((k-f)*5+.5,0,1)*np.clip(.93+.07*br,.55,1);c=np.array([226,218,200],'f4')[None,None]*(1+.035*br+.02*nz(60))[...,None]
+    Image.fromarray(np.dstack([c.clip(0,255).astype(np.uint8),(a.clip(0,1)*255).astype(np.uint8)])).save(f'tex/{fn}.png')

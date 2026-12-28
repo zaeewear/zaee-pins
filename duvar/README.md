@@ -35,7 +35,7 @@ Yeni ürün görselleri: `web/g.py` içindeki ürün listesini değiştir.
 | 7 | Grafik tişörtler | sokakta üst üste yapışmış posterli duvar, yırtık afişler | hazır: tisort-07.jpg |
 | 8 | Kışlık eşofman | buğulu cam, kış günü | hazır: kislik-08.jpg |
 | 9 | Yıkamalı / acid wash | ıslak beton zemin veya atölye fayansı | hazır: yikamali-09.jpg |
-| 10 | HRDSTN | paslı çelik kepenk | |
+| 10 | HRDSTN | paslı çelik kepenk | hazır: hrdstn-10.jpg |
 | 11 | Star serisi | ışıklı masa (light table), saydam filmler | |
 | 12 | Kanat ve sırt tasarımları | asansör içi, çizik paslanmaz çelik | |
 | 13 | Bordo tonları | kadife kumaş üstü, sıcak lamba | |
