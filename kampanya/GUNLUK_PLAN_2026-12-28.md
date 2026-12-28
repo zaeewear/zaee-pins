@@ -1,3 +1,4 @@
+> Duvar serisi: kullanici "soyle paylasmaya baslasin" dedi; kalan 11 gorseli duvar sohbeti kendisi planlar, bizim 5 pin disinda atma. Logo KAPALI kalir ("Hayir logoyu acma").
 > **GUNCEL, 28 Aralik 09:52: KULLANICI PAYLARI KALDIRDI.** Aynen: "herkes normal gunluk rutinine gitsin baslasin ... sayiya falan takilmayin". 65 siniri ve asagidaki paylar gecersiz; her sohbet kendi rutinine doner. Kalan tek kural hiz: pinler en az 10 dakika arayla, toplu gonderme yok. Logo sohbeti kapali kalir (kullanici: "Logo dursun kotu yapiyor").
 > Kampanya: aksam 18:59'da normal is, 20 kolaj + 1 yeni tasarim Bordo bere, create_schedule ile en az 10 dk arayla.
 > Duvar serisi: kullanici onayladi ("Paylas hepsini"), 5 pin planli: 12:45 mont-15, 15:30 bordo-13, 16:45 siyah-14, 17:35 bere-04, 18:05 kislik-08. Tekrar atma.
