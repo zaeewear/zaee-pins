@@ -703,3 +703,41 @@ def mount(fn,slug,i,x,y,s,rot,z,b_=None,cap=None):
     grid(fn,x,y,2*q,2*q,ra,lambda *_:z+t*.45,filmmat(fn),2,2)
     if cap:
         l=Image.new('L',(620,90),0);ImageDraw.Draw(l).text((310,45),cap,font=F('Caveat.ttf',78,650),fill=255,anchor='mm');im=Image.new('RGBA',l.size,(26,28,44,0));im.putalpha(l);im.save(f'tex/{fn}y.png');m,nt,b=pmat(fn+'y',.6,True);c=-(q+s/2)/2;grid(fn+'y',x-c*math.sin(ra),y+c*math.cos(ra),s*.86,s*.125,ra,lambda *_:z+t+.0002,m,1,1)
+def flyer(fn,slug,i,w,h,head,sub,hf,hs,bg=(246,245,240),ink=(20,20,22),b_=None,gone=(),seed=1,tabt='zaeegiyim.com.tr',bias=.4,mulp=True):
+    # apartman ilanı: başlık, ürün, altta koparmalı şeritler (gone: koparılmış)
+    im=Image.new('RGB',(w,h),bg);d=ImageDraw.Draw(im);m=54;th=int(h*.165);s=hs
+    while F(hf,s).getlength(head)>w-2*m:s-=3
+    f=F(hf,s);b=d.textbbox((0,0),head,font=f);d.text(((w-b[2]+b[0])//2-b[0],m-b[1]),head,font=f,fill=ink);y0=m+b[3]-b[1]+26
+    y1=h-th-86;a=np.array(cropn(slug,i,w-2*m,y1-y0,b_,bias)).astype('f4')
+    if mulp:a=a/255*np.array(bg)
+    im.paste(Image.fromarray(a.clip(0,255).astype(np.uint8)),(m,y0));d.text((w//2,y1+42),sub,font=F('Jost.ttf',50,550),fill=ink,anchor='mm')
+    n=9;tw=w/n;al=Image.new('L',(w,h),255);q=ImageDraw.Draw(al);r=np.random.default_rng(seed)
+    for k in range(n):
+        x=k*tw;t=Image.new('L',(th-20,int(tw)-8),0);td=ImageDraw.Draw(t);td.text((t.width//2,t.height*.36),head[:18],font=F('Jost.ttf',25,700),fill=255,anchor='mm');td.text((t.width//2,t.height*.68),tabt,font=F('Jost.ttf',19,500),fill=255,anchor='mm');t=t.rotate(90,expand=True);im.paste(ink,(int(x)+4,h-th+10),t)
+        if k:q.rectangle((x-2,h-th,x+1,h),fill=0)
+        if k in gone:q.polygon([(x-1,h+2)]+[(x+tw*j/8,h-th+r.integers(-3,12)) for j in range(9)]+[(x+tw+1,h+2)],fill=0)
+    im.putalpha(al);im.save(f'tex/{fn}.png');return h/w
+def tabsheet(n,x,y,w,h,rot,z=.0010,cor=(0,0),seed=1,folds=True):
+    # ilan kâğıdı: katlama izi, şeritler ayrı ayrı kıvrılır
+    m,nt,b=pmat(n,.6,True,.35);bumps(nt,b,[(noisen(nt,6,5,1,1,.6),.35,.004),(noisen(nt,280,3),.08,.0004)]);r=np.random.default_rng(seed);L=r.uniform(.002,.020,9);T=r.uniform(-.006,.006,9);o=R(0,99)
+    def zf(u,t,px,py):
+        q=z+.0011*(1+noise.noise(Vector((px*9+o,py*9,0))))
+        if folds:q+=.0035*max(0,1-abs(t-.52)*h/.03)
+        k=min(8,int(u*9*.99999));f=max(0,(.175-t)/.175);q+=L[k]*f**1.6+T[k]*f*((u*9)%1-.5)*(f>0)
+        for a,c in((0,cor[0]),(1,cor[1])):q+=c*max(0,1-math.hypot((u-a)*w,(t-1)*h)/(.4*w))**1.8
+        return q
+    e=grid(n,x,y,w,h,math.radians(rot),zf,m,108,90);q=e.modifiers.new('s','SOLIDIFY');q.thickness=.0002;q.offset=-1;return e
+def cleartape(x,y,w,h,rot,z=.0024):
+    # şeffaf bant
+    m,nt,b=mat('seffaf');b.inputs['Base Color'].default_value=(.90,.90,.84,1);b.inputs['Alpha'].default_value=.26;b.inputs['Roughness'].default_value=.10;b.inputs['Specular IOR Level'].default_value=.6;bumps(nt,b,[(noisen(nt,70,3,.3,2),.25,.0008)]);o=R(0,99)
+    grid('bant',x,y,w,h,math.radians(rot),lambda u,t,px,py:z+.0005*noise.noise(Vector((px*60+o,py*60,0))),m,20,6)
+def scratched(col=(.50,.51,.52)):
+    # fırçalanmış, çizilmiş, parmak izli paslanmaz çelik (dikey fırça)
+    m,nt,b=mat('asansor');b.inputs['Metallic'].default_value=1;br=noisen(nt,34,4,26,.35);q=mixc(nt,ramp(nt,br,.3,.7,0,1),tuple(c*.82 for c in col),tuple(min(1,c*1.12) for c in col));N=nt.nodes
+    tot=None
+    for k,(sc_,an) in enumerate(((3.1,.5),(4.3,-.9),(2.3,1.9),(6.5,.15))):
+        c=N.new('ShaderNodeTexCoord');mp=N.new('ShaderNodeMapping');mp.inputs['Rotation'].default_value=(0,0,an);mp.inputs['Scale'].default_value=(sc_*16,sc_*.7,1);mp.inputs['Location'].default_value=(k*3.1,k*7.7,0);nt.links.new(c.outputs['Object'],mp.inputs[0]);t=N.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=1;t.inputs['Detail'].default_value=1;nt.links.new(mp.outputs[0],t.inputs['Vector']);s=ramp(nt,t.outputs[0],.75,.765,0,.8)
+        if tot is None:tot=s
+        else:mx=N.new('ShaderNodeMath');mx.operation='MAXIMUM';nt.links.new(tot,mx.inputs[0]);nt.links.new(s,mx.inputs[1]);tot=mx.outputs[0]
+    q=mixc(nt,tot,q,(.80,.80,.79));nt.links.new(q,b.inputs['Base Color']);sm=noisen(nt,4.5,8,1,1,.65);nt.links.new(mixc(nt,ramp(nt,sm,.40,.62,0,1),(.24,.24,.24),(.40,.40,.40)),b.inputs['Roughness']);b.inputs['Anisotropic'].default_value=.6
+    bumps(nt,b,[(br,.05,.0005),(tot,.35,.0004),(noisen(nt,1.6,1),.22,.006)]);return m
