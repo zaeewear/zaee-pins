@@ -211,7 +211,7 @@ def f88():
         if s==3:f=ink(f,((X//46+Y//46)%2==0)*rect(1040,60,1500,340),'#F3A0A8')
         im=lay(im,ground('paper','#F7F2E6',s+9)*(1+.05*noise(5,s,2))[...,None],aa(d+w),.85,11);im=mix(im,f,aa(d))
     cr=noise(260,31,2)+.35*noise(60,32,2);l,_=light(gf(cr,3)*7);return np.clip(im*(.42+.78*l)[...,None],0,1)
-@L(89,'ZAEELALE','Saten sarma, gölgeli iplik','Nar çiçeği saten','Ortadaki lalenin yaprağında bir A saklı. İplik rengi tek tek değişmedi, koyudan açığa üç tonla geçti.','Saten bomber sırtı')
+@L(89,'ZAEELALE','Saten sarma, gölgeli iplik','Kırık beyaz dimi','Ortadaki lalenin yaprağında bir A saklı. İplik rengi tek tek değişmedi, koyudan açığa üç tonla geçti.','Saten bomber sırtı')
 def f89():
     im=ground('twill','#E9E1D0',89);
     def tul(cx,cy,s,c1,c2,c3,an,im,k):
@@ -275,13 +275,18 @@ def f95():
     im=ground('jersey','#111831',95);w,h=30,44;g=np.zeros((h,w),bool);g[7:19,2:28]=gtx('ZAEE','jersey10' if 0 else 'silkscreen',26,12,.45);g=np.zeros((h,w),bool);F={'Z':["11111","00011","00110","01100","11000","11111"],'A':["01110","11011","11011","11111","11011","11011"],'E':["11111","11000","11110","11000","11000","11111"]};
     for k,c in enumerate('ZAEE'):
         a=np.array([[int(v) for v in r] for r in F[c]],bool);a=np.repeat(np.repeat(a,2,0),2,1);y,x=[(6,3),(6,17),(23,3),(23,17)][k];g[y:y+12,x:x+10]=a
-    cw,ch=42,38;ox=(N-w*cw)/2;oy=230;B=rect(ox-26,oy-34,N-ox+26,M+50);im=ink(im,B,'#232F57');im=ink(im,rect(ox-44,oy-58,N-ox+44,oy-30),'#2E3C6B');im=ink(im,np.maximum(rect(420,90,430,oy-50),rect(380,120,470,126)),'#2E3C6B');r=rng(95);on=np.zeros((M,N));C=np.zeros((M,N,3),'f4');off=np.zeros((M,N))
+    cw,ch=42,38;ox=(N-w*cw)/2;oy=230;B=rect(ox-26,oy-34,N-ox+26,M+50);im=ink(im,B,'#232F57');im=ink(im,rect(ox-44,oy-58,N-ox+44,oy-30),'#2E3C6B');im=ink(im,np.max([rect(420,96,428,oy-50),rect(330,104,540,110)]+[rect(338+i*32,107-34+i*4,343+i*32,107+34-i*4) for i in range(7)]+[rect(1085,96,1255,oy-66),rect(1100,oy-70,1108,oy-50),rect(1232,oy-70,1240,oy-50),rect(1075,86,1265,98)],0),'#2E3C6B');r=rng(95);r2=rng(951);on=np.zeros((M,N));C=np.zeros((M,N,3),'f4');off=np.zeros((M,N))
     for j in range(h):
         for i in range(w):
             x,y=ox+i*cw,oy+j*ch;sl=np.s_[int(y+7):int(y+31),int(x+7):int(x+35)]
-            if g[j,i] or r.random()<.018:on[sl]=1;C[sl]=hx(['#FFD27A','#FFC25A','#FFE3A6','#F9B24A'][r.integers(4)])*r.uniform(.92,1.05)
+            if g[j,i] or r.random()<.018:
+                on[sl]=1;C[sl]=hx(['#FFD27A','#FFC25A','#FFE3A6','#F9B24A'][r.integers(4)])*r.uniform(.92,1.05);y0,x0=int(y+7),int(x+7);k=r2.integers(6);C[y0:y0+24,x0+13:x0+15]*=.55
+                if k==0:C[y0:y0+24,x0:x0+9]*=.68
+                elif k==1:C[y0:y0+24,x0+19:x0+28]*=.68
+                elif k==2:C[y0:y0+24,x0:x0+7]*=.7;C[y0:y0+24,x0+21:x0+28]*=.7
+                elif k==3:C[y0:y0+9,x0:x0+28]*=.66
             else:off[sl]=1
-    cur=(noise(19,3,1)>1.3)*on*.35;im=ink(im,off,'#18224A');gl=gf(on,22);im=im+gl[...,None]*hx('#FFB347')*.16;im=mix(im,np.clip(C,0,1),on*(1-cur)*.97);return np.clip(im,0,1)
+    im=ink(im,off,'#18224A');gl=gf(on,22);im=im+gl[...,None]*hx('#FFB347')*.16;im=mix(im,np.clip(C,0,1),on*.97);return np.clip(im,0,1)
 @L(96,'ZAEEASFALT','Yol çizgi boyası','Eski asfalt','Yola yazılan yazı uzatılarak çizilir, sürücü ancak öyle doğru görür. Lastikler geçtikçe aşındı ve asfalt çatlağı harfi böldü.','Poster, tişört sırtı')
 def f96():
     r=rng(96);q=r.uniform((0,0),(N,M),(90000,2));D,I=cKDTree(q).query(np.c_[X.ravel(),Y.ravel()],2,workers=2);e=np.clip((D[:,1]-D[:,0]).reshape(M,N)/3,0,1);v=r.normal(1,.20,90000)[I[:,0]].reshape(M,N);l,_=light(gf(e,.8)*2.6);A=hx('#4B4C50')*(v*(.34+.88*l)*(1+.05*noise(260,2,3)))[...,None];g=tx('ZAEE','anton',170,230,1430,1770,.05,False);n=noise(7,3,3)*.5+noise(120,4,3)*.55;ty=np.exp(-((X-560-20*np.sin(Y/300))/90)**2)+np.exp(-((X-1130-20*np.sin(Y/300))/90)**2);w=aa((1.35-n-ty*.85)*4)*g*(.70+.30*np.clip(e*1.4,0,1));im=mix(np.clip(A,0,1),np.clip(hx('#EFEBDD')*(.50+.62*l)[...,None],0,1),w);im=im*(1-.16*ty[...,None]);p=rng(31).uniform((-300,-300),(N+300,M+300),(13,2));wx=noise(190,41,2)*20+noise(46,42,2)*9+noise(12,43,2)*4;wy=noise(190,44,2)*20+noise(46,45,2)*9+noise(12,46,2)*4;D,I=cKDTree(p).query(np.c_[(X+wx).ravel(),(Y+wy).ravel()],2,workers=2);q=p[I[:,0]]-p[I[:,1]];c=((D[:,1]**2-D[:,0]**2)/(2*np.hypot(q[:,0],q[:,1])+1e-6)).reshape(M,N);wd=(2.4+2.6*noise(150,2,2)).clip(-1.5,7);k=aa(wd-c);sh=np.roll(k,(4,3),(0,1))*(1-k);im=im+sh[...,None]*.10*(im>.05);cr=np.exp(-(c/26)**2)*aa((noise(7,48,2)-.75)*4)*(wd>1.5);im=mix(im,np.clip(A*.75,0,1),cr*g*.9);return np.clip(im*(1-.86*gf(k,.7)[...,None]),0,1)
