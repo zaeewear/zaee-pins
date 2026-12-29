@@ -1,11 +1,11 @@
 import sys;sys.path.insert(0,'.')
 from kagit import *
 S='ekose-oversize-ic-tisort-detayli-gomlek'
-W,H=2700,3350;z=Kagit(W,H,seed=23);a,m,L,R=hazir(S,4,2250,2,seed=2);ff=cv2.copyMakeBorder(m,1,1,1,1,cv2.BORDER_CONSTANT);cv2.floodFill(ff,None,(0,0),2);dl=np.uint8(ff[1:-1,1:-1]!=2)&(1-m);bey=int(np.argmax([sum(q) for q in R]));m=np.maximum(m,dl);L[dl>0]=bey;L=np.where(m>0,L,255).astype(np.uint8);h,w=m.shape;print(h,w,R);gx,gy=(W-w)//2,620
+W,H=2700,3350;z=Kagit(W,H,seed=23);a,m,L,R=hazir(S,4,2250,2,seed=2);ff=cv2.copyMakeBorder(m,1,1,1,1,cv2.BORDER_CONSTANT);cv2.floodFill(ff,None,(0,0),2);dl=np.uint8(ff[1:-1,1:-1]!=2)&(1-m);bey=int(np.argmax([sum(q) for q in R]));m=np.maximum(m,dl);L[dl>0]=bey;L=np.where(m>0,L,255).astype(np.uint8);kb=1-bey if len(R)==2 else 0;R[kb]=(126,20,40);h,w=m.shape;print(h,w,R);gx,gy=(W-w)//2,620
 z.cizgi([(W/2,430),(W/2,gy+h+130)],3,.4);z.gecis(a,m,L,R,gx,gy,b1=.30,b2=.50,eg_=.10,seed=5)
 z.yazi('ekose gömlek',130,100,260,rot=2,kal=700,koyu=1);z.cizgi([(140,390),(700,370),(1390,345)],6,.95,tek=2)
 lg=Image.open('prod/on-siparis-london-tasli-oversize-hoodie-1.png').convert('L');b_=lg.point(lambda v:255*(v<128)).getbbox();z.logo(lg.crop(b_),2130,170,420)
-z.yazi('içi tişört\ndetaylı',2060,440,120,rot=-3,koyu=1);z.cizgi([(2050,560),(1850,600),(1400,gy+h*.22)],5,.85,ok=True)
+z.yazi('içi tişört\ndetaylı',2060,440,120,rot=-3,koyu=1);z.cizgi([(2050,560),(1850,620),(1672,850)],5,.85)
 z.yazi('büzgülü etek',160,gy+h+60,130,rot=2,koyu=1);z.cizgi([(620,gy+h+70),(720,gy+h+50),(860,gy+h*.985)],5,.85,ok=True)
 A,F_=z.bas();Image.fromarray(A).save('tex/k6.png');Image.fromarray(F_).save('tex/k6f.png')
 # --- ekose kumaşlar: renkler gömleğin kendi fotoğraflarından ölçülü
