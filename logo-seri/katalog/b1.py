@@ -94,12 +94,12 @@ def f11():
     for j in range(4):
         for i in range(4):
             k=L_[j][i]
-            if k not in G:G[k]=ground(P[k][0],P[k][1],k)
+            if k not in G:G[k]=ground(P[k][0],P[k][1],k+(40 if k==1 else 0))
             im[ys[j]:ys[j+1],xs[i]:xs[i+1]]=G[k][ys[j]:ys[j+1],xs[i]:xs[i+1]]
     dx=np.min([np.abs(X-x) for x in xs[1:-1]],0);dy=np.min([np.abs(Y-y) for y in ys[1:-1]],0);q=np.minimum(dx,dy);im*=(1-.55*np.exp(-(q/7)**2))[...,None]*(.86+.14*np.clip(q/50,0,1))[...,None]
     A=[(0,1,'Z','denim','#24344E'),(1,1,'A','twill','#F1E3C2'),(2,1,'E','canvas','#C4492F'),(3,1,'E','twill','#2E5148')]
-    for i,(c,_,ch,k,cc) in enumerate([(0,0,'Z','twill','#C4492F'),(1,0,'A','canvas','#F1E3C2'),(0,1,'E','twill','#24453D'),(1,1,'E','denim','#1D2C49')]):
-        x,y=c*800+110,335+_*670 if _==0 else 1005;m=tx(ch,'rammettoone',x,y+70,x+580,y+590,0,False);t=ground(k,cc,20+i);d=sdf(m);l,_1=light(np.sqrt(np.clip(d/12,0,1))*9);im=lay(im,np.clip(t*(.42+.8*l)[...,None],0,1),aa(d+noise(4,i,1)*.7),.8,8);im=run_(im,m,17,'#FFF4DC',19,10,4.5);im=run_(im,grow(m,30),6,'#FFF4DC',15,11,3.6)
+    for i,(c,_,ch,k,cc) in enumerate([(0,0,'Z','twill','#C4492F'),(1,0,'A','twill','#6B3F2C'),(0,1,'E','twill','#24453D'),(1,1,'E','denim','#1D2C49')]):
+        x,y=c*800+110,335+_*670 if _==0 else 1005;m=tx(ch,'rammettoone',x,y+70,x+580,y+590,0,False);t=ground(k,cc,20+i);d=sdf(m);l,_1=light(np.sqrt(np.clip(d/12,0,1))*9);im=lay(im,np.clip(t*(.42+.8*l)[...,None],0,1),aa(d+noise(4,i,1)*.7),.8,8);im=run_(im,m,17,'#FFF4DC',19,10,4.5);kp=cv2.morphologyEx((m>.5).astype('u1'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_RECT,(75,75)));fc,_2=cv2.findContours(kp,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);cv2.drawContours(kp,fc,-1,1,-1);im=run_(im,grow(np.maximum(m,kp.astype('f4')),30),6,'#FFF4DC',15,11,3.6)
     return im
 @L(12,'ZAEEWORKS','İsim arması, elde çekilmiş yazı','Çizgili iş gömleği','Benzin istasyonu gömleklerindeki isim arması herkesin adını taşırdı. Bizimki markanın adını taşıyor, yazısı makine değil el alışkanlığıyla akıyor.','İş gömleği, önlük')
 def f12():
