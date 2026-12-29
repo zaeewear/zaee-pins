@@ -99,3 +99,4 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - Tarz: siyah zemin, ortada tek güçlü ZAEE yazısı; dikenli krom gotik, parlak cam el yazısı, çatlak baskılı arma, halı harf, peluş + tel, aşınmış gotik, kaligrafi, krom tag.
 - Motor `sokak/s.py`, tasarımlar `sokak/d.py` (`CIK=klasör python3 d.py diken`). İlk beş iş `sokak/cikti/`. Dikey gotik ve kaligrafi taslakları henüz zayıf, gösterilmedi.
 - Bu beşi kullanıcıya gösterildi. Hangileri beğenildiyse yalnız onlar pinlenir; cevap gelene kadar yeni logo pini yok.
+- 29 Aralık 09:36: kullanıcı beşini de beğendi ("Ha şöyle ya, bunları paylaş işte", "10 dakika arayla hepsini at"). 32 diken yayında; 33 peluş 09:47, 34 arma 09:57, 35 halı 10:07, 36 cam yazı 10:17 PinBridge'de planlı (yeniden gönderme; çıkınca kayit.csv'ye yaz). Devam: bu çizgide yeni işler, pin_no 37'den.
