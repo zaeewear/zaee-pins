@@ -25,3 +25,5 @@ Kullanıcı, 28 Aralık 2026, pano sohbeti üzerinden iletildi: "herkese söyle 
 - NORMAL RUTİNE DÖNÜŞ (kullanıcı, 28 Aralık 09:52, kampanya kolajları sohbeti: "herkes normal günlük rutinine gitsin başlasın ... sayıya falan takılmayın ... normal günlük rutininize geri dönün"): 28 Aralık'a özel paylar ve 65 sınırı yüzünden poster azaltma kalktı; günde 14 poster, 3 koleksiyon, varsa 1 şapka. Durma kuralı ve 10 dakika aralık aynen geçerli.
 - tasarimlar/sabah_secimi.json: 12 posterin yazıları hazır, sıraya öncelikle bunlardan al (mont/kazak günde en çok 5). Kullanıcı numara yazarsa önce o numaralar.
 - Saat doluysa (başka sohbetin pini 10 dakikadan yakınsa) kendi pinini en yakın boş dakikaya kaydır, başkasınınkine dokunma.
+
+- 29 Aralık 2026 (kullanıcı, poster sohbeti: "devam et sen takılma pine falan"): poster görevi, başka pinler hız sınırında bekliyor diye günlük planı durdurmaz. Aralık yine yaklaşık 10 dakika. Başarısız, silinen pin veya spam uyarısında durma kuralı aynen geçerli.
