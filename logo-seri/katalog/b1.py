@@ -9,18 +9,18 @@ def f2():
     c,a=satin3(tx('STUDIO','bowlbyonesc',560,1390,1330,1510,.12),'#F6E7C8',90,4.2);return lay(im,c,a,.6,4)
 @L(3,'ZAEEGARDEN','Saten çiçek nakışı, serbest el','Yıkanmış denim','Harfler tarla gibi düşünüldü: önce sap çekildi, sonra çiçekler harfin izini takip ederek açtı. Yazı yaklaştıkça bahçeye, uzaklaştıkça ZAEE\'ye dönüşüyor.','Denim ceket sırtı')
 def f3():
-    im=ground('denim','#31486B',3);r=rng(5);g=arch(each('ZAEE','anton',60,330,900),130,1470,lambda u:560+0*u,lambda u:1420+0*u)
-    d=sdf(g);ed=np.argwhere(d>14);pts=[];
+    im=ground('denim','#31486B',3);r=rng(5);g=np.maximum(tx('ZA','bowlbyone',130,330,1470,970,.02,False),tx('EE','bowlbyone',130,1040,1470,1680,.02,False))
+    d=sdf(g);ed=np.argwhere(d>30);pts=[];
     for i in r.permutation(len(ed)):
         y,x=ed[i]
-        if all((x-a)**2+(y-b)**2>(43 if len(pts)<400 else 34)**2 for a,b in pts):pts.append((x,y))
-        if len(pts)>230:break
+        if all((x-a)**2+(y-b)**2>45**2 for a,b in pts):pts.append((x,y))
+        if len(pts)>420:break
     G=np.zeros((M,N));lf=[]
     for x,y in pts:
         a=r.uniform(-2.3,-.8);lf+=[petal(x,y,r.uniform(44,66),a+np.pi+r.normal(0,.6),11),petal(x,y,r.uniform(40,60),a+np.pi+r.normal(0,1.2),10)]
     G=np.zeros((M,N),'u1')
     for p in lf:poly(G,p)
-    c,a=satin3(G/255.,'#4F8A5B',35,4,9,5);im=lay(im,c,a,.6,4)
+    c,a=satin3(g,'#2E6B43',35,4,14,5);im=lay(im,c,a,.7,6);c,a=satin3(G/255.*aa(d+3),'#5E9A62',-35,4,9,6);im=lay(im,c,a,.5,3)
     cols=['#F2C14E','#E8574A','#F7E9DC','#F29CB0','#8FB8E8'];K=[np.zeros((M,N),'u1') for _ in cols];C=np.zeros((M,N),'u1')
     for x,y in pts:
         k=r.integers(5);R=r.uniform(24,34);n=r.integers(5,8);o=r.uniform(0,6)
