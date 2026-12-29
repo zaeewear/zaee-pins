@@ -8,7 +8,7 @@ def eg(a,s,sg,am,kenar=0):
 def urunmaske(a,esik=12,golge=62):
     # beyaz zemindeki ürün: kenardan akıtıp zemini bul
     h,w=a.shape[:2];b=cv2.GaussianBlur(a,(0,0),1.2).astype('f4');bg=np.median(b[:20].reshape(-1,3),0);d=np.abs(b-bg).max(2);sat=b.max(2)-b.min(2);fg=np.uint8((d>esik)&((sat>5.5)|(d>golge)))
-    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8));n,l,st,_=cv2.connectedComponentsWithStats(fg);fg=np.uint8(l==1+st[1:,4].argmax())
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((max(3,w//260|1),)*2,np.uint8));n,l,st,_=cv2.connectedComponentsWithStats(fg);fg=np.uint8(l==1+st[1:,4].argmax())
     inv=np.uint8(fg==0);n,l,st,_=cv2.connectedComponentsWithStats(inv);
     for i in range(1,n):
         if st[i,4]<h*w*.0004:fg[l==i]=1
@@ -34,7 +34,7 @@ def tarama(ton,aci,esik,ara,s,boy=(90,260),kal=(1,3),ink=.6):
                     v=p*(1-.55*u[i]**2);cv2.line(O,tuple(map(int,q[i])),tuple(map(int,q[i+1])),float(v),th,cv2.LINE_AA,3)
                 x=x2+r.uniform(-14,16)
     return cv2.warpAffine(O,cv2.invertAffineTransform(M),(w,h),flags=cv2.INTER_LINEAR)
-def kalem(a,m,L,s=1,tone=1.):
+def kalem(a,m,L,s=1,tone=1.,ters=False,taban=0.):
     # 0..1 grafit koyuluğu
     h,w=m.shape;g=cv2.cvtColor(a,cv2.COLOR_RGB2GRAY).astype('f4')/255
     sil=cv2.morphologyEx(np.uint8(m>0)*255,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8)).astype('f4')/255
@@ -52,7 +52,7 @@ def kalem(a,m,L,s=1,tone=1.):
         c=cv2.GaussianBlur(sil,(0,0),1.7 if j==0 else 1.2)*(3.2 if j==0 else 2.4);e=cv2.GaussianBlur(ic,(0,0),1.3)*2.4*(.9 if j<2 else 0);H=np.maximum(H,eg(np.clip(np.maximum(c,e),0,1),s+j*9,sg,am)*k*np.clip(.86+z,.3,1.1))
     H=np.maximum(H,eg(cv2.GaussianBlur(dx,(0,0),.9),s+77,150,3.)*.62)
     # ton: yumuşak gölge + bölge koyuluğu
-    f=cv2.GaussianBlur(g,(0,0),7);t=np.where(m>0,1-f,0).astype('f4')*tone
+    f=cv2.GaussianBlur(g,(0,0),7);t=np.where(m>0,(np.clip((f-taban)/(1-taban),0,1) if ters else 1-f),0).astype('f4')*tone
     T=np.zeros((h,w),'f4')
     for aci,es,ara,ink in((52,.42,11,.40),(58,.66,10,.42),(20,.80,13,.36),(-38,.88,15,.30)):T=1-(1-T)*(1-tarama(t,aci,es,ara,s+int(es*100),ink=ink))
     D=1-(1-H)*(1-T*.88);grain=gur(s+5,(h,w),1.1)*.16+gur(s+6,(h,w),2.4)*.10;gk=grain*(1-.65*np.clip(H*1.4,0,1));return np.clip(D*(1+gk*1.4)-np.clip(gk,0,1)*.22*(D>.02),0,1)
@@ -68,3 +68,14 @@ def keceli(m,L,R,s=1,ac=.10,en=74):
         gap=(rr>1.15)&(f>.80);k=k*(1-.75*gap*np.clip(gur(s+i+3,(h,w),60)*1.5,0,1))
         col=np.array(c,'f4')/255;col=col+(1-col)*ac;d=(1+.055*rr+.11*ust+.03*cz+.05*gur(s+i+9,(h,w),50));C*=(1-k[...,None])+k[...,None]*np.power(np.clip(col,.02,1),d[...,None])
     return np.clip(C,0,1)
+
+def pastel(m,L,R,s=1,yog=.9,en=40):
+    # siyah kâğıda tebeşir/pastel: kâğıt dokusunda tutunan toz boya, (renk, örtme)
+    h,w=m.shape;C=np.zeros((h,w,3),'f4');A=np.zeros((h,w),'f4');y,x=np.mgrid[:h,:w].astype('f4')
+    for i,c in enumerate(R):
+        q=(L==i).astype('f4')
+        if q.sum()<400:continue
+        k=np.clip((eg(cv2.GaussianBlur(q,(0,0),2.5),s+i*7,120,6.)-.45)*6,0,1);a=math.radians(58+i*12);v=(x*math.cos(a)+y*math.sin(a))+gur(s+i,(h,w),180)*10;b=v/en;r=np.random.default_rng(s+i).normal(0,1,4000)[np.floor(b).astype(int)%4000];f=np.abs(b-np.floor(b)-.5)*2
+        g=gur(s+i+20,(h,w),1.5)*.6+gur(s+i+21,(h,w),3.2)*.5;ba=yog+.10*r-.32*np.clip(f-.72,0,1)/.28+.12*gur(s+i+5,(h,w),90);o=np.clip(ba+.20*g-.12,0,1)*k
+        C=C*(1-k[...,None])+np.array(c,'f4')/255*k[...,None];A=np.maximum(A,o)
+    return C,A

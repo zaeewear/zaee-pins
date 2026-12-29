@@ -59,3 +59,24 @@ class Kagit:
         s=np.clip(gur(z.s+30,(z.h,z.w),260)-.9,0,1)*.05+np.clip(gur(z.s+31,(z.h,z.w),40)-1.6,0,1)*.03;z.K=1-(1-z.K)*(1-s)
     def bas(z):
         k=z.K[...,None]*.92;g=gur(z.s+40,(z.h,z.w),1.0)[...,None]*.006+gur(z.s+41,(z.h,z.w),300)[...,None]*.006;c=z.pp*(1+g)*z.C*(1-k)+GR*k;f=z.F[...,3:];return np.uint8(255*np.clip(c*(1-f)+z.F[...,:3]*f,0,1)+.5),np.uint8(255*np.dstack([z.F[...,:3],z.F[...,3]]).clip(0,1)+.5)
+
+class KaraKagit(Kagit):
+    # siyah kâğıt: beyaz kalem, pastel renk
+    def __init__(z,w,h,seed=1,pp=(.105,.105,.115)):
+        super().__init__(w,h,seed,np.array(pp,'f4'));z.P=np.zeros((h,w,3),'f4');z.A=np.zeros((h,w),'f4')
+    def ortu(z,C,A,x,y):
+        h,w=A.shape;s=np.s_[y:y+h,x:x+w];z.P[s]=z.P[s]*(1-A[...,None])+C*A[...,None];z.A[s]=1-(1-z.A[s])*(1-A)
+    def gecis(z,a,m,L,R,x,y,b1=.34,b2=.66,eg_=.10,seed=1,taban=.35,ton=.8):
+        h,w=m.shape;K=kalem(a,m,L,seed,tone=ton,ters=True,taban=taban);C,A=pastel(m,L,R,seed);Y,X=np.mgrid[:h,:w].astype('f4');u=X/w+eg_*(Y/h-.5)
+        def kenar(b,sd):
+            r=np.random.default_rng(sd);v=(Y+X*.42)/30;q=r.normal(0,1,3000)[np.floor(v).astype(int)%3000]*.022+gur(sd,(h,w),240)*.006;return np.clip((u-b-q)*w/3,0,1)
+        c=kenar(b1,seed+3);f=kenar(b2,seed+8);fm=cv2.GaussianBlur(cv2.erode(m,np.ones((13,13),np.uint8)).astype('f4'),(0,0),1.6)*f
+        z.koy(K*(1-c*.75),None,x,y);z.ortu(C,A*c,x,y);z.F[y:y+h,x:x+w]=np.dstack([a.astype('f4')/255,fm]);return c,f
+    def boya(z,x,y,w,h,renk,seed=1):
+        p=50;m=np.zeros((h+2*p,w+2*p),np.uint8);r=np.random.default_rng(seed);n=max(3,h//40)
+        for i in range(n):
+            yy=int(p+(i+.5)*h/n);cv2.line(m,(p+int(r.uniform(-20,24)),yy),(p+w+int(r.uniform(-30,26)),yy-int(r.integers(4,16))),1,int(h/n*1.15))
+        C,A=pastel(m,np.where(m>0,0,255).astype(np.uint8),[tuple(renk)],seed);z.ortu(C,A,x-p,y-p)
+    def bas(z):
+        g=gur(z.s+40,(z.h,z.w),1.1)[...,None]*.007+gur(z.s+42,(z.h,z.w),2.6)[...,None]*.005;s=np.clip(gur(z.s+31,(z.h,z.w),200)-.7,0,1)[...,None]*.030*min(1,(z.pp.mean()/.105)**2);c=z.pp+g+s;A=z.A[...,None];c=c*(1-A)+z.P;k=z.K[...,None]*.90;c=c*(1-k)+np.array([.93,.92,.89],'f4')*k;f=z.F[...,3:]
+        return np.uint8(255*np.clip(c*(1-f)+z.F[...,:3]*f,0,1)+.5),np.uint8(255*z.F.clip(0,1)+.5)

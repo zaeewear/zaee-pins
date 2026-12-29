@@ -79,3 +79,23 @@ def cek2(e,urun,loc,look,fov,roll=0,exp=0,f=9):
     v=sc.view_settings;v.look='None';v.view_transform='Standard';v.exposure=0;v.gamma=1;sc.render.film_transparent=True;s.color_mode='RGBA';y=sc.cycles;sc.camera.data.dof.use_dof=False;y.use_denoising=False;y.use_adaptive_sampling=False;y.samples=max(24,SPP);y.pixel_filter_type='BLACKMAN_HARRIS';y.filter_width=1.1;y.max_bounces=0
     for ek,dos in(('-foto',urun[:-1]),('-maske',urun+'m')):
         t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(f'{os.getcwd()}/tex/{dos}.png');t.interpolation='Cubic';t.extension='EXTEND';nt.links.new(t.outputs[0],em.inputs[0]);sc.render.filepath=OUT.replace('.png',ek+'.png');bpy.ops.render.render(write_still=True)
+
+def tebesir(x,y,rot,col,z=0,L=.055,r=.0052):
+    m,nt,b=mat('tb%f'%x);b.inputs['Base Color'].default_value=(*col,1);b.inputs['Roughness'].default_value=.95;b.inputs['Specular IOR Level'].default_value=.1;bumps(nt,b,[(noisen(nt,500,4),.5,.0006)]);yerles([boru([(0,r*.86),(.0006,r*.97),(.002,r),(L-.004,r),(L-.001,r*.9),(L,r*.6)],m,40)],x,y,z+r,rot)
+def kase(x,y,z,r=.036,h=.012,col=(.80,.79,.76)):
+    m=simple('kase',col,.18,0,Coat_Weight=.8);t=.0016;lathe([(0,0),(r*.80,0),(r*.92,.002),(r,h),(r-t*.5,h+.0006),(r-t,h),(r*.92-t,.0035),(r*.8,.0022),(0,.0022)],x,y,z,m)
+def cimbiz(x,y,rot,z=0,L=.115):
+    m=simple('cimb',(.62,.63,.65),.24,1);o=[]
+    for s in(-1,1):
+        v=[];f=[];n=40
+        for i in range(n+1):
+            u=i/n;w_=.0044*(1-u**3*.88);yy=s*(.0002+.0050*math.sin(min(1,u*1.12)*math.pi)**.8*(1-u*.35));X=u*L
+            for a,b in((-1,-1),(1,-1),(1,1),(-1,1)):v.append((X,yy+b*.00045,a*w_))
+        for i in range(n):
+            for k in range(4):q=(k+1)%4;f.append((i*4+k,i*4+q,(i+1)*4+q,(i+1)*4+k))
+        f+=[(0,1,2,3),(n*4+3,n*4+2,n*4+1,n*4)];o.append(obj('cimb',v,f,m,smooth=False))
+    from mathutils import Matrix
+    for q in o:q.matrix_world=Matrix.Rotation(math.radians(76),4,'X')@q.matrix_world
+    yerles(o,x,y,z+.0052,rot)
+def tasdok(cx,cy,n,s,z,r=(.0011,.0017),k=(0,0,0,1)):
+    for i in range(n):stone(random.gauss(cx,s),random.gauss(cy,s),z,R(*r),random.choice(k),.25)
