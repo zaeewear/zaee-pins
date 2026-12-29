@@ -58,3 +58,4 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 004 Reels, 28 Aralık 2026 (Boom Bap 1035303666061396): https://www.instagram.com/reel/DhgVVjHByG3/
 - 006, 28 Aralık 2026: https://www.instagram.com/p/DhgVa_fitHM/
 - 007, 29 Aralık 2026: https://www.instagram.com/p/Dhh1nhiCloC/
+- 008, 29 Aralık 2026: https://www.instagram.com/p/DhiVAiLCu5x/ (pinleri 18:08 ve gece 01:22-04:07 arası sırada)
