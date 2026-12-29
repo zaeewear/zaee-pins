@@ -1,5 +1,5 @@
 S=/tmp/claude-0/s/162512435947/scratchpad/n
-for k in "$@"; do (CIK=$S timeout 115 python3 d.py $k 2>&1|tail -3)& done; wait
+for k in "$@"; do (CIK=$S timeout 115 python3 ${F:-d}.py $k 2>&1|tail -3)& done; wait
 python3 -c "
 from PIL import Image
 import sys
