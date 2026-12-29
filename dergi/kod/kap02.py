@@ -1,0 +1,46 @@
+# Sayi 02 kapaklari. python3 kap02.py studyo | model
+import sys,numpy as np,cv2,os
+from PIL import Image,ImageDraw,ImageFont
+logo=Image.open('w/logo_w.png').convert('RGBA').split()[3];logo=logo.crop(logo.getbbox());lw=1376;lh=round(lw*logo.height/logo.width);logo=logo.resize((lw,lh),3)
+def F(sz,w):
+    f=ImageFont.truetype('f/is.ttf',sz)
+    try: ax=f.get_variation_axes();f.set_variation_by_axes([w if 'eight' in str(a.get('name')) else a['default'] for a in ax])
+    except Exception: pass
+    return f
+def yazi(c,t,sub,col):
+    d=ImageDraw.Draw(c);d.text((62,1872),t,font=F(112,500),fill=col,anchor='ls');d.text((64,1934),sub,font=F(38,400),fill=col,anchor='ls');d.text((1438,1934),'Sayı 02, Kış 2026/27',font=F(38,400),fill=col,anchor='rs')
+ST={'ZK11':('ZAEE','Kışlık eşofman, gümüş gri','r'),'ZK28':('ZAEE','Kışlık eşofman, bordo','c'),'ZK9':('ZAEE','Kışlık eşofman, siyah','c'),'ZK15':('ZAEE','Kışlık eşofman, gümüş gri','c'),'ZK55':('ZAEE','Kışlık eşofman, koyu kahverengi','c'),'ZK43':('ZAEE','Kışlık eşofman, pembe','r'),
+'SK31':('Star','Kışlık eşofman, pembe','r'),'SK35':('Star','Kışlık eşofman, kurşun','r'),'SK1':('Star','Kışlık eşofman, siyah','r'),'SK19':('Star','Kışlık eşofman, bordo','r'),'SK26':('Star','Kışlık eşofman, füme','r')}
+MD={'i290':('ZAEE','Kışlık eşofman, çam yeşili',.5,.6),'i36':('ZAEE','Kışlık eşofman, pembe',.6,.5),'i165':('ZAEE','Nakışlı baggy eşofman',.5,.5),'i109':('Star','Siyah baggy eşofman',.5,.6),'i506':('Star','Bordo baggy eşofman',.5,1),'SO16':('Star','Kışlık eşofman, füme',.5,.6),'S34':('Star','Mevsimlik eşofman, baby blue',.5,.4)}
+if sys.argv[1]=='studyo':
+    for k,(t,sub,al) in ST.items():
+        im=Image.open(f'n/m/{k}.jpg').convert('RGB');top=62+lh+40;h=1760-top;w=round(im.width*h/im.height);a=np.asarray(im.resize((w,h),3)).astype('f')
+        x0=1500-w if al=='r' else (1500-w)//2
+        def kenar(col):  # kenar sutununun zemin rengi, dikeyde yumusak
+            c=np.median(col,1);y=np.linspace(-1,1,h);ok=np.ones(h,bool)
+            for _ in range(6):
+                f=np.stack([np.polyval(np.polyfit(y[ok],c[ok,i],2),y) for i in range(3)],1);e=np.abs(c-f).max(1);ok=e<max(5,np.percentile(e[ok],85))
+            if k not in('SK35','SK26'):
+                bad=np.abs(c-np.median(c,0)).max(1)>26;ys=np.arange(h);g=np.stack([np.interp(ys,ys[~bad],c[~bad,i]) for i in range(3)],1);f=cv2.GaussianBlur(np.repeat(g[:,None],3,1).astype('f'),(0,0),50)[:,1]
+            return f
+        L,R=kenar(a[:,:14]),kenar(a[:,-14:]);C=np.zeros((2000,1500,3),'f');u=np.clip((np.arange(1500)-x0)/w,0,1)[None,:,None]
+        yy=np.clip(np.arange(2000)-top,0,h-1);C[:]=L[yy][:,None]*(1-u)+R[yy][:,None]*u
+        C+=np.random.default_rng(1).normal(0,1.1,C.shape)
+        m=np.ones((h,w),'f');q=70;r=np.linspace(0,1,q)
+        if x0>0: m[:,:q]*=r
+        if x0+w<1500: m[:,-q:]*=r[::-1]
+        m[-50:]*=np.linspace(1,0,50)[:,None];s=C[top:top+h,x0:x0+w];C[top:top+h,x0:x0+w]=s*(1-m[...,None])+a*m[...,None]
+        c=Image.fromarray(C.clip(0,255).astype('uint8'));c.paste((18,18,18),(62,62),logo);yazi(c,t,sub,(18,18,18));c.save(f'kap02/{k}.jpg',quality=93)
+else:
+    import onnxruntime as ort
+    o=ort.SessionOptions();o.intra_op_num_threads=4;o.enable_cpu_mem_arena=False;o.enable_mem_pattern=False
+    S=ort.InferenceSession('m/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx',o);nm=S.get_inputs()[0].name
+    for k,(t,sub,px,py) in MD.items():
+        if os.path.exists(f'kap02/{k}.jpg') and len(sys.argv)<3: continue
+        i=Image.open(f'n/m/{k}.jpg').convert('RGB');s=max(1500/i.width,2000/i.height);i=i.resize((round(i.width*s),round(i.height*s)),3);x,y=int((i.width-1500)*px),int((i.height-2000)*py);i=i.crop((x,y,x+1500,y+2000));im=np.asarray(i)[...,::-1].copy();h,w=2000,1500
+        z=cv2.cvtColor(cv2.resize(im,(1024,1024),interpolation=3),cv2.COLOR_BGR2RGB)/255.
+        m=S.run(None,{nm:((z-[.485,.456,.406])/[.229,.224,.225]).transpose(2,0,1)[None].astype('f')})[-1][0,0];m=1/(1+np.exp(-m)) if m.min()<-.01 or m.max()>1.01 else m
+        m=cv2.ximgproc.guidedFilter(im.astype('f')/255,cv2.resize(m.astype('f'),(w,h),interpolation=2),6,1e-5);m=np.clip((m-.08)/.86,0,1)
+        G=np.zeros((h,w),'f');G[62:62+lh,62:62+lw]=np.asarray(logo)/255.;g=cv2.cvtColor(im,6)[62:62+lh].astype('f');b=m[62:62+lh]<.2;c=18. if g[b].mean()>140 else 255.
+        a=(G*(1-m))[...,None];o2=im*(1-a)+c*a;q=np.zeros((h,1,1),'f');q[-560:,0,0]=np.linspace(0,1,560)**1.5*.62;o2=o2*(1-q)
+        p=Image.fromarray(o2.clip(0,255).astype('uint8')[...,::-1]);yazi(p,t,sub,'white');p.save(f'kap02/{k}.jpg',quality=93);print(k,'gorunen %.2f'%((G*(1-m)).sum()/G.sum()),flush=True)
