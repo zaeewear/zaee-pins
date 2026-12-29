@@ -9,11 +9,11 @@ for gi,(off,nb,N) in enumerate(d['nb']):
     B=sp.lil_matrix((nb,nb));i=np.arange(nb)
     for k in (1,-1):B[i,(i+k)%nb]=.5
     B=B.tocsr()
-    for _ in range(60):
+    for _ in range(14):
         q=W@xy;q[:nb]=B@xy[:nb];xy=.5*xy+.5*q
     z=co[off:off+N,2:3]
-    for _ in range(5):
-        for l in (.5,-.4):z=z+l*(W@z-z)
+    for _ in range(3):
+        for l in (.5,-.47):z=z+l*(W@z-z)
     u=UV[off:off+N];c=(abs(u[:,0]-.5)<.15);M=np.c_[u,np.ones(N)];K=np.linalg.lstsq(M[c],p[c,:2],rcond=None)[0]
     mv=np.hypot(*(p[:,:2]-M@K).T)>.012
     LA.append(dict(f=f,W=W,P=np.c_[p[:,:2]+xy,z],mv=mv,nb=nb,uv=u,g=gi))
@@ -31,6 +31,14 @@ over(b['P'],s,b['P'][body],b['W'],.010) if False else None
 # kendi govdesinin ustundeki kol: dikis bolgesi haric
 far=s&(np.hypot(*(b['P'][:,:2]-b['P'][body][cKDTree(b['uv'][body]).query(b['uv'])[1]][:,:2]).T)>.05)
 over(b['P'],far,b['P'][body],b['W'],.009)
+import cv2
+H=[[(350,245),(420,235),(500,232),(580,235),(650,245),(645,290),(560,360),(500,395),(470,390),(400,330),(355,285)],
+   [(350,275),(430,255),(500,250),(580,255),(650,280),(640,310),(560,420),(520,445),(480,445),(430,400),(370,320)]]
+for L,h in zip(LA,H):
+    px=np.c_[L['uv'][:,0]*1000,(1-L['uv'][:,1])*1400];c=np.array(h,np.float32)
+    s=np.array([cv2.pointPolygonTest(c,(float(x),float(y)),True) for x,y in px]);v=np.clip((470-px[:,1])/120,0,1)
+    z=L['P'][:,2];rim=.055*np.exp(-(np.minimum(s,0)/42)**2)*v
+    t=np.clip(s/38,0,1);t=t*t*(3-2*t);L['P'][:,2]=z+rim*(1-t)-t*.004
 V=[];FF=[];U=[];MM=[];o=0
 for L in LA:
     P=L['P'];nb=L['nb'];N=len(P);e=P[:nb].copy();t=np.roll(e,-2,0)[:,:2]-np.roll(e,2,0)[:,:2];t/=np.hypot(*t.T)[:,None]+1e-9
