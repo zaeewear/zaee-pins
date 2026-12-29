@@ -79,7 +79,7 @@ def kuyruk():
     k=np.r_[bez([(2090,1560),(1500,1730),(900,1850),(330,1930)],200),bez([(330,1930),(400,2000),(500,2050),(620,2085)],80),bez([(620,2085),(1150,2030),(1700,1890),(2150,1700)],200),bez([(2150,1700),(2160,1640),(2140,1580),(2090,1560)],60)]
     a=np.zeros((H,W),'u1');cv2.fillPoly(a,[np.round(k*16).astype(np.int32)],255,cv2.LINE_AA,4);kq=a/255.;kq=kq.astype('f4')
     t=grow(m,8);al=np.maximum(t,kq);cream,mavi,kir=hx('#EFE6CF'),hx('#1F4FA8'),hx('#D2342B');C=np.zeros((H,W,3),'f4');dis=grow(al,46);C=over(C,cream,dis);C=over(C,mavi,grow(al,28));C=over(C,cream,t*1.);C=over(C,mavi,grow(kq,-6)*(1-grow(m,30)));C=over(C,mavi,grow(m,30)*(1-0*t));C=over(C,cream,t);C=over(C,kir,grow(m,-7));
-    g=text('ANKARA STREETWEAR','krona-one',400,.10);yz=put(g,1275,1893,1120,None,-12.5);C=over(C,cream,yz)
+    g=text('STUDIO','krona-one',400,.42);yz=put(g,1290,1888,1050,None,-12.5);C=over(C,cream,yz)
     k_,l=crackp(61,.55);f=worn(62,-.05,2.2,9);return over(black(63,'#0B0B0D',.12),C*l[...,None]*(1+.06*noise(150,8,2))[...,None]*.95,dis*k_*f)
 # 41 doksanlar airbrush
 def airbrush():
@@ -141,7 +141,7 @@ def yaris():
     L*=aa(-(d+40))*(X+(Y-1500)*.42<545);C=np.zeros((H,W,3),'f4');yel,org,red,wh=hx('#FFD21F'),hx('#FF6A13'),hx('#D90F1E'),hx('#F4EFE4')
     C=over(C,org,np.maximum(L,0));C=over(C,wh,al);C=over(C,hx('#0D0D10'),grow(m,28));C=over(C,red,grow(m,15));C=over(C,hx('#0D0D10'),grow(m,3))
     fi=I3(np.clip(y,-1,1),[-1,-.05,-.04,1],['#FFD21F','#FF8A17','#D90F1E','#8E0713']);C=over(C,fi,grow(m,-3));C=over(C,wh,grow(m,-3)*aa(4-np.abs(Y-1487)))
-    st=((X+(Y-1500)*.42)/1.)%1;tot=np.maximum(al,L);a2=put(text('ANKARA','krona-one',500,.34),1300,1985,1180,None);a2=warp(a2,X+(Y-1500)*.42-120,Y);C=over(C,wh,a2);tot=np.maximum(tot,a2)
+    st=((X+(Y-1500)*.42)/1.)%1;tot=np.maximum(al,L);a2=put(text('RACING','krona-one',500,.24),1300,1985,1260,None);a2=warp(a2,X+(Y-1500)*.42-120,Y);C=over(C,wh,a2);tot=np.maximum(tot,a2)
     k_,l=crackp(121,.45);f=worn(122,.02,1.,10);return over(black(123,'#0A0A0B',.12),C*l[...,None],tot*k_*f)
 # 47 akan asit yeşili
 def asit():
