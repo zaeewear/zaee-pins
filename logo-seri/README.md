@@ -106,3 +106,4 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - g.py `noir` (59) sönük kaldı, stoğa alınmadı.
 - 29 Aralık 12:19: Pinterest hesap genelinde hız sınırına takıldı (rate_limited). 42 RACING (pin 160dd2ea-429f-46dd-bb18-dc361630053a) ve 58 RIOT (pin c5475eee-1b49-442c-819b-8a048a978a43) "deferred"; PinBridge kendisi yeniden dener, elle yeniden gönderme. Hesapta (diğer sohbetler dahil) deferred/rate_limited pin varken stoktan yeni logo atma. 10 dakikalık toplu dizme yapma, en az 1 saat ara.
 - 29 Aralık 17:44: kullanıcı "devam et durma" dedi. Üstteki bekletme kuralı kalktı: hesapta kuyruk olsa da saatte 1 logo gönder. Yalnız kendi bekleyen logon 3 olduysa o saat ekleme. Bekleyenler `planli.csv`de (pin: ile yazılan doğrudan pindir); çıkınca `kayit.csv`ye geçir.
+- h.py `system` (64) küçük boyda karanlık kaldı, stoğa alınmadı; parlatılırsa yeniden bakılır. Sıradaki boş no 67.
