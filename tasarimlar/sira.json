@@ -485,14 +485,14 @@
   "link_url": "https://zaeegiyim.com.tr/vnm-nakisli-premium-oversize-cropped-zipper",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/412-2-vnm-nakisli-premium-oversize-cropped-zipper-gri.jpg",
   "idempotency_key": "zaee-t5-412-2",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T08:30+03:00"
  },
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Basic Ayarlanabilir Paça Baggy Eşofman Altı – Krem | ZAEE",
-  "description": "Basic Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Krem. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Basic Baggy Eşofman Altı, Krem | ZAEE",
+  "description": "Üzerinde nakış da baskı da yok. Krem rengi, geniş kesimi ve paçadaki ayar ipiyle tamamen sade bir eşofman.\n\n#baggyeşofman #kremeşofman #basic #zaee",
   "alt_text": "Basic Ayarlanabilir Paça Baggy Eşofman Altı – Krem",
   "link_url": "https://zaeegiyim.com.tr/basic-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/047-6-basic-ayarlanabilir-paca-baggy-esofman-alti-krem.jpg",
@@ -732,7 +732,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/421-1-zaee-fc-nakisli-ayarlanabilir-paca-baggy-esofman-a-siyah.jpg",
   "idempotency_key": "zaee-t5-421-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T01:45+03:00"
  },
  {
@@ -777,7 +777,7 @@
   "link_url": "https://zaeegiyim.com.tr/dragon-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/023-1-dragon-nakisli-ayarlanabilir-paca-premium-bag-siyah.jpg",
   "idempotency_key": "zaee-t4-023-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T09:33+03:00"
  },
  {
@@ -834,7 +834,7 @@
   "link_url": "https://zaeegiyim.com.tr/wolf-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/024-1-wolf-baggy-esofman-alti-siyah.jpg",
   "idempotency_key": "zaee-t4-024-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T07:30+03:00"
  },
  {
@@ -967,7 +967,7 @@
   "link_url": "https://zaeegiyim.com.tr/creation-premium-baggy-ayarlanabilir-paca-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/028-1-creation-premium-baggy-ayarlanabilir-paca-eso-siyah.jpg",
   "idempotency_key": "zaee-t4-028-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T12:35+03:00"
  },
  {
@@ -1117,8 +1117,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762254046103",
-  "title": "Panther Baskılı Oversize Uzun Kollu Tişört – Beyaz | ZAEE",
-  "description": "Panther Baskılı Oversize Uzun Kollu Tişört. Renk: Beyaz. Ön sipariş ürünüdür. Sipariş için linke dokun. #zaee #streetwear #tişört #oversizetişört #kombin",
+  "title": "Panther Baskılı Uzun Kollu Tişört, Beyaz | ZAEE",
+  "description": "Koşan benekli kedi göğsün ortasında siyah çizgilerle duruyor, altında kavisli ZAEESTUDIO yazısı ve beş yıldız var. Beyaz, uzun kollu, oversize. Ön siparişle hazırlanıyor.\n\n#uzunkollutişört #baskılıtişört #oversize #zaeestudio",
   "alt_text": "Panther Baskılı Oversize Uzun Kollu Tişört – Beyaz",
   "link_url": "https://zaeegiyim.com.tr/on-siparis-panther-baskili-oversize-uzun-kollu-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/302-1-panther-baskili-oversize-uzun-kollu-tisort-beyaz.jpg",
@@ -1173,8 +1173,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253757338",
-  "title": "ZAEE Basic Premium Oversize Cropped Zipper – Gri | ZAEE",
-  "description": "ZAEE Basic Premium Oversize Cropped Zipper. Renk: Gri. Sipariş için linke dokun. #zaee #streetwear #hoodie #ziphoodie #kombin",
+  "title": "Basic Cropped Zip Hoodie, Gri | ZAEE",
+  "description": "Logosuz, açık gri ve kısa kesim. Çift yönlü metal fermuar alttan da açılıyor, kollar bilekte toplanıyor.\n\n#croppedhoodie #ziphoodie #basic #zaee",
   "alt_text": "ZAEE Basic Premium Oversize Cropped Zipper – Gri",
   "link_url": "https://zaeegiyim.com.tr/zaee-basic-premium-oversize-cropped-zipper",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/045-2-zaee-basic-premium-oversize-cropped-zipper-gri.jpg",
@@ -1212,7 +1212,7 @@
   "link_url": "https://zaeegiyim.com.tr/dugmeli-uzun-kollu-premium-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/335-1-dugmeli-uzun-kollu-premium-tisort-siyah.jpg",
   "idempotency_key": "zaee-t5-335-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T10:50+03:00"
  },
  {
@@ -1450,8 +1450,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Eye of Horus Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri | ZAEE",
-  "description": "Eye of Horus Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı. Renk: Gri. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Eye of Horus Nakışlı Baggy Eşofman, Gri | ZAEE",
+  "description": "Horus’un gözü, gri kumaşın üzerinde yine gri tonlarda işlenmiş; yakından bakınca ortaya çıkan bir nakış. Geniş kalıp, ayarlanabilir paça.\n\n#eyeofhorus #baggyeşofman #grieşofman #zaee",
   "alt_text": "Eye of Horus Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri",
   "link_url": "https://zaeegiyim.com.tr/eye-of-horus-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/034-1-eye-of-horus-nakisli-ayarlanabilir-paca-premi-gri.jpg",
@@ -1494,8 +1494,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Flame Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri | ZAEE",
-  "description": "Flame Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı. Renk: Gri. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Flame Nakışlı Baggy Eşofman Altı, Gri | ZAEE",
+  "description": "Tek bir alev, açık gri iplikle gri melanj kumaşa işlenmiş. Ton farkı az olduğu için sakin duruyor.\n\n#baggyeşofman #nakışlıeşofman #grieşofman #zaee",
   "alt_text": "Flame Nakışlı Ayarlanabilir Paça Premium Baggy Eşofman Altı – Gri",
   "link_url": "https://zaeegiyim.com.tr/flame-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/038-1-flame-nakisli-ayarlanabilir-paca-premium-bagg-gri.jpg",
@@ -1538,8 +1538,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Dino Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Lacivert | ZAEE",
-  "description": "Dino Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Lacivert. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Dino Nakışlı Baggy Eşofman Altı, Lacivert | ZAEE",
+  "description": "İnternet kesilince çıkan o piksel dinozor, iki kaktüsüyle birlikte lacivert eşofmana işlendi. Bel bağcıklı, paça ayarlanabilir.\n\n#dino #pikselart #baggyeşofman #zaee",
   "alt_text": "Dino Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Lacivert",
   "link_url": "https://zaeegiyim.com.tr/dino-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/041-3-dino-nakisli-ayarlanabilir-paca-baggy-esofman-lacivert.jpg",
@@ -1560,8 +1560,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762254046103",
-  "title": "Sneak Taşlı Premium Oversize Tişört – Beyaz | ZAEE",
-  "description": "Sneak Taşlı Premium Oversize Tişört. Renk: Beyaz. Sipariş için linke dokun. #zaee #streetwear #tişört #oversizetişört #kombin",
+  "title": "Sneak Taşlı Oversize Tişört, Beyaz | ZAEE",
+  "description": "Gotik harflerle yazılmış Sneak yazısının içinden bir yılan geçiyor. Tasarımın tamamı gümüş tonlu taşlarla işli, zemin düz beyaz.\n\n#taşlıtişört #oversizetişört #gotik #zaee",
   "alt_text": "Sneak Taşlı Premium Oversize Tişört – Beyaz",
   "link_url": "https://zaeegiyim.com.tr/sneak-tasli-premium-oversize-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/081-2-sneak-tasli-premium-oversize-tisort-beyaz.jpg",
@@ -1582,8 +1582,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Dumbbell Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Bordo | ZAEE",
-  "description": "Dumbbell Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Bordo. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Dumbbell Nakışlı Baggy Eşofman Altı, Bordo | ZAEE",
+  "description": "Bordo kumaşta küçük, beyaz bir dambıl nakışı. Üç iplik şardonsuz kumaş, geniş kesim ve ayarlanabilir paça; antrenmana da sokağa da gider.\n\n#baggyeşofman #dumbbell #bordoeşofman #zaee",
   "alt_text": "Dumbbell Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Bordo",
   "link_url": "https://zaeegiyim.com.tr/dumbbell-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/095-3-dumbbell-nakisli-ayarlanabilir-paca-baggy-eso-bordo.jpg",
@@ -1626,8 +1626,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253762109",
-  "title": "Ghost Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Lacivert | ZAEE",
-  "description": "Ghost Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı. Renk: Lacivert. Sipariş için linke dokun. #zaee #streetwear #eşofman #baggyeşofman #kombin",
+  "title": "Ghost Nakışlı Baggy Eşofman Altı, Lacivert | ZAEE",
+  "description": "Lacivert eşofmanın önünde gerinen beyaz bir kedi nakışı var. Üç iplik şardonsuz kumaş, ayarlanabilir paça.\n\n#baggyeşofman #kedinakışı #lacivert #zaee",
   "alt_text": "Ghost Nakışlı Ayarlanabilir Paça Baggy Eşofman Altı – Lacivert",
   "link_url": "https://zaeegiyim.com.tr/ghost-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/059-2-ghost-nakisli-ayarlanabilir-paca-baggy-esofma-lacivert.jpg",
@@ -1825,8 +1825,8 @@
  {
   "account_id": "9009be79-ad9f-43f2-975a-e09d59cd17d5",
   "board_id": "984247762253782496",
-  "title": "Aura Eye Gold Bracelet | ZAEE",
-  "description": "Aura Eye Gold Bracelet. Sipariş için linke dokun. #zaee #streetwear #aksesuar #bileklik #kombin",
+  "title": "Aura Eye Taşlı Gold Bileklik | ZAEE",
+  "description": "İnce sıra taşların ortasında, göz formunda mavi taşlı bir parça. Gold tonlu zincir, katlanır kilit.\n\n#goldbileklik #taşlıbileklik #aksesuar #zaee",
   "alt_text": "Aura Eye Gold Bracelet",
   "link_url": "https://zaeegiyim.com.tr/aura-eye-gold-bracelet",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/314-1-aura-eye-gold-bracelet.jpg",
@@ -3506,7 +3506,7 @@
   "link_url": "https://zaeegiyim.com.tr/desenli-oversize-triko-kazak",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/444-1-desenli-oversize-triko-kazak-siyah.jpg",
   "idempotency_key": "zaee-t5-444-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2026-12-29T00:45+03:00"
  },
  {
