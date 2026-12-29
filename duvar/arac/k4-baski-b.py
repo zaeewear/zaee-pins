@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,'.')
 from kagit import *
 q=np.load('v4/k4.npz');c=q['c'];M=q['M'];h,w=M.shape;M[:,:int(w*.05)]=0
 mn=cv2.GaussianBlur(c,(0,0),1.2).min(2).astype('f4');A=np.clip((186-mn)/36,0,1);g=cv2.dilate(M,np.ones((25,25),np.uint8));g[:int(h*.05)]=0;g[int(h*.99):]=0;A*=g
-A[int(h*.84):]=np.clip((165-mn[int(h*.84):])/80,0,1)*g[int(h*.84):]
+cb=cv2.GaussianBlur(c,(0,0),1.2).astype('f4');pem=np.clip((cb[...,0]-cb[...,1]-22)/30,0,1);yb=int(h*.84);A[yb:]=np.maximum(np.clip((165-mn[yb:])/80,0,1),pem[yb:])*g[yb:]
 # --- tişört kumaşı: ince örgü, etek dikişi ; 9000 px/m
 PM=8200;W,H=int(.50*PM),int(.66*PM);r=np.random.default_rng(4)
 yy,xx=np.mgrid[:H,:W].astype('f4');rib=np.sin(xx*2*np.pi/7.5+np.sin(yy*2*np.pi/8)*.9);C=np.full((H,W),.905,'f4')+rib*.012+cv2.GaussianBlur(r.normal(0,1,(H,W)).astype('f4'),(0,0),sigmaX=1,sigmaY=5)*.05;hg=128+rib*20
