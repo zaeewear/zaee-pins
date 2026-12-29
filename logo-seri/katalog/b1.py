@@ -145,7 +145,7 @@ def sdfp(p):d=sdf(p);return np.sqrt(np.clip(d/12,0,1))*9
 @L(18,'ZAEECORD','Fitil yönü değişimi','Hardal kadife','Ne nakış ne baskı var. Harfler aynı kadifeden ters yönde kesildi, onları ayıran tek şey fitilin yönü ve ışığı tutuşu.','Kadife overshirt, şapka')
 def f18():
     m=tx('ZAEE','gasoekone',130,300,1470,1700,0,False) if 0 else np.maximum(tx('ZA','gasoekone',150,330,1450,980,.02,False),tx('EE','gasoekone',150,1030,1450,1680,.02,False));p=26.;a=((X+2*noise(300,1,2))/p)%1;b=((Y+2*noise(300,2,2))/p)%1;d=sdf(m);H=np.where(d>0,np.sin(np.pi*b),np.sin(np.pi*a))**.55*10-7*np.exp(-(d/6)**2);H=H+np.clip(d/8,0,1)*5;l,_=light(gf(H,.9));fz=1+.09*noise(4,3,2);C=np.where((d>0)[...,None],hx('#D9992E'),hx('#C98A26'));im=np.clip(C*((.20+.95*l)*fz*(1-.45*np.exp(-(d/5)**2)))[...,None],0,1);return run_(im,m,15,'#7A4A12',18,9,4)
-@L(19,'ZAEEMOON','Hatıra ceketi nakışı','Gece mavisi dimi','Dalga sırtları tek tek saten sarıldı, köpükler zincir işiyle bitti. Ay, Z harfinin üstünde duruyor ama onu aydınlatan aslında dikişin yönü.','Sukajan kesim ceket sırtı')
+@L(19,'ZAEEMOON','Hatıra ceketi nakışı','Gece mavisi dimi','Dalga sırtları tek tek saten sarıldı, üç mavi sırayla döndü. Ay harflerin arkasından doğuyor, onu aydınlatan aslında dikişin yönü.','Sukajan kesim ceket sırtı')
 def f19():
     im=ground('twill','#1B2A5C',19);t,a=satin3(disk(800,640,400),'#F3D58B',20,4.6,60,10,1,.4);im=lay(im,t,a,.7,8)
     cl=np.zeros((M,N),'u1')
