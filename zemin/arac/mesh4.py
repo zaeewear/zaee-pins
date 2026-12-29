@@ -10,14 +10,20 @@ def build(n,sp):
     lab=im.astype(int); sat=lab.max(2)-lab.min(2)
     m=((lab.min(2)<226)|(sat>40)).astype(np.uint8)
     # golgeyi at: notr gri-beyaz piksel (yalniz bordo icin)
+    if n[0]=='p': m=(lab.max(2)<222).astype(np.uint8)
+    if n=='p23': m=((sat>28)|(lab.max(2)<120)).astype(np.uint8)
     if n=='u84': m=((sat>28)|(lab.max(2)<120)).astype(np.uint8)
+    if n[0]=='p':
+        c,_=cv2.findContours(m,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+        w=m.copy();ff=np.zeros((w.shape[0]+2,w.shape[1]+2),np.uint8);cv2.floodFill(w,ff,(0,0),2);w[:, :]=np.where((w==0)&(np.arange(w.shape[0])[:,None]<1100*S),1,m);m=w
+        m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(81,81)))
     m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8))
     if n=='u84': cv2.fillPoly(m,[np.int32(np.array([(470,1040),(535,1040),(535,1099),(470,1099)])*S)],1)
     k,l,st,_=cv2.connectedComponentsWithStats(m); m=(l==1+st[1:,4].argmax()).astype(np.uint8)
     c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); m[:]=0; cv2.drawContours(m,c,-1,1,-1)
-    m=cv2.erode(m,np.ones((3,3),np.uint8),iterations=6)
-    cl=np.array(CUT[n],float)
-    for P in (cl,np.c_[1001-cl[:,0],cl[:,1]]): cv2.polylines(m,[np.int32(P*S)],False,0,12)
+    m=cv2.erode(m,np.ones((3,3),np.uint8),iterations=15 if n[0]=='p' else 6)
+    cl=np.array(CUT.get(n,[(500,1300),(500,1390)]),float)
+    for P in () if n[0]=='p' else (cl,np.c_[1001-cl[:,0],cl[:,1]]): cv2.polylines(m,[np.int32(P*S)],False,0,12)
     k,l,st,_=cv2.connectedComponentsWithStats(m); m=(l==1+st[1:,4].argmax()).astype(np.uint8)
     cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     c=cs[0][:,0,:]/S; L=np.r_[0,np.cumsum(np.hypot(*np.diff(c,axis=0).T))]
@@ -43,7 +49,7 @@ def sleeve(V,cl,side,shoulder,cuff,bends):
     if side=='R': X[:,0]=1001-X[:,0]
     A=np.array(shoulder,float);C=np.array(cuff,float);u=(C-A);Ln=np.hypot(*u);u/=Ln;nrm=np.array([-u[1],u[0]])
     r=X-A;t=r@u/Ln;w=r@nrm
-    xs=np.interp(X[:,1],np.r_[380,cl[:,1]],np.r_[300,cl[:,0]]); mk=(X[:,0]<xs+1)&(t>0)
+    xs=(np.interp(X[:,1],np.r_[380,cl[:,1]],np.r_[300,cl[:,0]]) if len(cl)>2 else 500.); mk=(X[:,0]<xs+1)&(t>0)
     tt=np.linspace(0,1.25,500);ang=np.zeros(500)
     for t0,t1,a in bends:
         q=np.clip((tt-t0)/(t1-t0),0,1);ang+=np.radians(a)*q*q*(3-2*q)
@@ -54,3 +60,7 @@ def sleeve(V,cl,side,shoulder,cuff,bends):
     X[mk]=p+nn*w[mk][:,None]
     if side=='R': X[:,0]=1001-X[:,0]
     return X,np.where(mk,t.clip(0,1),0)
+
+def leg(V,side,hip,ank,bends):
+    c=np.array([(500,0),(500,1400)],float)
+    return sleeve(V,c,side,hip,ank,bends)

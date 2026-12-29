@@ -1,18 +1,19 @@
 import bpy,numpy as np,sys,math
 import os;CWD=os.getcwd()
+from poz import POZ;Z=POZ[sys.argv[5]];cx,cy,cw,ch=Z['cam']
 inp,W,sam,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 d=np.load(inp);bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;D=bpy.data
 me=D.meshes.new('k');me.from_pydata(d['co'].tolist(),[],d['F'].tolist());o=D.objects.new('k',me);sc.collection.objects.link(o)
 uv=me.uv_layers.new();uv.data.foreach_set('uv',d['UV'][d['F'].ravel()].ravel());me.polygons.foreach_set('material_index',d['M'].astype(int));me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
 def mat(name):
     m=D.materials.new(name);m.use_nodes=True;n=m.node_tree;return n,n.nodes['Principled BSDF'] if 'Principled BSDF' in n.nodes else n.nodes.new('ShaderNodeBsdfPrincipled'),m
-for g in ('u22','u84'):
+for g in [q[0] for q in Z['G']]:
     n,b,m=mat(g);t=n.nodes.new('ShaderNodeTexImage');t.image=D.images.load(f'{CWD}/img/{g}.png');t.interpolation='Cubic'
     n.links.new(t.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.95;b.inputs['Specular IOR Level'].default_value=.12
     no=n.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=900;bu=n.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.25;bu.inputs['Distance'].default_value=.0006
     tc=n.nodes.new('ShaderNodeTexCoord');n.links.new(tc.outputs['UV'],no.inputs[0]);n.links.new(no.outputs[0],bu.inputs['Height']);n.links.new(bu.outputs[0],b.inputs['Normal'])
     wn=n.nodes.new('ShaderNodeTexNoise');wn.inputs['Scale'].default_value=5.5;wn.inputs['Detail'].default_value=2.5;wn.inputs['Distortion'].default_value=1.6
-    mpp=n.nodes.new('ShaderNodeMapping');mpp.inputs['Scale'].default_value=(1.5,.75,1);mpp.inputs['Rotation'].default_value=(0,0,.5 if g=='u22' else -.4);n.links.new(tc.outputs['UV'],mpp.inputs[0]);n.links.new(mpp.outputs[0],wn.inputs[0])
+    mpp=n.nodes.new('ShaderNodeMapping');mpp.inputs['Scale'].default_value=(1.5,.75,1);mpp.inputs['Rotation'].default_value=(0,0,.5 if g in('u22','p42') else -.4);n.links.new(tc.outputs['UV'],mpp.inputs[0]);n.links.new(mpp.outputs[0],wn.inputs[0])
     b2=n.nodes.new('ShaderNodeBump');b2.inputs['Strength'].default_value=.12;b2.inputs['Distance'].default_value=.022;n.links.new(wn.outputs[0],b2.inputs['Height']);n.links.new(b2.outputs[0],bu.inputs['Normal'])
     o.data.materials.append(m)
 import bmesh;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);
@@ -32,9 +33,12 @@ w=D.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes.get('Backgr
 def area(loc,size,e,col):
     l=D.lights.new('a','AREA');l.energy=e;l.size=size;l.color=col;q=D.objects.new('a',l);sc.collection.objects.link(q);q.location=loc
     import mathutils;q.rotation_euler=(mathutils.Vector((0,0,0))-mathutils.Vector(loc)).to_track_quat('-Z','Y').to_euler()
-area((-2.4,1.5,1.45),0.55,150,(1,.985,.96))
-cam=D.cameras.new('c');cam.lens=float(os.environ.get("LENS",52));cam.sensor_width=36;q=D.objects.new('c',cam);sc.collection.objects.link(q);q.location=(.03,-.16,2.15);q.rotation_euler=(math.radians(4),0,math.radians(1.5));sc.camera=q
+area((-2.4,1.5,1.45),0.55,136,(1,.985,.96))
+cam=D.cameras.new('c');cam.lens=36*2.3/cw;cam.sensor_width=36;q=D.objects.new('c',cam);sc.collection.objects.link(q);q.location=(cx,cy-.12,2.3);q.rotation_euler=(math.radians(3),0,math.radians(1));sc.camera=q
 cam.sensor_fit='HORIZONTAL'
 sc.render.engine='CYCLES';sc.cycles.samples=sam;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5
 sc.render.resolution_x=W;sc.render.resolution_y=W*5//4;sc.view_settings.view_transform='Standard';sc.render.image_settings.file_format='PNG';sc.render.filepath=f'{CWD}/{out}'
+from bpy_extras.object_utils import world_to_camera_view as wc
+import mathutils;bpy.context.view_layer.update()
+open(out+'.txt','w').write(' '.join('%d,%d'%(v.x*W,(1-v.y)*W*1.25) for v in (wc(sc,q,mathutils.Vector(p)) for p in d['kose'])))
 bpy.ops.render.render(write_still=True)

@@ -1,11 +1,16 @@
-# Zemin serisi (beton üstüne serilmiş ürün)
+# Zemin serisi (insan gibi duran ürünler)
 
-Mankensiz düz ürün görseli kumaş gibi simüle edilir (Blender cloth), kollar gerçekten katlanır, gerçek beton taramasının üstünde çekilir. İlk örnek: `zemin-01.jpg` (Kışlık Kumaş Oversize Basic Zip Hoodie bordo, Basic Oversize Hoodie gümüş gri). Kullanıcı onayı bekleniyor, paylaşılmadı.
+Kullanıcı isteği: beton zemine serilmiş ürünler gerçek insan hareketi yapsın (sarılma, el ele tutuşma), kadrajı doldursun, kendi çekmiş gibi gerçek dursun. Mankensiz düz ürün görseli Blender'da kumaş gibi simüle edilir, gerçek beton taramasının üstünde çekilir.
 
-Kullanıcı ilk sürümü (`zemin-01.jpg`) beğenmedi. Geçerli sürüm `zemin-01-v2.jpg`: kırışıklık simülasyondan (kalıp pozdan %5 büyük), kapüşon ağzı açık (`smooth.py` içindeki `H`), sert pencere ışığı, `LENS=58`. Onay bekleniyor.
+- `sarilma-02.jpg`: Basic Oversize Hoodie gümüş gri, Kışlık Kumaş Oversize Basic Zip Hoodie bordo'ya arkadan sarılıyor.
+- `elele-03.jpg`: aynı hoodie'ler, Basic Baggy Eşofman Altı gri ve 777 Premium Baggy Eşofman Altı bordo ile el ele.
+- `zemin-01.jpg`, `zemin-01-v2.jpg`: ilk denemeler, kullanıcı beğenmedi (küçük, hareketsiz).
+
+Durum: onay bekleniyor, paylaşılmadı.
 
 Çalışma klasöründe (`pip install bpy opencv-python-headless scipy pillow`):
-- `img/<ad>.png`: ürün, cdn `/3840/x.webp` adresinden. `ph/`: dl.polyhaven.org `concrete_floor_worn_001` 4k `diff`, `nor_gl`, `rough`.
-- `sim.py 12 48 $PWD/s.npz` (kumaş, ~70 sn), `smooth.py s.npz t.npz` (kenar, iç içe geçme), `ren.py t.npz 2160 24 son.png` (~110 sn; deneme 1200 12), `rotus.py` (yalnız elle verilen köşe noktaları; otomatik rötuş fermuarı bozuyor).
-- Yeni ürün: `mesh.py` içinde `CUT` (kol ile gövde arasındaki çizgi), `sim.py` içinde `G` (konum, açı, kol kıvrımı) ve `sh` (omuz, manşet); koordinatlar 1000x1400 görsele göre. `smooth.py` iki ürüne göre yazıldı.
-- Kırışıklıklar sahnede eklenir; ürün rengi site fotoğrafıyla karşılaştırılmalı.
+- `img/<ad>.png`: cdn `/3840/x.webp` (u22, u84 hoodie; p23, p42 eşofman). `ph/`: dl.polyhaven.org `concrete_floor_worn_001` 4k `diff`, `nor_gl`, `rough`.
+- `poz.py`: pozlar (konum, açı, kol ve bacak bükümü, hangi kol üstten geçer, kadraj). Yeni poz buraya.
+- `simp.py <poz> 14 42 $PWD/s.npz`, `smooth4.py s.npz t.npz <poz>`, `ren4.py t.npz 2160 18 son.png <poz>` (deneme 900 8).
+- Yeni hoodie: `mesh4.py` `CUT` (kol ile gövde arası çizgi), `poz.py` `SH` (omuz, manşet), `smooth4.py` `HH` (kapüşon ağzı); koordinatlar 1000x1400 görsele göre.
+- Kırışıklık ve kapüşon derinliği sahnede oluşur; ürün rengi site fotoğrafıyla karşılaştırılmalı. Otomatik rötuş kullanma, fermuarı ve kenarları bozuyor.

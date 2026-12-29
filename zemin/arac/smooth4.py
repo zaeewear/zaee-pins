@@ -18,23 +18,30 @@ for gi,(off,nb,N) in enumerate(d['nb']):
     mv=np.hypot(*(p[:,:2]-M@K).T)>.012
     LA.append(dict(f=f,W=W,P=np.c_[p[:,:2]+xy,z],mv=mv,nb=nb,uv=u,g=gi))
 def over(up,sel,P2,W,gap):
-    P=up;t=cKDTree(P2[:,:2]);dd,ii=t.query(P[sel,:2],k=4);ok=dd[:,0]<.012
+    P=up
+    if not len(P2) or not sel.any(): return
+    t=cKDTree(P2[:,:2]);dd,ii=t.query(P[sel,:2],k=4);ok=dd[:,0]<.012
     need=np.zeros(len(P));need[np.where(sel)[0]]=np.where(ok,np.maximum(0,P2[ii,2].max(1)+gap-P[sel,2]),0)
     r=need.copy()
     for _ in range(25): r=np.maximum(need,W@r)*.999
     for _ in range(4): r=.5*r+.5*(W@r)
     P[:,2]+=r;print('kaldirma',(need>0).sum(),need.max())
-a,b=LA
-over(b['P'],np.ones(len(b['P']),bool),a['P'],b['W'],.009)
-s=b['mv'];body=~s
-over(b['P'],s,b['P'][body],b['W'],.010) if False else None
-# kendi govdesinin ustundeki kol: dikis bolgesi haric
-far=s&(np.hypot(*(b['P'][:,:2]-b['P'][body][cKDTree(b['uv'][body]).query(b['uv'])[1]][:,:2]).T)>.05)
-over(b['P'],far,b['P'][body],b['W'],.009)
+from poz import POZ
+G=POZ[sys.argv[3]]['G'];ust=[d['ust'][o:o+N] for o,nb,N in d['nb']]
+# katman sirasi: once alttan uste govdeler, sonra ustten gecen kollar
+for j in range(1,len(LA)):
+    for i in range(j):
+        A,B=LA[i],LA[j]
+        over(B['P'],np.ones(len(B['P']),bool),A['P'][~ust[i]],B['W'],.009)
+for i in range(len(LA)):
+    for j in range(len(LA)):
+        if i!=j and i<j and ust[i].any(): over(LA[i]['P'],ust[i],LA[j]['P'][~ust[j]],LA[i]['W'],.010)
 import cv2
-H=[[(350,245),(420,235),(500,232),(580,235),(650,245),(645,290),(560,360),(500,395),(470,390),(400,330),(355,285)],
-   [(350,275),(430,255),(500,250),(580,255),(650,280),(640,310),(560,420),(520,445),(480,445),(430,400),(370,320)]]
-for L,h in zip(LA,H):
+HH={'u22':[(350,245),(420,235),(500,232),(580,235),(650,245),(645,290),(560,360),(500,395),(470,390),(400,330),(355,285)],
+   'u84':[(350,275),(430,255),(500,250),(580,255),(650,280),(640,310),(560,420),(520,445),(480,445),(430,400),(370,320)]}
+for L,gg in zip(LA,G):
+    if gg[0] not in HH: continue
+    h=HH[gg[0]]
     px=np.c_[L['uv'][:,0]*1000,(1-L['uv'][:,1])*1400];c=np.array(h,np.float32)
     s=np.array([cv2.pointPolygonTest(c,(float(x),float(y)),True) for x,y in px]);v=np.clip((470-px[:,1])/120,0,1)
     z=L['P'][:,2];rim=.055*np.exp(-(np.minimum(s,0)/42)**2)*v
@@ -47,13 +54,23 @@ for L in LA:
     P=P.copy();P[:nb,2]-=.0035
     r1=e.copy();r1[:,:2]+=n*.0008;r1[:,2]-=.008;r2=e.copy();r2[:,:2]+=n*.006;r2[:,2]-=.012
     v=np.r_[P,r1,r2];v[:,2]=np.maximum(v[:,2],.0005);i=np.arange(nb);j=(i+1)%nb
-    f0=L['f'];E=np.sort(np.r_[f0[:,:2],f0[:,1:],f0[:,[2,0]]],1);E,c=np.unique(E,axis=0,return_counts=True);E=E[(c==1)&(E<nb).all(1)]
-    ex=[]
-    for x,y in E:
-        for x0,k in ((x,(y-x)%nb),(y,(x-y)%nb)):
-            if 2<=k<=6: ex+=[(x0,(x0+m)%nb,(x0+m+1)%nb) for m in range(1,k)]
-    print('kapatilan',len(ex));fl=[f0]+([np.array(ex)] if ex else [])
+    f0=L['f'];E=np.sort(np.r_[f0[:,:2],f0[:,1:],f0[:,[2,0]]],1);E,c=np.unique(E,axis=0,return_counts=True)
+    D={tuple(map(int,x)) for x in E[c==1]}^{tuple(sorted((int(x),(int(x)+1)%nb))) for x in range(nb)}
+    ad={}
+    for x,y in D: ad.setdefault(x,set()).add(y);ad.setdefault(y,set()).add(x)
+    ex=[];KP=globals().setdefault('KP',[]);buyuk=0
+    while any(ad.values()):
+        x=next(q for q in ad if ad[q]);yol=[x];cur=x
+        while ad[cur]:
+            y=ad[cur].pop();ad[y].discard(cur)
+            if y in yol:
+                w=yol[yol.index(y):];yol=yol[:yol.index(y)+1];cur=y
+                if 3<=len(w)<=12: ex+=[(w[0],w[m],w[m+1]) for m in range(1,len(w)-1)]
+                else: buyuk+=1
+            else: yol.append(y);cur=y
+    print('kapatilan',len(ex),'buyuk',buyuk);KP.append(P[0]);fl=[f0]+([np.array(ex)] if ex else [])
     for A,Bb in ((0,N),(N,N+nb)): fl+=[np.c_[A+i,Bb+i,Bb+j],np.c_[A+i,Bb+j,A+j]]
     f=np.concatenate(fl)
     V.append(v);FF.append(f+o);U.append(np.r_[L['uv'],L['uv'][:nb],L['uv'][:nb]]);MM+=[L['g']]*len(f);o+=len(v)
-np.savez(sys.argv[2],co=np.concatenate(V),F=np.concatenate(FF),UV=np.concatenate(U),M=np.array(MM))
+for v in V: v[:,2]+=.006
+np.savez(sys.argv[2],co=np.concatenate(V),F=np.concatenate(FF),UV=np.concatenate(U),M=np.array(MM),kose=np.array(KP))
