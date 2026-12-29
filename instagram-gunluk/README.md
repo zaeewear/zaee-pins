@@ -44,9 +44,9 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 27 Aralık akşamı LONDON: Pembe, Beyaz, Taşlı, Desen 02.
 - 28 Aralık: Signature Lacivert (Zstudio Koyu Kırmızı o gün başka sohbette vardı; görseli hazır, sonraya kaldı).
 
-## Hazır bekleyenler (28 Aralık 2026, gece yapıldı)
-004 kazak-havasi 13:00, 005 baggy-mi-ariyordun 16:00, 006 pazartesiye-esofman 19:00 ("dünkü ceket", "pazartesi" yazıları yüzünden yalnız 28 Aralık'ta geçerli). Bere: bere/2026-12-28/zstudio-koyu-kirmizi (o gün), signature-lacivert (sonraki gün). O gün yeniden tasarlama; saatinde stok ve fiyatı doğrula: 004 `1003:Mavi 1040:Kahverengi 1041:Pembe 1096:Bordo "153:Siyah / Beyaz"`, 005 `"1077:Siyah Eskitme" "1036:Eskitme Mavi" "1061:Koyu Mavi" 1074:Mavi 1107:Siyah`, 006 `"1031:Siyah / Beyaz" 224:Bordo 1058:Siyah 961:Mürdüm "1103:Siyah Eskitme"`. Yıldız kazak, kontrast pantolon ve wide leg'de beden başına 1 adet var: 3 bedenin altına düşerse sayfayı değiştir.
-Pinterest seçimi beklenmez: kullanıcı 28 Aralık sabahı normal rutine dönülmesini istedi.
+## Hazır bekleyenler (29 Aralık 2026)
+008 tas-gibi-tisort 16:00, 009 yilbasinda-ne-giysen 19:00 (yalnız 29 Aralık). Görseller commit ab5fbfc0a18631ff653ef0fece4cac67661c5acd ile yayımlanır, yeniden tasarlama. Saatinde doğrula: 008 `863:Siyah 757:Siyah 756:Beyaz 743:Pembe 771:Siyah`, 009 `1013:Gri 1062:Füme 1009:Beyaz 1009:Lacivert 1111:Siyah "1111:Gümüş Gri" 1110:Beyaz` (sıra numaraları 29 Aralık kat.json'una göre). 009'da 1009 ve 1111'de bedenlerde birer adet var.
+007 pinleri ve bere (Zstudio Koyu Kırmızı) 13:36-15:50 arasına sıralandı. Reels: günün kaydırmalısından, şarkı Boom Bap olmasın.
 
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
@@ -57,3 +57,4 @@ Pinterest seçimi beklenmez: kullanıcı 28 Aralık sabahı normal rutine dönü
 - 005, 28 Aralık 2026: https://www.instagram.com/p/DhfrM-Uio71/
 - 004 Reels, 28 Aralık 2026 (Boom Bap 1035303666061396): https://www.instagram.com/reel/DhgVVjHByG3/
 - 006, 28 Aralık 2026: https://www.instagram.com/p/DhgVa_fitHM/
+- 007, 29 Aralık 2026: https://www.instagram.com/p/Dhh1nhiCloC/
