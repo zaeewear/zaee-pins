@@ -6,4 +6,4 @@
 - Kurallar: aynı fotoğraf iki kez yok, logo yüzü kapatmaz, başka marka yok, turuncu/mavi zemin yok. İsim ve link fotoğraftaki ürünle aynı.
 - Yalnız kullanıcının beğendiği dergi paylaşılır.
 - Sayı 02 (ZAEE ve Star): kullanıcı dergiyi sonradan beğenmedi. `s02-*` kapakları "durduruldu"; kullanıcı yeniden onaylamadan paylaşma.
-- Sayı 02 fotoğraf kapakları (`s02b-*`, 17 adet): kullanıcı 29 Aralık 2026'da onayladı, sıraya alındı. Eski `s02-*` hâlâ durduruldu. O02_03 (Star füme) Sayı 01 kapağı 010 ile aynı fotoğraf olduğu için alınmadı.
+- Sayı 02 fotoğraf kapakları (`s02b-*`, 16 adet): kullanıcı 29 Aralık 2026'da onayladı, sıraya alındı. Eski `s02-*` hâlâ durduruldu. O02_03 (Star füme) Sayı 01 kapağı 010 ile aynı fotoğraf olduğu için alınmadı. `s02b-i36` durduruldu: hoodie'de karakter figürü var.
