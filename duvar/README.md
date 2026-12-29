@@ -64,3 +64,12 @@ Kullanıcı ilk 16 görseli kalitesiz ve gerçek dışı buldu. Yeni yöntem `ar
 
 ## v3 (geçerli olan)
 Ürün ve manken fotoğrafına ışık, ton ve gren uygulanmaz; orijinal renk ayrı katmanda basılır (`gercek.py` ikinci çekim + `birlestir.py`). Işık yalnız duvarda ve gölgede. `duvar/v2` renkleri soluk olduğu için paylaşılmaz.
+
+## v4: tasarım atölyesi masası (30 Aralık 2026)
+
+Kullanıcı bantlı fotoğraf duvarlarını kolaj gibi buldu; çizim ve atölye havası istedi.
+
+- `eskiz.py`: ürün fotoğrafından kurşun kalem çizimi (`kalem`) ve keçeli boyama (`keceli`).
+- `kagit.py`: tasarımcı kâğıdı (`Kagit`): eskizden gerçek ürüne geçiş, el yazısı, oklar, renk denemeleri. Örnek `k1-triko.py`.
+- `masa.py`: kesim matı, kalem, keçeli, cetvel, mezura, makara, kumaş numunesi. Örnek `t1-triko.py`.
+- `birlestir2.py`: çizim kendi koyuluğunda, gerçek ürün parçası orijinal renginde basılır.
