@@ -68,9 +68,14 @@ def orgu(fn,slug,i,bx,x,y,w,h,rot,z):
     pts+=[(i_*X/n,0 if i_%2 else zz*.55) for i_ in range(n+1)]+[(X if j%2 else X-zz*.55,j*Y/k) for j in range(k+1)]+[(X-i_*X/n,Y if i_%2 else Y-zz*.55) for i_ in range(n+1)]+[(0 if j%2 else zz*.55,Y-j*Y/k) for j in range(k+1)];d.polygon(pts,fill=255);a.putalpha(m.filter(ImageFilter.GaussianBlur(1)));fn=ON+fn;a.save(f'tex/{fn}.png');cloth(fn,x,y,w,h,rot,z,.003,60)
 def kagit(fn,x,y,w,h,rot,z,kiv=(0,0,0,0),dalga=.0006):
     e=sheet3(fn,x,y,w,h,rot,z,kiv,dalga,.62,False,sp=.25,thick=.00025,nx=130,ny=150);q=e.modifiers.new('k','EDGE_SPLIT');q.split_angle=math.radians(40);return e
+def _shoot_only(loc,look,fov,roll,exp,f):
+    # yalnız fotoğraf katmanı yeniden çekilecekse: ışıklı çekim 1 örnekle geçici dosyaya
+    G=shoot.__globals__;o,s=G['OUT'],G['SPP'];w_,h_=G['W0'],G['H0'];G['OUT'],G['SPP'],G['W0'],G['H0']='v4/_bos.png',1,36,45;shoot(loc,look,fov,roll=roll,exp=exp,fstop=f);G['OUT'],G['SPP'],G['W0'],G['H0']=o,s,w_,h_;sc.render.resolution_x=w_;sc.render.resolution_y=h_
 def cek2(e,urun,loc,look,fov,roll=0,exp=0,f=9):
     # 1) masa ışıkla  2) yalnız gerçek ürün parçası, ışıksız ve orijinal renk
-    s=sc.render.image_settings;s.file_format='PNG';s.color_depth='16';shoot(loc,look,fov,roll=roll,exp=exp,fstop=f)
+    s=sc.render.image_settings;s.file_format='PNG';s.color_depth='16'
+    if os.environ.get('FOTO'):_shoot_only(loc,look,fov,roll,exp,f)
+    else:shoot(loc,look,fov,roll=roll,exp=exp,fstop=f)
     ho=bpy.data.materials.new('ho');ho.use_nodes=True;n=ho.node_tree;n.nodes.clear();o=n.nodes.new('ShaderNodeOutputMaterial');h=n.nodes.new('ShaderNodeHoldout');n.links.new(h.outputs[0],o.inputs[0])
     for ob in sc.objects:
         if ob.type in('MESH','CURVE') and ob is not e:ob.data.materials.clear();ob.data.materials.append(ho)
