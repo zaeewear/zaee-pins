@@ -93,3 +93,9 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - 100 logoluk dergi hazır: `katalog-pdf/zaee-100-logo.pdf` (111 sayfa). Kod: `katalog/` (m.py motor, b1-b4 tasarımlar, dergi.py dizgi). Çizim: `cd katalog; python3 b4.py 90` (CIK=çıktı klasörü).
 - Sıradaki pinler `sira.csv` içinde, görselleri `pin/` klasöründe hazır. Her turda kayit.csv'de olmayan ilk satır atılır, idempotency_key "zaee-logo-<pin_no>". Metin hikâyeden yazılır.
 - Sıra bitince katalogdan kullanıcının seçtikleri, seçim yoksa yeni fikir.
+
+## SOKAK SERİSİ (29 Aralık 2026 sabahı) - TEK GEÇERLİ YÖN, yukarıdakilerin yerine geçer
+- Kullanıcı katalog tarzı için: "Yaptığın logolar berbat, benim istediğim şeyler böyle değil, bak bu tarz" dedi ve aynı 12 referansı yeniden attı. Kumaş, nakış, obje resmi gibi duran işler BİTTİ. `sira-durduruldu.csv` YAYINLANMAZ.
+- Tarz: siyah zemin, ortada tek güçlü ZAEE yazısı; dikenli krom gotik, parlak cam el yazısı, çatlak baskılı arma, halı harf, peluş + tel, aşınmış gotik, kaligrafi, krom tag.
+- Motor `sokak/s.py`, tasarımlar `sokak/d.py` (`CIK=klasör python3 d.py diken`). İlk beş iş `sokak/cikti/`. Dikey gotik ve kaligrafi taslakları henüz zayıf, gösterilmedi.
+- Bu beşi kullanıcıya gösterildi. Hangileri beğenildiyse yalnız onlar pinlenir; cevap gelene kadar yeni logo pini yok.
