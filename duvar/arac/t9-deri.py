@@ -6,7 +6,7 @@ def deri(n,c1,c2,rough=.36):
     m,nt,b=mat(n);N=nt.nodes;tc=N.new('ShaderNodeTexCoord')
     def vo(s):
         v=N.new('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=s;mp=N.new('ShaderNodeVectorMath');nz=N.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=s*.35;nt.links.new(tc.outputs['Object'],nz.inputs['Vector']);mp.operation='MULTIPLY_ADD';mp.inputs[1].default_value=(.010*260/s,)*3;nt.links.new(nz.outputs['Color'],mp.inputs[0]);nt.links.new(tc.outputs['Object'],mp.inputs[2]);nt.links.new(mp.outputs[0],v.inputs['Vector']);r=ramp(nt,v.outputs['Distance'],0,.16,0,1);return r
-    nt.links.new(mixc(nt,ramp(nt,noisen(nt,9,4),.3,.7,0,1),c1,c2),b.inputs['Base Color']);b.inputs['Roughness'].default_value=rough;b.inputs['Specular IOR Level'].default_value=.45;b.inputs['Specular Tint'].default_value=(1,.80,.62,1)
+    nt.links.new(mixc(nt,ramp(nt,noisen(nt,9,4),.3,.7,0,1),c1,c2),b.inputs['Base Color']);b.inputs['Roughness'].default_value=rough;b.inputs['Specular IOR Level'].default_value=.45;b.inputs['Specular Tint'].default_value=(1,.89,.81,1)
     bumps(nt,b,[(vo(760),.30,.00016),(vo(170),.13,.00022),(noisen(nt,34,4),.30,.0016),(noisen(nt,90,5,1,2.4),.12,.0005)]);return m
 sd=deri('siyahderi',(.011,.0098,.0090),(.017,.0152,.0142),.33);kd=deri('kahvederi',(.105,.045,.020),(.165,.075,.034),.42);sr=simple('sirt',(.20,.15,.11),.95)
 def parca(pol,z,mt,th=.0013,kir=0,seed=1,n=150,yuv=.0):
