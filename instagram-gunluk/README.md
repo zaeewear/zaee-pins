@@ -44,9 +44,9 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 27 Aralık akşamı LONDON: Pembe, Beyaz, Taşlı, Desen 02.
 - 28 Aralık: Signature Lacivert (Zstudio Koyu Kırmızı o gün başka sohbette vardı; görseli hazır, sonraya kaldı).
 
-## Hazır bekleyenler (29 Aralık 2026)
-008 tas-gibi-tisort 16:00, 009 yilbasinda-ne-giysen 19:00 (yalnız 29 Aralık). Görseller commit ab5fbfc0a18631ff653ef0fece4cac67661c5acd ile yayımlanır, yeniden tasarlama. Saatinde doğrula: 008 `863:Siyah 757:Siyah 756:Beyaz 743:Pembe 771:Siyah`, 009 `1013:Gri 1062:Füme 1009:Beyaz 1009:Lacivert 1111:Siyah "1111:Gümüş Gri" 1110:Beyaz` (sıra numaraları 29 Aralık kat.json'una göre). 009'da 1009 ve 1111'de bedenlerde birer adet var.
-007 pinleri ve bere (Zstudio Koyu Kırmızı) 13:36-15:50 arasına sıralandı. Reels: günün kaydırmalısından, şarkı Boom Bap olmasın.
+## Hazır bekleyenler
+Yok, 29 Aralık'ın üçü de yayınlandı. 30 Aralık için yeni konu ve ürün gerekir.
+29 Aralık'ta Pinterest gün boyu rate_limited verdi (hesap saatte yaklaşık 8 pin kaldırıyor, bütün sohbetler toplam). Kapak gönderiden sonra, kalan sayfalar geceye, boş dakikalara sıralandı. Pin sıralamadan önce o saatlerin yoğunluğuna bak.
 
 ## Yayınlananlar
 - 001, 27 Aralık 2026: https://www.instagram.com/p/DhdBr_kiozI/
@@ -59,3 +59,5 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 006, 28 Aralık 2026: https://www.instagram.com/p/DhgVa_fitHM/
 - 007, 29 Aralık 2026: https://www.instagram.com/p/Dhh1nhiCloC/
 - 008, 29 Aralık 2026: https://www.instagram.com/p/DhiVAiLCu5x/ (pinleri 18:08 ve gece 01:22-04:07 arası sırada)
+- 009, 29 Aralık 2026: https://www.instagram.com/p/DhiefqHCmS4/ (pinleri 19:26 ve gece 04:37-08:02 arası sırada)
+- 009 Reels, 29 Aralık 2026 (643389928404502): https://www.instagram.com/reel/Dhieej6h5J8/
