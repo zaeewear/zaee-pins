@@ -60,3 +60,5 @@ Bere pini: `araclar/bere.py` (scratchpad'de y.py, d.py yanında çalışır) bü
 ## Zamanlı yayınlarda çalışma görevi (28 Aralık akşamı)
 29 Aralık'ın üç Reels'i KURULU: 09:00 = 4363, 13:00 = 4364, 19:00 = 4365. 07:43, 11:43, 17:43 çalışmaları kurulu olanı YENİDEN YAYINLAMAZ; kayit.csv'deki n8n numarasına bakar: "waiting" ise bekler ve saatinden ~3 dk sonra (send_later) linkleri okur, sonra ses.py, kayit.csv, n8n tablosu, Pinterest pini, kullanıcıya bildirim. Hata verdiyse nedenini okuyup eksik hesabı tamamlar.
 Boş vakitte (en iyi 17:43 çalışması) ERTESİ günün üç Reels'i hazırlanır ve `zaman` ile hemen kurulur; böylece onay pencereleri kullanıcının uyumadığı saatte açılır.
+
+Boş pin saatleri (29 Aralık 09:05 itibarıyla): 2M Motive için 30 Aralık 21:20, Diş Triko için 30 Aralık 20:12. Önce yine list_schedules'a bak.
