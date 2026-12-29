@@ -145,15 +145,15 @@ def sdfp(p):d=sdf(p);return np.sqrt(np.clip(d/12,0,1))*9
 @L(18,'ZAEECORD','Fitil yönü değişimi','Hardal kadife','Ne nakış ne baskı var. Harfler aynı kadifeden ters yönde kesildi, onları ayıran tek şey fitilin yönü ve ışığı tutuşu.','Kadife overshirt, şapka')
 def f18():
     m=tx('ZAEE','gasoekone',130,300,1470,1700,0,False) if 0 else np.maximum(tx('ZA','gasoekone',150,330,1450,980,.02,False),tx('EE','gasoekone',150,1030,1450,1680,.02,False));p=26.;a=((X+2*noise(300,1,2))/p)%1;b=((Y+2*noise(300,2,2))/p)%1;d=sdf(m);H=np.where(d>0,np.sin(np.pi*b),np.sin(np.pi*a))**.55*10-7*np.exp(-(d/6)**2);H=H+np.clip(d/8,0,1)*5;l,_=light(gf(H,.9));fz=1+.09*noise(4,3,2);C=np.where((d>0)[...,None],hx('#D9992E'),hx('#C98A26'));im=np.clip(C*((.20+.95*l)*fz*(1-.45*np.exp(-(d/5)**2)))[...,None],0,1);return run_(im,m,15,'#7A4A12',18,9,4)
-@L(19,'ZAEEMOON','Hatıra ceketi nakışı','Gece mavisi saten','Dalga sırtları tek tek saten sarıldı, köpükler zincir işiyle bitti. Ay, Z harfinin üstünde duruyor ama onu aydınlatan aslında dikişin yönü.','Sukajan kesim ceket sırtı')
+@L(19,'ZAEEMOON','Hatıra ceketi nakışı','Gece mavisi dimi','Dalga sırtları tek tek saten sarıldı, köpükler zincir işiyle bitti. Ay, Z harfinin üstünde duruyor ama onu aydınlatan aslında dikişin yönü.','Sukajan kesim ceket sırtı')
 def f19():
-    im=ground('satin','#16234F',19);t,a=satin3(disk(800,640,400),'#F3D58B',20,4.6,60,10,1,.4);im=lay(im,t,a,.7,8)
+    im=ground('twill','#1B2A5C',19);t,a=satin3(disk(800,640,400),'#F3D58B',20,4.6,60,10,1,.4);im=lay(im,t,a,.7,8)
     cl=np.zeros((M,N),'u1')
     for x,y,w in((420,700,300),(610,760,260),(1120,560,300),(1010,610,220)):poly(cl,petal(x-w/2,y,w,0,20))
     t,a=satin3(cl/255.,'#E8EDF7',0,4,seed=2);im=lay(im,t,a,.6,5)
     m=tx('ZAEE','newrocker',230,700,1370,1130,.0,False);im=lay(im,'#0C1433',grow(m,10),.5,5);t,a=satin3(m,'#D8343F',8,4.6,seed=3);im=lay(im,t,a,.7,6)
     cols=['#1F5C8C','#3E8FB8','#8CC7DB']
-    for j in range(5):
+    for j in range(7):
         y=1240+j*125;W=np.zeros((M,N),'u1');F=np.zeros((M,N),'u1')
         for i in range(-1,6):
             x=i*330+(j%2)*165;R=190
@@ -161,7 +161,7 @@ def f19():
         w=W/255.;C=hx(cols[(j)%3]);bm=np.zeros((M,N),'u1')
         for i in range(-1,6):cv2.circle(bm,(i*330+(j%2)*165+80,y+70),205,255,-1,cv2.LINE_AA)
         bm=bm/255.*(Y<y+80);im=lay(im,'#10305A',bm,.6,7);t,a=satin2(w*(Y<y+78),cols[j%3],4.2,12,8,j);im=lay(im,t,a,.5,4)
-    im=mix(im,ground('satin','#16234F',19),rect(-10,1835,1700,2100));return im
+    return im
 @L(20,'ZAEERAW','Lazerle yakılmış, sökülmüş denim','Koyu indigo denim','Denim güzelliğini eksilterek kazanır. Harfler eklenmedi, indigo o bölgelerden alındı ve atkı ipliği açığa çıktı.','Baggy jean arka cep, denim ceket')
 def f20():
     im=ground('denim','#1D2B47',20);m=arch(each('ZAEE','leaguegothic',50,330,1000),150,1450,lambda u:430+0*u,lambda u:1560+0*u) if 0 else tx('ZAEE','leaguegothic',150,420,1450,1580,.02,False);d=sdf(m)+noise(7,1,2)*3;a=aa(d,3);r=rng(2);y=Y/6.2+.10*noise(60,2,2);j=np.floor(y);v=y-j;t=np.sin(np.pi*v)**.5*r.normal(1,.09,900)[j.astype(int)%900]*(.92+.08*np.sin(X/2.4+j*2));blue=(noise(30,5,3)*.5+rng(3).normal(0,.5,(1,N))>1.0);C=np.where(blue[...,None],hx('#5E779C'),hx('#E9E6DC'));im=lay(im,np.clip(C*(.45+.62*t)[...,None],0,1),a*.96,.0);im=im*(1-.45*np.exp(-(d/7)**2))[...,None]

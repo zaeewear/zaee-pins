@@ -152,10 +152,11 @@ def f57():
 @L(58,'ZAEESİMİT','Susamlı halka, kabarık baskı','Gökyüzü mavisi penye','Sabahın ilk sokak yemeği aynı zamanda kusursuz bir daire. Yazı halkanın boşluğuna yerleşti, susam taneleri tek tek yön aldı.','Tişört, bez çanta')
 def f58():
     im=ground('jersey','#8CC3E0',58);cx,cy=800,1000;q=np.hypot(X-cx,Y-cy);a=np.arctan2(Y-cy,X-cx);w1=np.sin(a*9+.0);R=455;u=(q-R)/118;tw=(a*9/6.283*2+u*.55)%1;h=np.sqrt(np.clip(1-u**2,0,1))*70*(.72+.30*np.sin(np.pi*tw)**.6);m=aa((1-np.abs(u)-.05*(1-np.sin(np.pi*tw)))*118);bk=np.clip(.5+.35*noise(80,2,3)*.4+.3*np.sin(np.pi*tw),0,1)[...,None];C=hx('#8A4318')*(1-bk)+hx('#D98A3A')*bk;im=lay(im,shade(C,gf(h,2)+noise(6,4,2)*.5,1,.30,.86,.10,20),m,.75,14);r=rng(58);S=np.zeros((M,N),'u1');V=np.zeros((M,N),'u1')
-    for _ in range(1500):
-        t=r.uniform(0,6.283);p=R+r.normal(0,1)*52
-        if abs(p-R)>98:continue
-        x,y=cx+p*np.cos(t),cy+p*np.sin(t);poly(S,petal(x,y,r.uniform(17,24),r.uniform(0,6.28),5.6))
+    Q=[]
+    for _ in range(9000):
+        t=r.uniform(0,6.283);p=R+r.normal(0,1)*58;x,y=cx+p*np.cos(t),cy+p*np.sin(t)
+        if abs(p-R)>96 or any((x-q[0])**2+(y-q[1])**2<21**2 for q in Q):continue
+        Q.append((x,y));k=r.uniform(.85,1.15);an=r.uniform(0,6.28);u=np.linspace(0,2*np.pi,18);X0=13*k*np.cos(u);Y0=6.4*k*np.sin(u)*(1-.32*np.cos(u));P=np.c_[x+X0*np.cos(an)-Y0*np.sin(an),y+X0*np.sin(an)+Y0*np.cos(an)];cv2.fillPoly(S,[np.round(P*16).astype(np.int32)],255,cv2.LINE_AA,4)
     s=S/255.*m;ds=sdf(s);im=lay(im,shade('#F6E2B0',np.sqrt(np.clip(ds/6,0,1))*6,1,.40,.80,.05),aa(ds),.7,3);m=tx('ZAEE','knewave',560,850,1040,1090,.0);im=ink(im,wear(m,2,.15),'#17325C');return ink(im,tx('SOKAK','bowlbyonesc',640,1110,960,1180,.12),'#D3452D')
 @L(59,'ZAEEKEDİ','Keçe aplike, tel sarma göz','Bordo yün keçe','Ankara kedisinin bir gözü mavi, öteki kehribar olabilir. Logonun bütün hikâyesi bu iki göz; geri kalanı sakin bıraktık.','Bere, sweatshirt göğsü')
 def f59():
