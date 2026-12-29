@@ -19,3 +19,13 @@ stok.py 28 Aralık'ta düzeltildi: eskisi bazı sayfalarda yanlış ürünü (be
 | 015-dis-triko-siyah | Diş Desenli Oversize Triko Kazak, Siyah | buz | 92 | 29 Ara 19:00 | XS1 M5 L8 |
 Linkler: /zaee-club-baskili-oversize-hoodie , /2m-motive-tasli-oversize-zip-hoodie , /dis-desenli-oversize-triko-kazak
 Sonraki adaylar: 2M Motive öteki renkler (30 gün bekle), Yıldız triko Pembe (stok 1'er), cropped zip'ler (VNM, ZAEE Edition, ZAEE Nakışlı). H. Star zip başka markaya benziyor, alma.
+
+## 30 Aralık için hazır (29 Aralık 18:00)
+| Klasör | Ürün (sitedeki renk) | Kot | Puan | Sıra | Stok |
+|---|---|---|---|---|---|
+| 016-kontrast-gri | Premium Kontrast Dikiş Detaylı Oversize Zip Hoodie, Gri | gri | 93 | 30 Ara 09:00 | XS3 S5 M5 L5 XL5 |
+| 011-ekose-gomlek-lacivert | Ekose Oversize Gömlek, Lacivert | buz | 92 | 30 Ara 13:00 | M2 L1 XL1 |
+| 017-zaee-cropped-bordo | ZAEE Nakışlı Her Mevsim Giyilebilen Cropped Zip Hoodie, Bordo | gri | 93 | 30 Ara 19:00 | XS4 S10 M10 L3 XL6 |
+Linkler: /premium-kontrast-dikis-detayli-oversize-zip-hoodie , /ekose-oversize-ic-tisort-detayli-gomlek , /zaee-nakisli-her-mevsim-giyilebilen-cropped-zip-hoodie
+kur.py'ye `golge=<satır>` eklendi: açık renkli üründe o satırdan aşağıda etek altı parlamasını atar. `fh` = manken boyu.
+Sonraki adaylar: VNM ve ZAEE Edition cropped zip, ZAEE Basic cropped, Ekose Gömlek Gri/Bordo/Haki. Tişörtler beyaz zeminde ön arka hazır ama kısa kollu manken yok.

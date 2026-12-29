@@ -5,7 +5,9 @@ from PIL import Image
 import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-U={'002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
+U={'016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(513,387),(580,450),(630,500),(663,540),(674,547),(680,548),(687,547),(699,540),(730,500),(780,450),(847,387),(872,360)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
+   '017':dict(on='cb_on',golge=1130,dx=-12,fh=1115,ar='cb_ar',jean='gri',ac=.93,V=[(440,421),(480,468),(520,511),(560,540),(600,581),(623,604),(632,614),(638,622),(646,623),(656,614),(668,602),(700,572),(730,540),(760,515),(800,481),(840,438),(850,420)],ad='ZAEE Nakışlı Cropped Zip Hoodie'),
+   '002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
    '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie'),
    '004':dict(on='sk_on',ar='sk_ar',jean='buz',ac=0.8,V=[(444,421),(493,479),(545,527),(563,533),(581,527),(630,479),(680,421)],ad='Sakura Nakışlı Double Zip Hoodie'),
    '005':dict(on='af_on',golge=True,ar='af_ar',jean='gri',ac=0.97,V=[(405,341),(440,392),(487,440),(503,454),(517,479),(524,481),(532,479),(546,454),(565,434),(608,392),(647,345)],ad='Angel Pullu Oversize Zip Hoodie'),
@@ -23,7 +25,9 @@ def kes(n,ac,S=2.,golge=False):
     im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255
     nw=(src.min(-1)<243)|(a>.5); lab=cv2.connectedComponentsWithStats(nw.astype('u1')); big=lab[1]==1+lab[2][1:,4].argmax()
     f=binary_fill_holes(cv2.morphologyEx(big.astype('u1'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))))
-    if golge:   # beyaz işlemesi olmayan üründe etek altındaki açık gölge şeridini at
+    if golge and golge is not True:   # gri ürün: bu satırdan aşağıda kenarı model maskesi belirler (etek altı parlaması gider)
+        f=f&((a>.55)|(src.min(-1)<118)|(np.arange(a.shape[0])[:,None]<golge))
+    elif golge:   # beyaz işlemesi olmayan üründe etek altındaki açık gölge şeridini at
         acik=((src.min(-1)>120)|~f).astype('u1'); l=cv2.connectedComponents(acik)[1]; g=(f&(l!=l[0,0])).astype('u1'); c=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((1,31)))*(abs(np.arange(g.shape[1])-g.shape[1]/2)<g.shape[1]*.05); f=f&((g>0)|(c>0)); f=cv2.morphologyEx(f.astype('u1'),cv2.MORPH_OPEN,np.ones((5,5)))>0
     # kolla gövde arası boşluk gerçek boşluksa açık kalsın
     hole=f&(a<.2)&(src.min(-1)>250); l=cv2.connectedComponentsWithStats(hole.astype('u1')); f=f&~np.isin(l[1],[i for i in range(1,l[0]) if l[2][i,4]>1500])
@@ -91,7 +95,7 @@ def yap(no):
     import y,d; u=U[no]; Z=d.Z
     d.I.update({'on':crop(*kes(u['on'],u['ac'],golge=u.get('golge',False))),'ar':crop(*kes(u['ar'],u['ac'],golge=u.get('golge',False))),'F2':figur(u)})
     B=d.bg(222,(3,1,-4),.79,13,9); y.logo(B,64,232,952); h=lambda k,w:w*d.I[k].height/d.I[k].width; w=404; gap=48; t=500+max(0,(970-h('ar',w)-h('on',w)-gap)/2)
-    d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); d.put(B,'F2',794+u.get('dx',0),300,h=1160,fig=True)
+    d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); fh=u.get('fh',1160); d.put(B,'F2',794+u.get('dx',0),1460-fh,h=fh,fig=True)
     y.yaz(B,64,1540,u['ad'],y.F('i',30,100,600)); y.yaz(B,1016,1540,y.SITE,y.F('i',27,100,400),y.SOFT,'rs'); B.convert('RGB').save(f'k/{no}.png',compress_level=3); print(no,h('ar',w),h('on',w),t)
 if __name__=='__main__':
     from multiprocessing import Pool
