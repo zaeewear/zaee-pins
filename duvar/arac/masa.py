@@ -99,3 +99,28 @@ def cimbiz(x,y,rot,z=0,L=.115):
     yerles(o,x,y,z+.0052,rot)
 def tasdok(cx,cy,n,s,z,r=(.0011,.0017),k=(0,0,0,1)):
     for i in range(n):stone(random.gauss(cx,s),random.gauss(cy,s),z,R(*r),random.choice(k),.25)
+
+def makas(x,y,rot,z=0,ac=16,L=.125,sap=(.012,.012,.013)):
+    # terzi makası: iki ağız, vida, siyah saplar
+    cel=simple('celik',(.66,.67,.69),.20,1);s_=simple('sap',sap,.30,0,Coat_Weight=.5);from mathutils import Matrix;T=[]
+    for s in(-1,1):
+        A=[(0,-.0085),(L*.25,-.0095),(L*.7,-.0062),(L,-.0004),(L,0),(0,.0022),(-.030,.0075),(-.034,-.0035)];n=len(A);z0=.0036+(s+1)*.0012;z1=z0+.0021
+        v=[(a,b*s,z0) for a,b in A]+[(a,b*s*(.80 if 0<i<4 else 1),z1) for i,(a,b) in enumerate(A)];f=[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+        o=obj('agiz',v,f,cel);q=o.modifiers.new('b','BEVEL');q.width=.00035
+        k=1.16 if s>0 else 1;cy=.0205*k;P=[Vector((-.026,.0020,z0+.001)),Vector((-.040,.0045,z0+.001))]
+        h1=strand([Vector((-.022,-.001,z0+.0012)),Vector((-.036,.004,z0+.0012)),Vector((-.047,.009,z0+.0015))],.0050,s_)
+        cu=bpy.data.curves.new('sap','CURVE');cu.dimensions='3D';cu.bevel_depth=.0046;cu.bevel_resolution=6;sp=cu.splines.new('BEZIER');E=[(-.044,.006),(-.060,.026*k),(-.090*k,.030*k),(-.104*k,.017*k),(-.092*k,.003),(-.064,-.0015)];sp.bezier_points.add(len(E)-1)
+        for p,(a,b) in zip(sp.bezier_points,E):p.co=(a,b,z0+.0016);p.handle_left_type=p.handle_right_type='AUTO'
+        sp.use_cyclic_u=True;cu.materials.append(s_);h2=bpy.data.objects.new('sap',cu);sc.collection.objects.link(h2)
+        R_=Matrix.Rotation(math.radians(s*ac/2),4,'Z')
+        for q in(o,h1,h2):
+            if q is not o and s<0:q.matrix_world=Matrix.Scale(-1,4,(0,1,0))
+            q.matrix_world=R_@q.matrix_world;T.append(q)
+    b=set(sc.objects);lathe([(0,.0100),(.0026,.0096),(.0040,.0084),(.0042,.0060)],0,0,0,simple('vida',(.70,.68,.62),.25,1),48);T+=[o for o in sc.objects if o not in b];yerles(T,x,y,z,rot)
+def top(fn,x0,x1,y,r,z=0,olc=.30,tek=0,uc=True):
+    # kumaş topu: x boyunca rulo, dış yüzde gerçek desen
+    m,nt,b=pmat(fn,.88,False,.15);b.inputs['Sheen Weight'].default_value=.25;[setattr(q,'extension','MIRROR') for q in nt.nodes if q.type=='TEX_IMAGE'];n=120;L_=x1-x0;K=60;v=[];uv=[]
+    for i in range(K+1):
+        for k in range(n+1):
+            a=2*math.pi*k/n;rr=r*(1+.012*noise.noise(Vector((i*.12+tek*7,math.cos(a)*1.4,math.sin(a)*1.4))))+(.0016 if k>n*.36 and k<n*.98 else 0);v.append((x0+L_*i/K,y+rr*math.cos(a),z+r+rr*math.sin(a)));uv.append((L_*i/K/olc+tek*.13,a*r/olc))
+    e=obj('top',v,[(i*(n+1)+k,(i+1)*(n+1)+k,(i+1)*(n+1)+k+1,i*(n+1)+k+1) for i in range(K) for k in range(n)],m,uv);return e
