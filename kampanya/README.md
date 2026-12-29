@@ -101,3 +101,5 @@ Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rat
 7. 28 Aralik paylari ve saatleri: `kampanya/GUNLUK_PLAN_2026-12-28.md`. Paylar 09:52de kalkti: o aksam da 20+1.
 8. 28 Aralik aksami 18:49'da PLANLANDI (20 kolaj + Bordo bere, hepsi create_schedule "scheduled"): 20:22-23:52 arasi 12, 29 Aralik 02:45-08:45 arasi 9. Saat 18:59 gorevi o gun TEKRAR PLANLAMAZ, yalniz dogrular. 10 dakikalik bos yer kalmadigi icin aksamkiler komsu pinlere 7-8 dakika (kombin pinleri butun gun bu aralikla sorunsuz cikti). rate_limited gorulurse kalanlar iptal, ertesi aksama.
 9. Fitilli atlet panosu: ZAEE Essentials 984247762253757337 (duz basic).
+
+29 Aralik aksami: 20 kolaj + Lacivert bere (gokyuzu haritasi, `araclar/bere3.py`) 29 Ara 21:50 - 30 Ara 10:22 arasina bos dakikalara takvimlendi (`planlandi`). Yayinlaninca `yayinlandi` yapilir.
