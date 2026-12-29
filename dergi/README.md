@@ -8,3 +8,4 @@
 - Sayı 02 (ZAEE ve Star): kullanıcı dergiyi sonradan beğenmedi. `s02-*` kapakları "durduruldu"; kullanıcı yeniden onaylamadan paylaşma.
 - Sayı 02 fotoğraf kapakları (`s02b-*`, 16 adet): kullanıcı 29 Aralık 2026'da onayladı, sıraya alındı. Eski `s02-*` hâlâ durduruldu. O02_03 (Star füme) Sayı 01 kapağı 010 ile aynı fotoğraf olduğu için alınmadı. `s02b-i36` durduruldu: hoodie'de karakter figürü var.
 - Üçüncü tur (`y3-*`, 24 adet, 1–2 Ocak 2027): kullanıcı 29 Aralık 2026'da istedi. Daha önce kullanılmamış Instagram fotoğrafları. SYNCL yazılı eşofmanlar (i366, i516) bilerek alınmadı.
+- Marka Dergisi sayfaları (`marka-dergisi/md-01..36.jpg`, 2–4 Ocak 2027): kullanıcı 30 Aralık 2026'da her sayfanın paylaşım listesine eklenmesini istedi. Sayfa sırasıyla, saatte 1.
