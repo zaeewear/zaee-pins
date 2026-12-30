@@ -64,3 +64,5 @@ Boş vakitte (en iyi 17:43 çalışması) ERTESİ günün üç Reels'i hazırlan
 Boş pin saatleri (29 Aralık 09:05 itibarıyla): 2M Motive için 30 Aralık 21:20, Diş Triko için 30 Aralık 20:12. Önce yine list_schedules'a bak.
 
 30 Aralık KURULU (29 Aralık 17:52): 09:00 = 6257 (016), 13:00 = 6258 (011), 19:00 = 6259 (017). Videolar commit fff4c99bb7929804e2f5634e1bd216a22c320ad1.
+
+Boş pin saatleri (30 Aralık 09:05): ekose gömlek için 30 Aralık 23:25, bere için 30 Aralık 23:55 veya 31 Aralık 10:41, bordo cropped için 31 Aralık 15:00 veya 18:15. Önce list_schedules'a bak.
