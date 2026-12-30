@@ -14,7 +14,7 @@ def simple(n,c,r=.5,me=0,**k):
     return m
 def isikli(n,c,s):
     m=bpy.data.materials.new(n);m.use_nodes=True;nt=m.node_tree;nt.nodes.clear();e=nt.nodes.new('ShaderNodeEmission');o=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(e.outputs[0],o.inputs[0]);e.inputs[1].default_value=s
-    if isinstance(c,str):t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(c);nt.links.new(t.outputs[0],e.inputs[0])
+    if isinstance(c,str):t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(c);t.extension='EXTEND';nt.links.new(t.outputs[0],e.inputs[0])
     else:e.inputs[0].default_value=(*c,1)
     return m
 def gen(n,V,F,m,uv=None,smooth=True):
