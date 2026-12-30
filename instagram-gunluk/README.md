@@ -44,8 +44,14 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 27 Aralık akşamı LONDON: Pembe, Beyaz, Taşlı, Desen 02.
 - 28 Aralık: Signature Lacivert (Zstudio Koyu Kırmızı o gün başka sohbette vardı; görseli hazır, sonraya kaldı).
 
+- 30 Aralık: Signature Taşlı (bordo).
+
 ## Hazır bekleyenler
-Yok, 29 Aralık'ın üçü de yayınlandı. 30 Aralık için yeni konu ve ürün gerekir.
+30 Aralık için sayfalar hazır ve kontrol edildi, commit c3f1a7e37dbadfd12472515731f6c4ecfc03589d:
+- 011-jean-bugun-kirlide, 17:30. Stok: `"387:Kahverengi" 387:Bej 840:Kahverengi "837:Soğuk Bej" "598:Haki Bej" "592:Haki Yeşil"`. Pin saatleri (UTC, 30/31 Aralık): kapak gönderiden hemen sonra, sayfalar 22:50 23:08 23:22 23:38 00:07 00:22.
+- 012-kamuflaj-ama-gorun, 19:00. Stok: `1093:Kamuflaj 997:Siyah 997:Füme 1066:Gri 1109:Kamuflaj "1109:Haki Bej" "1109:Haki Yeşil" 883:Kamuflaj`. Pin saatleri: kapak hemen sonra, sayfalar 00:37 00:52 01:08 01:22 01:52 02:22.
+- Reels: 010, 011 veya 012'den biri, şarkı Lofi Street veya Drift Skunk (Phonk ve Boom Bap son iki günde kullanıldı).
+30 Aralık 09:57'de Pinterest'te 4 eski logo pini (balık, selçuk, kedi, simit; başka sohbetin) silinmiş görünüyor, kimin sildiği belli değil. Bu 4 dışında yeni silinen olursa pinlemeyi durdur ve kullanıcıya yaz.
 29 Aralık'ta Pinterest gün boyu rate_limited verdi (hesap saatte yaklaşık 8 pin kaldırıyor, bütün sohbetler toplam). Kapak gönderiden sonra, kalan sayfalar geceye, boş dakikalara sıralandı. Pin sıralamadan önce o saatlerin yoğunluğuna bak.
 
 ## Yayınlananlar
@@ -61,3 +67,4 @@ Yok, 29 Aralık'ın üçü de yayınlandı. 30 Aralık için yeni konu ve ürün
 - 008, 29 Aralık 2026: https://www.instagram.com/p/DhiVAiLCu5x/ (pinleri 18:08 ve gece 01:22-04:07 arası sırada)
 - 009, 29 Aralık 2026: https://www.instagram.com/p/DhiefqHCmS4/ (pinleri 19:26 ve gece 04:37-08:02 arası sırada)
 - 009 Reels, 29 Aralık 2026 (643389928404502): https://www.instagram.com/reel/Dhieej6h5J8/
+- 010, 30 Aralık 2026: https://www.instagram.com/p/Dhks687G9QJ/ (pinleri 16:18 ve gece 23:08-01:22 arası sırada)
