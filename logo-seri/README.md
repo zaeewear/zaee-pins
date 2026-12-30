@@ -118,3 +118,9 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - 30 Aralık: kullanıcı numaralı listede 8-23 için "hepsi iptal" dedi (torque, territory, ignition, heat, asit, paradise, district, bandana, leopar, lav, holo, tekrar, kot, airbrush, metal, tape); `elenen/` klasöründe, yayınlanmaz. Kalan 1-7 (`secim/kalan-1-7.jpg`): dynasty, motors, highway, works, nomad, riders, speedway; bunlar da kullanıcı "paylaş" demeden gitmez.
 - 30 Aralık: 1 dynasty, 6 riders, 7 speedway da iptal (`elenen/`). Kullanıcı onayıyla yalnız 80 motors, 86 highway, 83 works, 78 nomad saatte 1 yayınlanır.
 - 30 Aralık 16:50: 4 works de iptal. Yayına giden son üç: motors (16:48), highway (17:50), nomad (18:50). Stok boş; yeni iş yalnız kullanıcı örnek atınca.
+
+## ÖRNEK SERİSİ (30 Aralık 17:00'den beri geçerli yön)
+- Kullanıcı 3 ekran görüntüsüyle 20'den fazla örnek attı: "hepsini bize göre ayarla, bana at, onay verdikten sonra paylaşacağız, çok dikkatli ol, sakın bozma". Onaysız pin YOK.
+- `ornek/`: `r3.py` gerçek ışık (bpy/Cycles + polyhaven HDR), `hf.py` elle çizilmiş harfler, `o1`-`o6` tasarımlar, `dizi.py` numaralı liste. Onaya sunulanlar `onay/NN-ad.jpg`.
+- 1-11 onaya sunuldu (17:35): disli, sivi, keskin, finest, alev, sessiz, kart, kemer, damga, serif, hiz. Kalanlar 12'den devam eder.
+- Fotoğraf isteyenler (kaplan, eldiven, maske, kartal) SDXL-Lightning ile (openrail++) üretilip baskı işlenir; marka, yıl ve yaş sınırı logosu yazılmaz.
