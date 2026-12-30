@@ -68,3 +68,5 @@ Boş pin saatleri (29 Aralık 09:05 itibarıyla): 2M Motive için 30 Aralık 21:
 Boş pin saatleri (30 Aralık 09:05): ekose gömlek için 30 Aralık 23:25, bere için 30 Aralık 23:55 veya 31 Aralık 10:41, bordo cropped için 31 Aralık 15:00 veya 18:15. Önce list_schedules'a bak.
 
 31 Aralık KURULU (30 Aralık 18:23): 09:00 = 7915 (018), 13:00 = 7917 (019), 19:00 = 7918 (020). Videolar commit 2cae11daffc0d082f0a08a5d0c39c007b469b39f. YENİDEN YAYINLAMA.
+
+Boş pin saatleri (30 Aralık 19:05): 1 Ocak 01:32 ve 02:32 (İstanbul); 31 Aralık dolu. Önce list_schedules'a bak.
