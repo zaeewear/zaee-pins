@@ -107,3 +107,11 @@ Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rat
 30 Aralik 02:49'da hesaptaki gece pinleri baska bir sohbetce 10 dakikalik duzene cekildi; bizim 8 kolaj 31 Ara 20:55 - 1 Oca 04:55 arasina kaydi (iptal degil, TEKRAR PLANLAMA).
 
 30 Aralik aksami: 20 kolaj (29 Bugday, 31, 32, 33, 34, 35 Siyah) + Pembe bere (cikartma sayfasi, `araclar/bere4.py`) 30 Ara 22:50 - 31 Ara 23:32 arasina takvimlendi (`planlandi`). Siradaki: 35 Cherry Beyaz, 36 Basic. PinBridge asistan istegi 1762/2000, 4 Ocak 03:00te sifirlanir: az cagri yap.
+
+## YENI TARZ (30 Aralik 2026 aksami; eski kolaj tarzinin yerine gecer)
+Kullanici kolajlara "cok cirkin" dedi: yazi bari, detay karesi, yarim gorunen urun, duzeltilmemis foto olmaz.
+- Tek gercek fotograf, 2000x3000 (2:3), urun TAM gorunur. Slogan, bar, desenli fon, kesip yapistirma, detay karesi YOK. Yalniz minik ZAEE ve site adresi.
+- Isik, beyaz dengesi, renk, netlik duzeltilir (`araclar/sade.py`; bere icin `araclar/sadebere.py`). Urunun gercek rengi ve mankenin yuzu/bedeni degismez.
+- Her renkte farkli poz sec; urunun baskisi sirttaysa arkadan kare.
+- csv'de `yeniden` = eski tarzda hazirlanmisti, bu tarzda bastan yapilip paylasilacak. Dosyalar `kampanya/sade/`.
+- 30 Aralik'ta takvimdeki 29 pinin gorseli yenisiyle degistirildi, saatleri ayni.
