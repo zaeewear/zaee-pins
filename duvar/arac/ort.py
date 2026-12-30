@@ -62,7 +62,7 @@ def urun(slug,i):
     sys.path.insert(0,K);a=sys.argv;import kagit;return Image.fromarray(kagit.al(slug,i))
 def cek(loc,look,fov,exp=0,f=5.6,foc=None,roll=0,look_='AgX - Medium High Contrast'):
     c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);sc.collection.objects.link(o);sc.camera=o;o.location=loc;q=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y');o.rotation_euler=q.to_euler();o.rotation_euler.rotate_axis('Z',math.radians(roll));c.sensor_fit='HORIZONTAL';c.angle=math.radians(fov);c.dof.use_dof=True;c.dof.aperture_fstop=f;c.dof.focus_distance=foc or (Vector(look)-Vector(loc)).length
-    r=sc.render;r.engine='CYCLES';y=sc.cycles;y.samples=SPP;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.max_bounces=7;y.sample_clamp_indirect=5;y.adaptive_threshold=.02;r.resolution_x=W0;r.resolution_y=H0;v=sc.view_settings;v.view_transform='AgX';v.look=look_;v.exposure=exp;s=r.image_settings;s.file_format='PNG';s.color_depth='16';r.filepath=OUT;bpy.context.view_layer.update();bpy.ops.render.render(write_still=True)
+    r=sc.render;r.engine='CYCLES';y=sc.cycles;y.samples=SPP;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.max_bounces=7;y.sample_clamp_indirect=5;y.adaptive_threshold=.02;r.resolution_x=W0;r.resolution_y=H0;v=sc.view_settings;v.view_transform='AgX';v.look=look_;v.exposure=exp;s=r.image_settings;s.file_format='PNG';s.color_depth='16';r.filepath=OUT;bpy.context.view_layer.update();os.environ.get('HAZIR') or bpy.ops.render.render(write_still=True)
 def yapistir(D,kose,im,out,isi=1.):
     """özgün görseli dört dünya köşesine (sol-üst, sağ-üst, sağ-alt, sol-alt) birebir renkle basar"""
     P=np.float32([[(q:=wtc(sc,sc.camera,Vector(k))).x*W0,(1-q.y)*H0] for k in kose]);a=np.array(im.convert('RGB'))[...,::-1].astype('f4')/255;h,w=a.shape[:2]
@@ -73,3 +73,16 @@ def yapistir(D,kose,im,out,isi=1.):
     wr=cv2.resize(wr,(W0,H0),interpolation=cv2.INTER_AREA);m=cv2.resize(m,(W0,H0),interpolation=cv2.INTER_AREA)[...,None];return D*(1-m)+wr*isi*m,m
 def oku():return cv2.imread(OUT)[...,:3].astype('f4')/255
 def yaz(D):cv2.imwrite(OUT.replace('.png','.jpg'),np.uint8(np.clip(D,0,1)*255+.5),[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+
+def logo_cizgi(slug):
+    """logonun düz kenarlı çokgenleri: [(dış çizgi 0..1 genişlikte)], yükseklik oranı"""
+    q=np.array(urun(slug,1).convert('L'));ys,xs=np.nonzero(q<110);q=q[max(ys.min()-3,0):ys.max()+4,max(xs.min()-3,0):xs.max()+4];k=8;a=cv2.GaussianBlur(cv2.resize(q,None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC),(0,0),k*.6)
+    C,_=cv2.findContours(np.uint8(a<128)*255,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);P=[cv2.approxPolyDP(c,q.shape[0]*k*.05,True)[:,0].astype('f8') for c in C if cv2.contourArea(c)>400];T=np.concatenate(P);m=T.min(0);w=np.ptp(T[:,0]);P=[(p-m)/w for p in P];T=np.concatenate(P)
+    for e in(0,1):  # aynı hizadaki köşeleri tek çizgiye oturt
+        o=np.argsort(T[:,e]);g=[[o[0]]]
+        for i in o[1:]:(g[-1].append(i) if T[i,e]-T[g[-1][0],e]<.010 else g.append([i]))
+        for i in g:T[i,e]=T[i,e].mean()
+    k=np.cumsum([len(p) for p in P])[:-1];return np.split(T,k),np.ptp(T[:,1])
+def logo(slug,w,ink):
+    """ZAEE logosu, her boyda keskin: (renk görseli, maske)"""
+    P,o=logo_cizgi(slug);h=int(np.ceil(w*o));M=np.zeros((h*4,w*4),'u1');[cv2.fillPoly(M,[np.int32(np.round(p*w*4))],255) for p in P];return Image.new('RGB',(w,h),ink),Image.fromarray(cv2.resize(M,(w,h),interpolation=cv2.INTER_AREA))

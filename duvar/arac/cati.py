@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,'/tmp/claude-0/s/147736879047/scratchpad/s')
 from ort import *
 R=random.Random(12);SL='sunset-baskili-oversize-sweatshirt'
 f=urun(SL,0);w,h=f.size;y=int(.0*h);k=f.crop((0,y,w,y+w));A=Image.new('RGB',(w*2,w),(46,88,160));A.paste(k,(0,0))
-lg=urun(SL,1).convert('L');q=np.array(lg);ys,xs=np.nonzero(q<110);lg=lg.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));lw=int(w*.66);l2=lg.resize((lw,int(lw*lg.height/lg.width)),Image.LANCZOS).point(lambda v:255-v);A.paste((248,246,240),(w+(w-lw)//2,(w-l2.height)//2),l2);A.save('tex/cati.png')
+c,a=logo(SL,int(w*.66),(248,246,240));A.paste(c,(w+(w-c.width)//2,(w-c.height)//2),a);A.save('tex/cati.png')
 BW,BH=7.4,3.7;x0,z0=-3.7,2.75;x1,z1=x0+BW,z0+BH
 al=simple('celik',(.09,.095,.10),.5,.7);gal=simple('galv',(.42,.43,.44),.42,.9);bz=simple('cerceve',(.82,.81,.78),.45)
 m,nt,b=mat('afis');t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(K+'tex/cati.png');nt.links.new(t.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.55
