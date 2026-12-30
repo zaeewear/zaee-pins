@@ -105,3 +105,5 @@ Neden: 27 Aralik gecesi baska bir sohbet 28 pini birden gonderdi, Pinterest `rat
 29 Aralik aksami: 20 kolaj + Lacivert bere (gokyuzu haritasi, `araclar/bere3.py`) 29 Ara 21:50 - 30 Ara 10:22 arasina bos dakikalara takvimlendi (`planlandi`). Yayinlaninca `yayinlandi` yapilir.
 
 30 Aralik 02:49'da hesaptaki gece pinleri baska bir sohbetce 10 dakikalik duzene cekildi; bizim 8 kolaj 31 Ara 20:55 - 1 Oca 04:55 arasina kaydi (iptal degil, TEKRAR PLANLAMA).
+
+30 Aralik aksami: 20 kolaj (29 Bugday, 31, 32, 33, 34, 35 Siyah) + Pembe bere (cikartma sayfasi, `araclar/bere4.py`) 30 Ara 22:50 - 31 Ara 23:32 arasina takvimlendi (`planlandi`). Siradaki: 35 Cherry Beyaz, 36 Basic. PinBridge asistan istegi 1762/2000, 4 Ocak 03:00te sifirlanir: az cagri yap.
