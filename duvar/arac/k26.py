@@ -8,13 +8,13 @@ z.gecis(a,m,L,R,(W-w)//2,480,b1=.11,b2=.215,eg_=.07,seed=6);z.yazi('üç renk ta
 A,F_=z.bas();Image.fromarray(A).save('tex/k26.png');Image.fromarray(F_).save('tex/k26f.png')
 # ekran: taş haritası. Her taşın yeri fotoğraftan ızgarayla örneklenir
 b=al(S,8);H0,W0=b.shape[:2];c=b[int(.36*H0):int(.53*H0),int(.27*W0):int(.73*W0)][110:520,90:1060].astype('f4');f=2.0;c=cv2.resize(c,None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC);ch,cw=c.shape[:2]
-mk=np.uint8(cv2.GaussianBlur(c,(0,0),1.5).max(2)>88);mk=cv2.morphologyEx(mk,cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(15,15)));mk=cv2.morphologyEx(mk,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(9,9)));g=cv2.GaussianBlur(cv2.medianBlur(np.uint8(c.clip(0,255)),17).astype('f4'),(0,0),3);SW,SH=2800,1900;K=3;im=Image.new('RGB',(SW,SH),(44,46,53));d=ImageDraw.Draw(im);k=1.2;ox,oy=(SW-cw*k)/2+90,560
+mk=np.uint8(cv2.GaussianBlur(c,(0,0),1.5).max(2)>88);mk=cv2.morphologyEx(mk,cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(15,15)));mk=cv2.morphologyEx(mk,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(9,9)));mk=cv2.dilate(mk,np.ones((7,3),'u1'));g=cv2.GaussianBlur(cv2.medianBlur(np.uint8(c.clip(0,255)),17).astype('f4'),(0,0),3);SW,SH=2800,1900;K=3;im=Image.new('RGB',(SW,SH),(44,46,53));d=ImageDraw.Draw(im);k=1.2;ox,oy=(SW-cw*k)/2+90,560
 for x in range(int(ox)-100,int(ox+cw*k)+90,56):d.line([(x,oy-110),(x,oy+ch*k+110)],fill=(76,79,90),width=2)
 for y in range(int(oy)-110,int(oy+ch*k)+111,56):d.line([(ox-100,y),(ox+cw*k+72,y)],fill=(76,79,90),width=2)
 s_=15.6;say={'k':0,'g':0,'m':0};o=Image.new('RGB',(SW*2,SH*2));o.paste(im.resize((SW*2,SH*2)));D=ImageDraw.Draw(o)
 for jj in range(int(ch/s_)+1):
     for ii in range(int(cw/s_)+1):
-        x,y=(ii+.5)*s_,(jj+.5)*s_+5
+        x,y=(ii+.5)*s_,(jj+.5)*s_+4
         if x>=cw or y>=ch:continue
         r_,g_,b_=g[int(y),int(x)];mx=max(r_,g_,b_)
         if not mk[int(y),int(x)]:continue
