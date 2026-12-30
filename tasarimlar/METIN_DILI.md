@@ -27,3 +27,4 @@ Kullanıcı, 28 Aralık 2026, pano sohbeti üzerinden iletildi: "herkese söyle 
 - Saat doluysa (başka sohbetin pini 10 dakikadan yakınsa) kendi pinini en yakın boş dakikaya kaydır, başkasınınkine dokunma.
 
 - 29 Aralık 2026 (kullanıcı, poster sohbeti: "devam et sen takılma pine falan"): poster görevi, başka pinler hız sınırında bekliyor diye günlük planı durdurmaz. Aralık yine yaklaşık 10 dakika. Başarısız, silinen pin veya spam uyarısında durma kuralı aynen geçerli.
+- 30 Aralık 2026 (kullanıcı, poster sohbeti: "Devam sem"): 29-30 Aralık arasındaki 7 başarısız pin (4 hız sınırı, 2 video zaman aşımı, 1 kayıt reddi) ve 30 Aralık sabahı silinen 4 logo pini bildirildi, devam dedi; poster görevi bunlar için yeniden durmaz. Yeni bir hata, silinme veya spam uyarısında durma kuralı geçerli.
