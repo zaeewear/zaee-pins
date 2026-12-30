@@ -35,9 +35,9 @@ def pembe():    # üç satır, pembe krom içinde taş
     for s,x,y,w,r in(('Zaee',1140,1010,1330,-4),('Dream',1210,1500,1720,-3),('Club',1230,1980,1200,-4)):m=np.maximum(m,put(text(s,'chango' if 0 else 'spicyrice',900,.02),x,y,w,None,r))
     def kalp(x,y,s,a):
         u=((X-x)*np.cos(a)+(Y-y)*np.sin(a))/s;v=-(-(X-x)*np.sin(a)+(Y-y)*np.cos(a))/s+.1;return aa(-((u*u+v*v-1)**3-u*u*v**3)*s*.25,2)
-    kl=np.max([kalp(2030,960,120,.25),kalp(400,1960,125,-.25),kalp(2040,2010,125,.2)],0);ic=np.maximum(m,kl);k=dik(grow(ic,40),12);k2=dik(grow(ic,68),16)
-    a=render3(bev(k2,26,.6),k2,{'Base Color':(.85,.80,.92,1),'Metallic':1,'Roughness':.06},'studio_small_08',rot=180,guc=1.5,spp=24,st=3);b=render3(gf(bev(k,34,.6),2),k,{'Base Color':(.90,.012,.19,1),'Metallic':1,'Roughness':.08,'Coat Weight':1},'studio_small_08',rot=0,guc=2.,spp=24,st=3)
-    im=over(zemin('#040304'),film(a),k2);im=over(im,film(b),k);im=im*(1-(grow(ic,6)*(1-ic)*.6)[...,None]);im=over(im,pirlanta(m,25,3,kap=1.6),m);im=over(im,pirlanta(kl,40,7,(1,.10,.38),1.5),kl);im=parilti(im,m,60,4)
+    kl=np.max([kalp(2030,960,120,.25),kalp(400,1960,125,-.25),kalp(2040,2010,125,.2)],0);ic=np.maximum(m,kl);from scipy.ndimage import binary_fill_holes as bf;k=dik(grow(1-grow(1-bf(grow(ic,95)>.5).astype('f4'),58),2),14);k=np.maximum(k,grow(ic,24));k2=dik(grow(k,30),10)
+    a=render3(bev(k2,26,.6),k2,{'Base Color':(.85,.80,.92,1),'Metallic':1,'Roughness':.06},'studio_small_08',rot=180,guc=1.5,spp=24,st=3);b=render3(gf(bev(k,34,.6),2),k,{'Base Color':(1,.03,.30,1),'Metallic':1,'Roughness':.08,'Coat Weight':1},'studio_small_08',rot=0,guc=2.,spp=24,st=3)
+    im=over(zemin('#040304'),film(a),k2);im=over(im,film(b),k);im=im*(1-(grow(ic,6)*(1-ic)*.6)[...,None]);im=over(im,pirlanta(m,25,3,kap=2.3),m);im=over(im,pirlanta(kl,40,7,(1,.14,.45),2.2),kl);im=parilti(im,m,60,4)
     for x,y,r in((520,850,190),(1990,1330,180),(470,1500,140),(1720,2110,150),(1030,1180,120)):im=pul(im,x,y,r,1,(1,.93,.97))
     save(isik(im,.15,.9),'pembe')
 def plaka():    # kabartma plaka + dikenli tel
@@ -48,12 +48,12 @@ def plaka():    # kabartma plaka + dikenli tel
     pas=np.clip((noise(90,21,4)+.6*n2-1.35-.8*np.exp(-np.clip(sdf(p),0,None)/40)*-1)*1.4,0,1)
     l=np.zeros((H,W),'f4');l=np.maximum(l,put(text('STREET','playfair-display',500,.02),760,1215,520,108));l=np.maximum(l,put(text('CULTURE','playfair-display',500,.02),1640,1215,520,108))
     col=over(col,full('#B00F1C')**2.2,l*aa((1.9-n2*.7-noise(60,31,2)*.5)*2));s=put(text('Z-26','big-shoulders-display',500,.06),1200,1222,150,70);col=over(col,full('#1B2A55')**2.2,s)
-    col=over(col,full('#13235A')**2.2,z*aa((2.0-n2*.75-noise(70,33,2)*.55)*2));al=yc(cx,1836,900,84,10);a2=put(text('MADE FOR THE STREET','saira',500,.10),cx,1836,760,36);col=over(col,np.ones((H,W,3),'f4')*.12,a2)
+    col=over(col,full('#13235A')**2.2,z*aa((2.0-n2*.75-noise(70,33,2)*.55)*2));al=yc(cx,1836,900,84,10);a2=put(text('MADE FOR THE STREET','saira',500,.10),cx,1836,760,36);col=over(col,np.ones((H,W,3),'f4')*.03,a2)
     col=over(col,np.ones((H,W,3),'f4')*np.array([.16,.055,.018],'f4'),pas*.85)
     for x in(620,1780):
         for y in(1165,1838):
             q=np.hypot(X-x,Y-y);col=over(col,np.ones((H,W,3),'f4')*.25,aa(27-q));hy=np.maximum(hy,(aa(27-q)*(54+np.sqrt(np.clip(27*27-q*q,0,None))*.4)));hy=np.where((np.abs(Y-y-(X-x)*.4)<4)&(q<20),hy-9,hy)
-    r=render3(gf(hy,1.2),p,{'Metallic':.35,'Roughness':.42,'Coat Weight':.25,'Coat Roughness':.3},'studio_small_03',rot=40,guc=1.1,spp=32,st=2,renk=col,cards=((-3,-2,3,1,1,120,(1,.97,.92)),))
+    r=render3(gf(hy,1.2),p,{'Metallic':.0,'Roughness':.5,'Specular IOR Level':.35},'studio_small_03',rot=40,guc=.42,spp=32,st=2,renk=col,cards=((-3,-2,3,1,1,45,(1,.97,.92)),))
     im=zemin('#070707');sh=cv2.resize(gf(cv2.resize(np.roll(p,26,0),(600,750)),12),(W,H));im*=(1-.6*sh)[...,None];im=over(im,film(r),p)
     # tel
     T=np.zeros((H,W),'f4');Th=np.zeros((H,W),'f4');rng=np.random.default_rng(4)

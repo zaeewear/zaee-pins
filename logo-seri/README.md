@@ -124,3 +124,4 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - `ornek/`: `r3.py` gerçek ışık (bpy/Cycles + polyhaven HDR), `hf.py` elle çizilmiş harfler, `o1`-`o6` tasarımlar, `dizi.py` numaralı liste. Onaya sunulanlar `onay/NN-ad.jpg`.
 - 1-11 onaya sunuldu (17:35): disli, sivi, keskin, finest, alev, sessiz, kart, kemer, damga, serif, hiz. Kalanlar 12'den devam eder.
 - Fotoğraf isteyenler (kaplan, eldiven, maske, kartal) SDXL-Lightning ile (openrail++) üretilip baskı işlenir; marka, yıl ve yaş sınırı logosu yazılmaz.
+- 12-24 onaya sunuldu (18:30): kaplan, eldiven, maske, kartal, yildiz5, pembe, plaka, oval, capraz, duygu, tag, boya, nova. Kaplan/eldiven/maske/kartalın temel görseli yapay zekâ ile üretildi. Kullanıcı numara söylemeden hiçbiri paylaşılmaz.

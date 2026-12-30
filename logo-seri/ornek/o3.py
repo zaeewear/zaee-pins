@@ -31,7 +31,7 @@ def duygu():   # koyu krom, pembe ince kontur
     B=[(330,1080,520,760),(800,1130,480,620),(1240,1130,430,620),(1640,1060,470,800)]
     ms=kelime('ZAEe','dis',B,f,sk=.06,yum=13);ms=[grow(q,6) for q in ms];m=ust(ms,8);h=np.max([inflate(q)*1.5 for q in ms],0)
     c=render3(gf(h,3),m,{'Base Color':(.42,.47,.53,1),'Metallic':1,'Roughness':.09},'studio_small_08',rot=180,guc=1.35,spp=32)
-    d=sdf(np.max(ms,0));d=gf(d,8);from scipy.ndimage import binary_fill_holes as bf;dl=bf(d>-44);d=np.where(dl&(d<-44+30)&~(edt(dl)<34),0,d);im=zemin('#050506');im=over(im,full('#F0579B'),aa(3.2-np.abs(d+44)));im=over(im,full('#000000'),grow(np.max(ms,0),16));im=over(im,film(c),m);save(isik(im,.15,.85),'duygu')
+    d=sdf(np.max(ms,0));d=gf(d,8);from scipy.ndimage import binary_fill_holes as bf;d=gf(sdf(bf(d>-44).astype('f4')),4)-44;im=zemin('#050506');im=over(im,full('#F0579B'),aa(3.2-np.abs(d+44)));im=over(im,full('#000000'),grow(np.max(ms,0),16));im=over(im,film(c),m);save(isik(im,.15,.85),'duygu')
 def keskin():  # elmas kesim gotik, kırmızı
     B=[(260,1000,520,840),(760,1000,540,840),(1270,1000,430,840),(1700,1000,440,840)]
     ms=kelime('ZAEE','gotik',B);m=ust(ms,6);M=np.max(ms,0);k=grow(M,30);h=np.max([sert(q,.85) for q in ms],0);hk=sert(k,.8)
