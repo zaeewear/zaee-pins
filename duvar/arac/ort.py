@@ -28,7 +28,7 @@ def kutu(x0,x1,y0,y1,z0,z1,m,bv=.004):
     if bv:q=o.modifiers.new('b','BEVEL');q.width=bv;q.segments=3
     return o
 def tel(P,r,m,cyc=False):
-    c=bpy.data.curves.new('t','CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=6;s=c.splines.new('POLY');s.points.add(len(P)-1)
+    c=bpy.data.curves.new('t','CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=6;c.use_fill_caps=True;s=c.splines.new('POLY');s.points.add(len(P)-1)
     for p,q in zip(s.points,P):p.co=(*q,1)
     s.use_cyclic_u=cyc;s.use_smooth=True;c.materials.append(m);o=bpy.data.objects.new('t',c);sc.collection.objects.link(o);return o
 def egri(P,n=12):
