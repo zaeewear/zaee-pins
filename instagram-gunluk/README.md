@@ -47,9 +47,7 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 30 Aralık: Signature Taşlı (bordo).
 
 ## Hazır bekleyenler
-30 Aralık için sayfalar hazır ve kontrol edildi, commit c3f1a7e37dbadfd12472515731f6c4ecfc03589d:
-- 012-kamuflaj-ama-gorun, 19:00. Stok: `1093:Kamuflaj 997:Siyah 997:Füme 1066:Gri 1109:Kamuflaj "1109:Haki Bej" "1109:Haki Yeşil" 883:Kamuflaj`. Pin saatleri: kapak hemen sonra, sayfalar 00:37 00:52 01:08 01:22 01:52 02:22.
-- Reels: `010-deri-ceket-vakti/reel.mp4` hazır ve kontrol edildi, 19:00 gönderisinden sonra. Şarkı Lofi Street 544713431841568.
+Yok, 30 Aralık'ın üçü de yayınlandı. 31 Aralık için yeni konu, ürün ve bere gerekir (sıradaki no 013).
 30 Aralık sabahı silinen 4 logo pinini (balık, selçuk, kedi, simit) kullanıcı kendisi sildi: "Ben sildim onlar kötüydü". Pinlemeye engel değil.
 29 Aralık'ta Pinterest gün boyu rate_limited verdi (hesap saatte yaklaşık 8 pin kaldırıyor, bütün sohbetler toplam). Kapak gönderiden sonra, kalan sayfalar geceye, boş dakikalara sıralandı. Pin sıralamadan önce o saatlerin yoğunluğuna bak.
 
@@ -68,3 +66,5 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 009 Reels, 29 Aralık 2026 (643389928404502): https://www.instagram.com/reel/Dhieej6h5J8/
 - 010, 30 Aralık 2026: https://www.instagram.com/p/Dhks687G9QJ/ (pinleri 16:18 ve gece 23:08-01:22 arası sırada)
 - 011, 30 Aralık 2026: https://www.instagram.com/p/Dhk3oAmmwcS/ (pinleri 18:10 ve gece 01:50-03:22 arası sırada)
+- 012, 30 Aralık 2026: https://www.instagram.com/p/DhlD2zBG85d/ (pinleri 19:30 ve gece 03:37-07:25 arası sırada)
+- 010 Reels, 30 Aralık 2026 (Lofi Street 544713431841568): https://www.instagram.com/reel/DhlEQEgu4tR/
