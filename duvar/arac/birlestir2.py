@@ -9,7 +9,7 @@ pk=np.median(U[(A>.99)&(M[...,0]<.01)],0);w=A*(np.abs(U-pk).max(2)<.05)*(1-M[...
 if pk.mean()<.5:
     # koyu kâğıt: taş parıltısı ve boya ışık sanılmasın, yüzeye yumuşak eğri oturt
     H,W=A.shape;y,x=np.mgrid[:H,:W].astype('f4');x=x/W-.5;y=y/H-.5;T=np.stack([np.ones_like(x),x,y,x*x,x*y,y*y],2);v=w>.5;p=T[v][::97];q=L[v][::97];o_=q<np.percentile(q,90);c=np.linalg.lstsq(p[o_],q[o_],rcond=None)[0];s=(T@c).astype('f4')
-n=np.percentile(s[A>.99],88);s=np.clip(s/n,.35,1.03 if pk.mean()>.5 else 1.5)[...,None]
+ac=(A>.99)&(np.abs(U-pk).max(2)<.05) if pk.mean()>.5 else A>.99;n=np.percentile(s[ac],88);s=np.clip(s/n,.35,1.03 if pk.mean()>.5 else 1.5)[...,None]
 renk=cv2.GaussianBlur(d,(0,0),sg*20);P=U*s;r=d*(1-al)+(P*(1-M)+U*M)*al if True else d
 r=P*0+d*(1-al)+P*al*(1)+(U-U*s)*M
 if 'kumas' in sys.argv: r=d*(1-M)+U*M
