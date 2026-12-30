@@ -29,3 +29,8 @@ Sonraki adaylar: 2M Motive öteki renkler (30 gün bekle), Yıldız triko Pembe 
 Linkler: /premium-kontrast-dikis-detayli-oversize-zip-hoodie , /ekose-oversize-ic-tisort-detayli-gomlek , /zaee-nakisli-her-mevsim-giyilebilen-cropped-zip-hoodie
 kur.py'ye `golge=<satır>` eklendi: açık renkli üründe o satırdan aşağıda etek altı parlamasını atar. `fh` = manken boyu.
 Sonraki adaylar: VNM ve ZAEE Edition cropped zip, ZAEE Basic cropped, Ekose Gömlek Gri/Bordo/Haki. Tişörtler beyaz zeminde ön arka hazır ama kısa kollu manken yok.
+
+## 31 Aralık için hazır (30 Aralık 17:50)
+018 ZAEE Edition Siyah, 019 Yıldız Triko Pembe (stok 1'er), 020 VNM Lacivert. Linkler: /zaee-edition-nakisli-premium-oversize-cropped-zipper , /yildiz-desenli-oversize-triko-kazak , /vnm-nakisli-premium-oversize-cropped-zipper
+kur.py: pembe gibi açık desenli siyah üründe `golge=True` deseni SİLER, satır numarası ver; kenarda beyaz iz kalırsa `DAR` sözlüğüne piksel yaz.
+Beyaz zeminde ön+arka fotoğrafı olup hiç çıkmamış ürün azaldı (30 Aralık taraması, 533 ürün): ZAEE Basic Cropped (Gri/Lacivert/Bordo), Star Cropped Gri, Desenli Triko Siyah (2 beden). Bunlar bitince aynı ürünün FARKLI rengine geç (Raglan Siyah/Saks/Pembe, 2M Motive Pembe/Beyaz, Kontrast Siyah, NMT Siyah/Füme), en eski çıkandan başla.
