@@ -5,7 +5,10 @@ from PIL import Image
 import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-U={'016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(513,387),(580,450),(630,500),(663,540),(674,547),(680,548),(687,547),(699,540),(730,500),(780,450),(847,387),(872,360)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
+U={'018':dict(on='ed_on',dx=-12,fh=1115,ar='ed_ar',jean='buz',ac=.8,V=[(485,536),(500,556),(540,592),(590,640),(625,675),(640,694),(650,706),(660,712),(670,706),(680,694),(696,675),(731,640),(780,592),(820,556),(835,536)],ad='ZAEE Edition Cropped Zip Hoodie'),
+   '019':dict(on='kp_on',golge=1250,dx=-11,ar='kp_ar',jean='gri',ac=.8,V=[(552,360),(553,380),(560,405),(575,432),(600,460),(622,475),(660,481),(697,474),(720,460),(740,436),(752,410),(760,380),(761,360)],ad='Yıldız Desenli Oversize Triko Kazak'),
+   '020':dict(on='vn_on',dx=-12,fh=1115,ar='vn_ar',jean='buz',ac=.85,V=[(426,440),(435,450),(470,486),(505,522),(540,560),(565,586),(582,602),(592,611),(602,617),(612,611),(620,602),(635,586),(661,558),(696,523),(731,487),(764,450),(772,440)],ad='VNM Nakışlı Cropped Zip Hoodie'),
+   '016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(513,387),(580,450),(630,500),(663,540),(674,547),(680,548),(687,547),(699,540),(730,500),(780,450),(847,387),(872,360)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
    '017':dict(on='cb_on',golge=1130,dx=-12,fh=1115,ar='cb_ar',jean='gri',ac=.93,V=[(440,421),(480,468),(520,511),(560,540),(600,581),(623,604),(632,614),(638,622),(646,623),(656,614),(668,602),(700,572),(730,540),(760,515),(800,481),(840,438),(850,420)],ad='ZAEE Nakışlı Cropped Zip Hoodie'),
    '002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
    '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie'),
@@ -21,6 +24,7 @@ U={'016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(5
    '014':dict(on='mb_on',ar='mb_ar',jean='gri',ac=1.0,V=[(372, 310), (400, 340), (425, 366), (450, 397), (480, 432), (505, 464), (518, 482), (527, 485), (538, 482), (547, 464), (575, 434), (607, 397), (640, 355), (670, 312), (688, 285)],ad='2M Motive Taşlı Oversize Zip Hoodie'),
    '015':dict(on='dt_on',dx=-11,ar='dt_ar',jean='buz',ac=.8,V=[(466, 382), (470, 400), (480, 421), (500, 445), (520, 455), (540, 461), (560, 463), (580, 461), (600, 455), (620, 445), (642, 421), (652, 400), (656, 382)],ad='Diş Desenli Oversize Triko Kazak'),
    '012':dict(on='rg_on',dx=-11,ar='rg_ar',jean='gri',ac=1.0,V=[(507,424),(512,450),(529,481),(560,512),(607,523),(653,515),(693,484),(708,450),(710,424)],ad='Script Raglan Uzun Kollu Tişört')}
+DAR={'kp_on':3,'kp_ar':3}   # kenarda beyaz iz kalırsa kaç piksel daha içeriden kesilsin
 def kes(n,ac,S=2.,golge=False):
     im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255
     nw=(src.min(-1)<243)|(a>.5); lab=cv2.connectedComponentsWithStats(nw.astype('u1')); big=lab[1]==1+lab[2][1:,4].argmax()
@@ -31,7 +35,7 @@ def kes(n,ac,S=2.,golge=False):
         acik=((src.min(-1)>120)|~f).astype('u1'); l=cv2.connectedComponents(acik)[1]; g=(f&(l!=l[0,0])).astype('u1'); c=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((1,31)))*(abs(np.arange(g.shape[1])-g.shape[1]/2)<g.shape[1]*.05); f=f&((g>0)|(c>0)); f=cv2.morphologyEx(f.astype('u1'),cv2.MORPH_OPEN,np.ones((5,5)))>0
     # kolla gövde arası boşluk gerçek boşluksa açık kalsın
     hole=f&(a<.2)&(src.min(-1)>250); l=cv2.connectedComponentsWithStats(hole.astype('u1')); f=f&~np.isin(l[1],[i for i in range(1,l[0]) if l[2][i,4]>1500])
-    f=cv2.erode(f.astype('u1'),np.ones((3,3))); al=np.clip((G(f,.9)-.25)/.6,0,1)
+    f=cv2.erode(f.astype('u1'),np.ones((3+2*DAR.get(n,0),)*2)); al=np.clip((G(f,.9)-.25)/.6,0,1)
     core=cv2.erode(f,np.ones((5,5))); w=G(core,2.); fill=np.dstack([G(src[...,i]*core,2.)/np.maximum(w,1e-3) for i in range(3)]); edge=((f>0)&(core==0))&(src.min(-1)>200)&(w>.02)
     rgb=255*(np.clip(src/255,0,1)**ac)
     h,wd=al.shape; sz=(int(wd*S),int(h*S)); rgb=cv2.resize(rgb,sz,interpolation=cv2.INTER_LANCZOS4); al=cv2.resize(al,sz,interpolation=cv2.INTER_CUBIC)
