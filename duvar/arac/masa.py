@@ -13,10 +13,10 @@ def boru(P,m,seg=40,smooth=True):
     for i in range(len(P)-1):
         for k in range(seg):q=(k+1)%seg;f.append((i*seg+k,(i+1)*seg+k,(i+1)*seg+q,i*seg+q))
     f.append(tuple(range(seg)));f.append(tuple(range((len(P)-1)*seg,len(P)*seg))[::-1]);return obj('boru',v,f,m,smooth=smooth)
-def kursun(x,y,rot,col=(.02,.05,.13),z=0,L=.165):
+def kursun(x,y,rot,col=(.02,.05,.13),z=0,L=.165,uc=None):
     r=.0037;b=boru([(0,r),(L,r)],simple('kb%f'%x,col,.28,0,Coat_Weight=.6),6,False)
     m,nt,bs=mat('ahsap');nt.links.new(mixc(nt,ramp(nt,noisen(nt,260,4,.15,1),.3,.7,0,1),(.62,.40,.22),(.74,.52,.32)),bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.75
-    w=boru([(L,r*.98),(L+.0165,.0011)],m,30);g=boru([(L+.0165,.0011),(L+.0218,.00018)],simple('grafit',(.035,.035,.04),.38,.3),20);d=boru([(-.0035,r*.8),(-.0025,r*1.0),(0,r*1.02)],simple('uc',(.75,.72,.66),.4),30)
+    w=boru([(L,r*.98),(L+.0165,.0011)],m,30);g=boru([(L+.0165,.0011),(L+.0218,.00018)],(simple('uc%f%f'%(x,y),uc,.6,0) if uc else simple('grafit',(.035,.035,.04),.38,.3)),20);d=boru([(-.0035,r*.8),(-.0025,r*1.0),(0,r*1.02)],simple('uc',(.75,.72,.66),.4),30)
     yerles([b,w,g,d],x,y,z+r*.9,rot);return b
 def keceli3(x,y,rot,col,z=0,kapak=True):
     gv=simple('govde%f'%x,(.80,.80,.79),.32,0,Coat_Weight=.3);c=simple('kap%f'%x,tuple(col),.30,0,Coat_Weight=.4);r=.0078
