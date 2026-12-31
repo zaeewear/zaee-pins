@@ -23,5 +23,9 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Referanstaki kişiler kullanılmaz. Kişiler ZAEE çekimlerindeki mankenlerden, arkadan ya da yüzü görünmeden; tanınmaz.
    - Kıyafet sade: siyah veya beyaz tişört, hoodie ya da zip; kapüşonu ZAEE nakışlı hoodie olabilir.
    - Föy başlıkları ZAEE. Her seferinde pano, föyler, kumaşlar ve ortam değişir.
+7. **Karakalem teknik çizim** (`7-karakalem-teknik.jpg`): beyaz kâğıtta gölgeli karakalem, tam boy takım (hoodie + bol eşofman); çevresinde daire ve kutu içinde detay büyütmeleri (bel ribanası, manşet, kalıp parçası, paça ve ayakkabı), oklarla ürüne bağlı. Kenarlarda soluk kahverengi mürekkeple defter notları ve küçük teknik çizimler.
+   - Konsept 2'den farkı: gri karakalem gölgeleme, büyüteçli detaylar, eskiz defteri havası.
+   - Referanstaki yazılar anlamsız; bizde bütün notlar okunur ve anlamlı Türkçe. Çark ve devre yerine tekstil çizimleri (kalıp, dikiş, iğne, iplik).
+   - Yüz tanınmaz ya da boş bırakılır. Her üründe duruş, detaylar ve notlar değişir.
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
