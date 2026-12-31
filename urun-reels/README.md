@@ -77,9 +77,10 @@ Sonra: "Boynu uzatma, hoodie havada durmasın, omza otursun." Boyun UZATILMAZ. K
 
 31 Aralık YENİDEN KURULDU: 13:00 ve 19:00 numaraları kayit.csv'de; 7917, 7918, 8962 iptal.
 
-## Pinbridge haftalık istek hakkı bitti (31 Aralık 11:45)
-Growth planındaki haftalık 2.000 istek doldu, 4 Ocak Pazartesi sıfırlanıyor. O güne kadar pin planlanamaz ve takvim okunamaz: tekrar tekrar deneme, üst paket alma, başka yoldan pin atma. Reels'ler normal çıkar.
-Pini BEKLEYENLER (4 Ocak 11:43 çalışmasında, önce list_schedules, sonra boş saatlere): 019 Yıldız Triko Pembe, 020 VNM Lacivert (reel-2.mp4, gorsel-2.png) ve o güne kadar çıkan her yeni Reels (kayit.csv'de "pin bekliyor"). Kaçan günlerin beresi toplu atılmaz; 4 Ocak'ta günlük tek bereyle devam. Bere adayı: Star Lacivert (31 Aralık stok 6).
+## Pinbridge (31 Aralık 20:08)
+Kullanıcı planı yükseltti, istekler açık. Pinler yine her Reels'ten hemen sonra planlanır. 019 = 2 Ocak 14:17, 020 = 2 Ocak 15:23 planlandı. 31 Aralık beresi atlandı, telafi yok; 1 Ocak 11:43'te günlük bereyle devam.
+Bere seçerken: Star Lacivert 29-30 Aralık'ta çıktı; Zstudio renkleri, Star Pembe 02 ve Star Siyah 1 Ocak'ta başka sohbetlerin takviminde.
+Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonrası. Önce list_schedules'a bak.
 
-1 Ocak KURULU (31 Aralık 17:50): 09:00 = 9503 (021), 13:00 = 9504 (022), 19:00 = 9505 (023). Videolar commit 0c10ae16bd440cfd092c9454f9a4c5f0b15cfc2e. YENİDEN YAYINLAMA. Pinleri 4 Ocak'ta: 021 Hoodies, 022 Rhinestone, 023 Hoodies panosu.
+1 Ocak KURULU (31 Aralık 17:50): 09:00 = 9503 (021), 13:00 = 9504 (022), 19:00 = 9505 (023). Videolar commit 0c10ae16bd440cfd092c9454f9a4c5f0b15cfc2e. YENİDEN YAYINLAMA. Pinleri yayından sonra: 021 Hoodies, 022 Rhinestone, 023 Hoodies panosu.
 2 Ocak adayları: ZAEE Basic Cropped Lacivert, Raglan Saks/Pembe, 2M Motive Pembe, Kontrast Siyah. Desenli Triko Siyah'tan toplam 2 adet kaldı, alma.
