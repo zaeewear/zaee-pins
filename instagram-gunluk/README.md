@@ -45,9 +45,15 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 28 Aralık: Signature Lacivert (Zstudio Koyu Kırmızı o gün başka sohbette vardı; görseli hazır, sonraya kaldı).
 
 - 30 Aralık: Signature Taşlı (bordo).
+- 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-Yok, 30 Aralık'ın üçü de yayınlandı. 31 Aralık için yeni konu, ürün ve bere gerekir (sıradaki no 013).
+- 014-son-dokunus-aksesuar: 31 Aralık 16:00 paylaşımı (15:20 çalışması).
+- 015-bir-ocak-rahat: 31 Aralık 19:00 paylaşımı (18:20 çalışması), ardından aynı klasördeki reel.mp4, şarkı Drift Skunk 1039098790480932.
+- Sıradaki yeni no 016.
+
+**Pinterest bekleyenler:** PinBridge haftalık 2.000 istek hakkı 31 Aralık'ta bitti, 4 Ocak 2027 Pazartesi yenileniyor. O zamana kadar her günün bütün sayfaları ve beresi `pinterest-bekleyen.json` dosyasına eklenir (metin, pano, link hazır). Hak yenilenince `create_schedule` ile en az 10 dakika arayla sırala, gönderileni `durum: sirada` yap. Önce stok ve fiyatı bir daha doğrula. Paket satın alma. PinBridge çağrılarını az tut.
+Ürün seçerken sayfanın `<title>` etiketine ve adresine de bak: adı temizlenmiş bazı ürünlerde hâlâ "(Ön Sipariş)" yazıyor (938, 939, 1048), bunları kullanma. Verona gömlekte başka marka nakışı var, kullanma.
 30 Aralık sabahı silinen 4 logo pinini (balık, selçuk, kedi, simit) kullanıcı kendisi sildi: "Ben sildim onlar kötüydü". Pinlemeye engel değil.
 29 Aralık'ta Pinterest gün boyu rate_limited verdi (hesap saatte yaklaşık 8 pin kaldırıyor, bütün sohbetler toplam). Kapak gönderiden sonra, kalan sayfalar geceye, boş dakikalara sıralandı. Pin sıralamadan önce o saatlerin yoğunluğuna bak.
 
@@ -68,3 +74,4 @@ Yok, 30 Aralık'ın üçü de yayınlandı. 31 Aralık için yeni konu, ürün v
 - 011, 30 Aralık 2026: https://www.instagram.com/p/Dhk3oAmmwcS/ (pinleri 18:10 ve gece 01:50-03:22 arası sırada)
 - 012, 30 Aralık 2026: https://www.instagram.com/p/DhlD2zBG85d/ (pinleri 19:30 ve gece 03:37-07:25 arası sırada)
 - 010 Reels, 30 Aralık 2026 (Lofi Street 544713431841568): https://www.instagram.com/reel/DhlEQEgu4tR/
+- 013, 31 Aralık 2026: https://www.instagram.com/p/Dhm6ZMciiw9/
