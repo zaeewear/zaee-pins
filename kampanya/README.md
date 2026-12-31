@@ -115,3 +115,5 @@ Kullanici kolajlara "cok cirkin" dedi: yazi bari, detay karesi, yarim gorunen ur
 - Her renkte farkli poz sec; urunun baskisi sirttaysa arkadan kare.
 - csv'de `yeniden` = eski tarzda hazirlanmisti, bu tarzda bastan yapilip paylasilacak. Dosyalar `kampanya/sade/`.
 - 30 Aralik'ta takvimdeki 29 pinin gorseli yenisiyle degistirildi, saatleri ayni.
+
+PinBridge asistan istegi HAFTALIK 2000 (Growth); 31 Aralik sabahi bitti, 4 Ocak 03:00te acilir. Agency paketi haftada 10.000 (hata mesajindan). Bitince de pinler takvimden cikiyor; istek harcamadan kontrol: https://www.pinterest.com/zaeewear/feed.rss
