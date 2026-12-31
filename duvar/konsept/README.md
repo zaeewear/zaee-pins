@@ -31,5 +31,9 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Çevresinde aynı ürünün föyleri (ön/arka, üst + alt takım), mankenli çekim çıktısı, ikinci bir çizgili defter; üstte açık dizüstünde ürün dosyası.
    - Tek renk hikâyesi: giysi, föyler ve ekran aynı ürün rengi; masa ve zemin nötr.
    - Yalnız ZAEE ürünleri, ZAEE şapkası ve logosu. Her üründe renk, masa, kâğıt dizilişi ve kişinin duruşu değişir.
+9. **Açık dergi, tek ürün** (`9-acik-dergi.jpg`): beton zeminde ortadan açılmış parlak dergi, tepeden çekim, çevresi boş. Sol sayfada ürünün önü büyük, sağ sayfada arkası; sayfalar gümüş gri, üstünde yumuşak ışık yansıması.
+   - Sol üstte daktilo yazısıyla küçük künye: ürün adı, kategori, sezon (Türkçe, uydurma bilgi yok).
+   - En çok sırtı baskılı, nakışlı veya taşlı ürünlere uyar; ön ve arka fotoğrafı olan ürün seçilir. Ürün kendi renginde kalır.
+   - Her üründe zemin, sayfa tonu, derginin açısı ve yerleşim değişir.
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
