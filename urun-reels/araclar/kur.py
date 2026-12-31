@@ -5,11 +5,11 @@ from PIL import Image
 import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-U={'018':dict(on='ed_on',dx=-12,boyun=95,fh=1165,ar='ed_ar',jean='buz',ac=.8,V=[(485,536),(500,556),(540,592),(590,640),(625,675),(640,694),(650,706),(660,712),(670,706),(680,694),(696,675),(731,640),(780,592),(820,556),(835,536)],ad='ZAEE Edition Cropped Zip Hoodie'),
+U={'018':dict(on='ed_on',dx=-12,boyun=22,kap=(590,.5),fh=1135,ar='ed_ar',jean='buz',ac=.8,V=[(485,536),(500,556),(540,592),(590,640),(625,675),(640,694),(650,706),(660,712),(670,706),(680,694),(696,675),(731,640),(780,592),(820,556),(835,536)],ad='ZAEE Edition Cropped Zip Hoodie'),
    '019':dict(on='kp_on',golge=1250,dx=-11,ar='kp_ar',jean='gri',ac=.8,V=[(552,360),(553,380),(560,405),(575,432),(600,460),(622,475),(660,481),(697,474),(720,460),(740,436),(752,410),(760,380),(761,360)],ad='Yıldız Desenli Oversize Triko Kazak'),
-   '020':dict(on='vn_on',dx=-12,boyun=95,fh=1165,ar='vn_ar',jean='buz',ac=.85,V=[(426,440),(435,450),(470,486),(505,522),(540,560),(565,586),(582,602),(592,611),(602,617),(612,611),(620,602),(635,586),(661,558),(696,523),(731,487),(764,450),(772,440)],ad='VNM Nakışlı Cropped Zip Hoodie'),
+   '020':dict(on='vn_on',dx=-12,boyun=22,kap=(500,.5),fh=1135,ar='vn_ar',jean='buz',ac=.85,V=[(426,440),(435,450),(470,486),(505,522),(540,560),(565,586),(582,602),(592,611),(602,617),(612,611),(620,602),(635,586),(661,558),(696,523),(731,487),(764,450),(772,440)],ad='VNM Nakışlı Cropped Zip Hoodie'),
    '016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(513,387),(580,450),(630,500),(663,540),(674,547),(680,548),(687,547),(699,540),(730,500),(780,450),(847,387),(872,360)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
-   '017':dict(on='cb_on',golge=1130,dx=-12,boyun=95,fh=1165,ar='cb_ar',jean='gri',ac=.93,V=[(440,421),(480,468),(520,511),(560,540),(600,581),(623,604),(632,614),(638,622),(646,623),(656,614),(668,602),(700,572),(730,540),(760,515),(800,481),(840,438),(850,420)],ad='ZAEE Nakışlı Cropped Zip Hoodie'),
+   '017':dict(on='cb_on',golge=1130,dx=-12,boyun=22,kap=(475,.5),fh=1135,ar='cb_ar',jean='gri',ac=.93,V=[(440,421),(480,468),(520,511),(560,540),(600,581),(623,604),(632,614),(638,622),(646,623),(656,614),(668,602),(700,572),(730,540),(760,515),(800,481),(840,438),(850,420)],ad='ZAEE Nakışlı Cropped Zip Hoodie'),
    '002':dict(on='nb_on',ar='nb_ar',jean='gri',ac=.93,V=[(404,356),(462,400),(521,455),(530,458),(539,455),(600,400),(664,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
    '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie'),
    '004':dict(on='sk_on',ar='sk_ar',jean='buz',ac=0.8,V=[(444,421),(493,479),(545,527),(563,533),(581,527),(630,479),(680,421)],ad='Sakura Nakışlı Double Zip Hoodie'),
@@ -41,6 +41,11 @@ def kes(n,ac,S=2.,golge=False):
     h,wd=al.shape; sz=(int(wd*S),int(h*S)); rgb=cv2.resize(rgb,sz,interpolation=cv2.INTER_LANCZOS4); al=cv2.resize(al,sz,interpolation=cv2.INTER_CUBIC)
     rgb=rgb+(rgb-np.dstack([G(rgb[...,i],1.5) for i in range(3)]))*.45
     return np.clip(rgb,0,255),np.clip(al,0,1)
+def yatir(rgb,al,u,S):   # mankende kapüşonu omza indir: kap=(kapüşonun omza değdiği satır, oran)
+    if 'kap' not in u: return rgb,al,u
+    yj,f=u['kap']; h=al.shape[0]; ys=np.arange(h)/S; d=1-(1-f)/(1+np.exp((ys-yj+25)/14.)); g=np.cumsum(d)/S; g+=ys[-1]-g[-1]   # kaynak satır -> yeni satır
+    src=np.interp(ys,g,ys,left=-9)*S; mx,my=np.meshgrid(np.arange(al.shape[1],dtype='f4'),src.astype('f4')); w=lambda t:cv2.remap(t.astype('f4'),mx,my,cv2.INTER_LINEAR,borderValue=0)
+    u=dict(u); u['V']=[(x,float(np.interp(y,ys,g))) for x,y in u['V']]; a=w(al); a[src<0]=0; return w(rgb),a,u
 def boyunlu(ek):   # boynu ek piksel uzat (baş biçimi değişmez), kapüşonluda boyun görünsün
     r,a=head(True); q=int((.95+1.9)/3.8*760); n=760-q; ek=int(round(ek))
     if not ek: return r,a
@@ -81,7 +86,7 @@ def jean_el(n):
     ja[:178]=0; ja=np.where(np.arange(H)[:,None]<466,np.clip((G(ja,1.0)-.3)/.55,0,1),ja)
     return jr,ja,hands
 def figur(u,S=2.):
-    rgb,al=kes(u['on'],u['ac'],S,u.get('golge',False)); H0,W0=al.shape; ys,xs=np.where(al>.5); mid=np.median(np.array([p for p in u['V']][len(u['V'])//2]))
+    rgb,al=kes(u['on'],u['ac'],S,u.get('golge',False)); rgb,al,u=yatir(rgb,al,u,S); H0,W0=al.shape; ys,xs=np.where(al>.5); mid=np.median(np.array([p for p in u['V']][len(u['V'])//2]))
     cx=u['V'][len(u['V'])//2][0]*S; col=np.where(al[:,int(cx)-20*2:int(cx)+40].min(1)>.5)[0]; hem=col.max()
     row=al[hem-30]>.5; l=int(cx); 
     while row[l]: l-=1
