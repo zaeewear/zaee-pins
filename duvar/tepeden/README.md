@@ -6,5 +6,9 @@ Kıyafet rengi yalnız temiz duruyorsa değişir. Kişinin üstündeki için "ZA
 |---|---|---|
 | 1 | STAR pembe (`numune/8-tepeden-tasarimci.jpg`) | Pexels 9572571 |
 | 2 | Kamuflaj takım, gri ve haki | Pexels 313690 |
+| 3 | 2M zip, spiral defter (3 Ocak) | Pexels 10474229 |
+| 4 | ZS sırt baskılı, altlık (3 Ocak) | Pexels 9849312 |
+| 5 | London hoodie, kuru boya masası (4 Ocak) | Pexels 4219150 |
+| 6 | Eye of Horus eşofman, halı (4 Ocak) | Pexels 9052854 |
 
-Kullanılmayacak: Pexels 6282079 (dikeye çevrilince kafa yan yatmış duruyor).
+Kullanılmayacak: Pexels 6282079 (dikeye çevrilince kafa yan yatmış duruyor), 8423081 (çocuk).
