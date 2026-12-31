@@ -21,14 +21,14 @@ for b in W:
     for v,w in W[b]: wsum[v]+=w
 SP={}
 def pose(arm,elbow,curl=13):
-    L={}
+    L={};L['spine03']=rot([1,0,0],math.radians(-4));L['neck01']=rot([1,0,0],math.radians(-7));L['head']=rot([1,0,0],math.radians(10))
     for s,sg in(('L',1),('R',-1)):
-        L['clavicle.'+s]=rot([0,1,0],math.radians(11)*sg)
+        L['clavicle.'+s]=rot([0,0,1],math.radians(9)*sg)@rot([0,1,0],math.radians(6)*sg)
         v=T['lowerarm02.'+s]-H['upperarm01.'+s]; cur=math.degrees(math.atan2(abs(v[0]),-v[2]))
         L['upperarm01.'+s]=rot([0,1,0],math.radians(cur-arm)*sg)
-        L['lowerarm01.'+s]=rot([1,0,0],math.radians(38-elbow))
+        L['lowerarm01.'+s]=rot([1,0,0],math.radians(43-elbow))
         L['lowerarm02.'+s]=rot(T['lowerarm02.'+s]-H['lowerarm02.'+s],math.radians(TW)*sg)
-        L['upperleg01.'+s]=rot([0,1,0],math.radians(3.6)*sg)
+        L['upperleg01.'+s]=rot([0,1,0],math.radians(1.3)*sg);L['foot.'+s]=rot([0,0,1],math.radians(9)*sg)
         nz=lambda v:v/np.linalg.norm(v)
         def al(a,b,k):
             a,b=nz(a),nz(b);x=np.cross(a,b);n=np.linalg.norm(x);return rot(x,math.asin(min(1,n))*k) if n>1e-5 else np.eye(3)
@@ -63,7 +63,7 @@ def pose(arm,elbow,curl=13):
     m=wsum>0; out[m]/=wsum[m,None]; out[~m]=V[~m]
     return out, {k:mat(k)[0]@H[k]+mat(k)[1] for k in B}
 CS=-1;TW=-14
-arms=[73,64,55,46,38,30]
+arms=[68,59,50,41,31,20]
 K=[];JJ=[]
 for a in arms:
     o,j=pose(a,2+(45-a)*.12); K.append(o);JJ.append(j)

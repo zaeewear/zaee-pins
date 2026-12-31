@@ -58,8 +58,8 @@ def hoodie():
         pr=np.zeros((H,W),'f4')
         if sd==0:
             wd=.092;hh=wd*star.shape[0]/star.shape[1];pr=np.maximum(pr,samp(star,(xx+wd/2)/wd,(1.612+hh/2-zz)/hh))
-            L=.41;wS=L*sl.shape[1]/sl.shape[0]*1.08;edge=.124
-            m=samp(sl,1-(edge-s)/wS,(t-.112)/L)*(xx>.2);pr=np.maximum(pr,m)
+            L=.375;wS=L*sl.shape[1]/sl.shape[0]*1.08;edge=.124
+            m=samp(sl,1-(edge-s)/wS,(t-.106)/L)*(xx>.2);pr=np.maximum(pr,m)
         yield alb,pr,ht
 def pants():
     box=(-.36,.03,.36,1.29);H,W=int((box[3]-box[1])*R),int((box[2]-box[0])*R)

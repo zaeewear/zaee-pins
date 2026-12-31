@@ -121,7 +121,7 @@ else:
     a=np.linspace(-1,1,n)
     for r in range(1,rows+1):
         t=r/rows;th=np.abs(a);te=np.interp(t,[0,.12,.35,.7,1],[180,160,133,124,120]);th=np.radians(th**.95*te)
-        wd=.158*(1-t**3)**.5;dp=np.interp(t,[0,.3,.7,1],[.15,.175,.175,.15]);yy=np.interp(t,[0,.3,1],[0,-.028,-.06])
+        wd=.158*(1-t**3)**.5;dp=np.interp(t,[0,.3,.7,1],[.15,.175,.175,.15]);yy=np.interp(t,[0,.3,1],[0,-.028+.045,-.06+.054])
         x=np.sign(a)*wd*np.sin(th);y=yy+dp*np.cos(th);z=1.765+.315*t-.10*t**3*((np.cos(th)+1)/2)**1.6-.012*t**3*((1-np.cos(th))/1.5)**2
         Q=np.stack([x,y,z],1);bl=sst(t/.16);Q=L0*(1-bl)+Q*bl+np.array([0,0,0])
         if bl<1: Q[:,2]=L0[:,2]*(1-bl)+z*bl

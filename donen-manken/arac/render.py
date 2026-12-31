@@ -35,6 +35,21 @@ def cloth(n,box):
     return m
 def garment(n,box):
     q=np.load(n+'.npz');V=q['V'].astype(float);F=q['F'];pat=q['pat'];sd=q['side']
+    import bmesh
+    if n=='pants':
+        V=np.array(V,float);E=np.unique(np.sort(np.concatenate([F[:,[i,(i+1)%F.shape[1]]] for i in range(F.shape[1])]),1),axis=0);E=E[E[:,0]!=E[:,1]]
+        up=(V[:,2]>.8)&(V[:,2]<1.08);ym=np.median(V[up,1]);xm=np.abs(V[up,0]).max()
+        w=np.clip((V[:,2]-.80)/.05,0,1)*np.clip((1.10-V[:,2])/.03,0,1)*np.clip((.085-np.abs(V[:,1]-ym))/.03,0,1)*(np.abs(V[:,0])>xm*.6)
+        dg=np.bincount(E.ravel(),minlength=len(V)).clip(1)[:,None]
+        for _ in range(60):
+            A=np.zeros_like(V);np.add.at(A,E[:,0],V[E[:,1]]);np.add.at(A,E[:,1],V[E[:,0]]);V+=w[:,None]*.6*(A/dg-V)
+        print('duzelen',int((w>0).sum()),flush=True)
+    bm=bmesh.new();vs=[bm.verts.new(v) for v in V];bm.verts.index_update()
+    for f in F:
+        try: bm.faces.new([vs[a] for a in f])
+        except ValueError: pass
+    n0=len(bm.faces);r_=bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary],sides=10);bmesh.ops.triangulate(bm,faces=r_['faces']);bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    F=np.array([[v.index for v in f.verts] for f in bm.faces]);print(n,'kapanan',len(F)-n0,flush=True);bm.free();q=dict(V=V,F=F,pat=pat,side=sd)
     if 1:
         E=np.unique(np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0);cnt=np.bincount(E.ravel(),minlength=len(V))[:,None]
         ec={};[ec.__setitem__(e,ec.get(e,0)+1) for f in F for e in (tuple(sorted((f[0],f[1]))),tuple(sorted((f[1],f[2]))),tuple(sorted((f[2],f[0]))))]

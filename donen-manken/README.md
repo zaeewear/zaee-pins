@@ -16,3 +16,6 @@ Sanal ortam: `pip install bpy numpy scipy pillow`. Tüm betikler aynı çalışm
 4. `H=.0135 python sim.py pants`, ardından `H=.0135 END=135 python sim.py hoodie` (kumaş simülasyonu, yaklaşık 5 dk). Hazır sonuçlar `arac/veri/` içinde.
 5. `atlas.py`: baskı, dikiş, yıkama dokusu. Yeni ürün için değişecek yer burası.
 6. `render.py sc=.6 spp=12 n=200 al=.62 f=16,102 out=deneme` deneme; `all=0-200 sc=1` tam çekim (kare başı yaklaşık 20 sn).
+
+## Duruş
+Manken düz, rahat ve kendinden emin durur: göğüs açık, baş dik, omuzlar geride, kollar gövdenin yanında, ayaklar omuz genişliğinde ve hafif dışa açık. Değerler `arac/body.py` içinde.
