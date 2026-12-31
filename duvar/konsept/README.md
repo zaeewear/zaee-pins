@@ -15,5 +15,9 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
 4. **Tablet ve plan kâğıtları** (`4-tablet-kagitlar.jpg`): masaya dağılmış A4 çıktılar (kombinler, baskı deseni, ölçü okları, etiket ve kart taslakları, keçeli kalemle el notları), yanında ürünün ölçü tablosu açık tablet, kalem, mezura; duvarda renkli ortam ışığı, köşeden monitör.
    - Her üründe masanın rengi, ortam, ışık rengi, kâğıtların dizilişi, tabletin yeri değişir.
    - Referanstaki marka yazıları (Acer, Spain vb.) kullanılmaz; yalnız ZAEE.
+5. **Katalog sayfaları** (`5-katalog-sayfalari.jpg`): beton zemine üst üste atılmış, yelpaze gibi açılmış A4 katalog sayfaları; her sayfada 3x3 beyaz zeminli gerçek ürün, altında kalın ürün adı ve ince açıklama.
+   - Sol üstte ZAEE ve www.zaeegiyim.com.tr, sağ üstte ZAEE logosu, sağ altta sayfa numarası (1/5).
+   - Koleksiyon mantığı: her sayfa bir grup (ceketler, hoodie'ler, eşofmanlar, jean'ler). Arkadaki sayfalar kısmen görünür.
+   - Her seferinde zemin, ürün grubu ve sayfaların dizilişi değişir. Yalnız ZAEE ürünleri, başka marka adı yok.
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
