@@ -87,3 +87,4 @@ Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonras�
 
 ## Pinterest hız sınırı (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti; kullanıcı: "herkesi azalttır")
 Kullanıcı hızlanın diyene kadar: bütün sohbetler toplam saatte en fazla 4 pin; bu görev günde en fazla 6, aynı saatte en fazla 1. Planlamadan önce list_schedules'ta o saate bak: 4 pin varsa başka saat, diğer pinlerle en az 10 dk ara. Bekleyen (deferred, rate_limited) pini yeniden gönderme. Gün dolarsa pini sonraki güne koy. Günlük 3 Reels + 1 bere = 4 pin, sınırın içinde.
+YAPILACAK (1 Ocak 11:43 çalışması): 019 pini (8093c56c, 2 Ocak 14:17) ve 020 pini (db022953, 2 Ocak 15:23) başka pinlerle çakışıyor, saatlerinde 4'ten çok pin var. 1 Ocak 01:00'de 3 Ocak sonuna kadar her saat doluydu, öteki sohbetler seyreltiyor. Takvime yeniden bak, saatte 4'ün altında ve en az 10 dk boş yere update_schedule ile taşı; taşıyınca bu satırı sil.
