@@ -9,3 +9,4 @@
 - Sayı 02 fotoğraf kapakları (`s02b-*`, 16 adet): kullanıcı 29 Aralık 2026'da onayladı, sıraya alındı. Eski `s02-*` hâlâ durduruldu. O02_03 (Star füme) Sayı 01 kapağı 010 ile aynı fotoğraf olduğu için alınmadı. `s02b-i36` durduruldu: hoodie'de karakter figürü var.
 - Üçüncü tur (`y3-*`, 24 adet, 1–2 Ocak 2027): kullanıcı 29 Aralık 2026'da istedi. Daha önce kullanılmamış Instagram fotoğrafları. SYNCL yazılı eşofmanlar (i366, i516) bilerek alınmadı.
 - Marka Dergisi sayfaları (`marka-dergisi/md-01..36.jpg`, 2–4 Ocak 2027): kullanıcı 30 Aralık 2026'da her sayfanın paylaşım listesine eklenmesini istedi. Sayfa sırasıyla, saatte 1.
+- Dördüncü tur (`y4-*`, 24 adet, 4–5 Ocak 2027): 31 Aralık 2026. Kullanılmamış Instagram fotoğrafları, eski kapaklar ve Marka Dergisi sayfalarıyla karşılaştırıldı. Kod: `kod/kap7.py`, kenar temizliği `kod/kap7b.py`.
