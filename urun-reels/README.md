@@ -70,3 +70,7 @@ Boş pin saatleri (30 Aralık 09:05): ekose gömlek için 30 Aralık 23:25, bere
 31 Aralık KURULU (30 Aralık 18:23): 09:00 = 7915 (018), 13:00 = 7917 (019), 19:00 = 7918 (020). Videolar commit 2cae11daffc0d082f0a08a5d0c39c007b469b39f. YENİDEN YAYINLAMA.
 
 Boş pin saatleri (30 Aralık 19:05): 1 Ocak 01:32 ve 02:32 (İstanbul); 31 Aralık dolu. Önce list_schedules'a bak.
+
+## Boyun görünsün (kullanıcı, 31 Aralık 2026: "adamın boynu görünmüyor ya kötü durmuş üstü")
+Kapüşonlu ve fermuarlı üründe manken başı kapüşona gömülmez: kur.py'de `boyun=95` (cropped için fh=1165). Yakından bakıp boynun net göründüğünü kontrol et, yoksa yayınlama.
+31 Aralık 19:00: eski yayın 7918 iptal; yayin.json 13:05'ten sonra {"dur": true} yapılır ve ÖYLE KALIR. Yeni yayınların durdurma dosyası artık `yayin-2.json` ("dur": true yapmak hepsini, "iptal" listesine video yolu yazmak tek yayını durdurur).
