@@ -9,3 +9,6 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - İnce çizgilerle el yazısı ürün bilgileri (kumaş, nakış, baskı, ribana, paça büzgüsü).
    - Küçük ek detay konabilir: logonun ya da nakışın yakın çekimi.
    - Sol üstte ZAEÉ. imzası, altta WWW.ZAEEGIYIM.COM.TR.
+3. **Defter ve bilgisayar** (`3-defter-bilgisayar.jpg`): masada açık defterde ürünün elle çizimi, yanında bilgisayar ekranında gerçek ürün, masa lambası, kalem, buruşturulmuş kâğıtlar, küçük objeler.
+   - Her üründe ortam değişir: bilgisayarın rengi, masanın rengi, defter ve üstündeki yazılar, ışık, objeler, renkler. Aynı fotoğraf tekrar kullanılmış gibi durmaz.
+   - Yapay durmaz, gerçek fotoğraf gibi olur. Yazılar okunur ve anlamlı Türkçe olur.
