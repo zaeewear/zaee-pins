@@ -5,7 +5,9 @@ from PIL import Image
 import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-U={'018':dict(on='ed_on',dx=-12,boyun=22,kap=(590,.5),fh=1135,ar='ed_ar',jean='buz',ac=.8,V=[(485,536),(500,556),(540,592),(590,640),(625,675),(640,694),(650,706),(660,712),(670,706),(680,694),(696,675),(731,640),(780,592),(820,556),(835,536)],ad='ZAEE Edition Cropped Zip Hoodie'),
+U={'021':dict(on='sc_on',golge=1300,dx=-12,boyun=22,kap=(575,.5),fh=1135,ar='sc_ar',jean='gri',ac=1.0,V=[(450,515),(500,565),(551,622),(590,655),(621,677),(637,690),(652,680),(672,668),(720,622),(775,565),(825,512)],ad='Star Nakışlı Cropped Zip Hoodie'),
+   '022':dict(on='mp_on',boyun=22,kap=(405,.5),fh=1145,ar='mp_ar',jean='buz',ac=1.0,V=[(350,322),(410,398),(446,446),(490,494),(512,512),(520,516),(530,512),(558,482),(602,438),(642,390),(682,330)],ad='2M Motive Taşlı Oversize Zip Hoodie'),
+   '018':dict(on='ed_on',dx=-12,boyun=22,kap=(590,.5),fh=1135,ar='ed_ar',jean='buz',ac=.8,V=[(485,536),(500,556),(540,592),(590,640),(625,675),(640,694),(650,706),(660,712),(670,706),(680,694),(696,675),(731,640),(780,592),(820,556),(835,536)],ad='ZAEE Edition Cropped Zip Hoodie'),
    '019':dict(on='kp_on',golge=1250,dx=-11,ar='kp_ar',jean='gri',ac=.8,V=[(552,360),(553,380),(560,405),(575,432),(600,460),(622,475),(660,481),(697,474),(720,460),(740,436),(752,410),(760,380),(761,360)],ad='Yıldız Desenli Oversize Triko Kazak'),
    '020':dict(on='vn_on',dx=-12,boyun=22,kap=(500,.5),fh=1135,ar='vn_ar',jean='buz',ac=.85,V=[(426,440),(435,450),(470,486),(505,522),(540,560),(565,586),(582,602),(592,611),(602,617),(612,611),(620,602),(635,586),(661,558),(696,523),(731,487),(764,450),(772,440)],ad='VNM Nakışlı Cropped Zip Hoodie'),
    '016':dict(on='kd_on',golge=1480,ar='kd_ar',jean='gri',ac=1.0,V=[(487,360),(513,387),(580,450),(630,500),(663,540),(674,547),(680,548),(687,547),(699,540),(730,500),(780,450),(847,387),(872,360)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
@@ -14,7 +16,7 @@ U={'018':dict(on='ed_on',dx=-12,boyun=22,kap=(590,.5),fh=1135,ar='ed_ar',jean='b
    '003':dict(on='ds_on',ar='ds_ar',jean='buz',ac=.80,V=[(470,400),(492,440),(520,482),(556,522),(600,570),(636,608),(650,612),(664,608),(702,570),(742,522),(772,482),(797,440),(820,400)],ad='Desert Soul Double Zip Hoodie'),
    '004':dict(on='sk_on',ar='sk_ar',jean='buz',ac=0.8,V=[(444,421),(493,479),(545,527),(563,533),(581,527),(630,479),(680,421)],ad='Sakura Nakışlı Double Zip Hoodie'),
    '005':dict(on='af_on',golge=True,ar='af_ar',jean='gri',ac=0.97,V=[(405,341),(440,392),(487,440),(503,454),(517,479),(524,481),(532,479),(546,454),(565,434),(608,392),(647,345)],ad='Angel Pullu Oversize Zip Hoodie'),
-   '006':dict(on='ns_on',ar='ns_ar',jean='buz',ac=0.8,V=[(403,341),(449,392),(499,442),(564,494),(575,498),(587,494),(650,442),(704,392),(750,341)],ad='NMT CLTIVE Oversize Zip Hoodie'),
+   '023':dict(on='ns_on',boyun=4,kap=(445,.5),fh=1145,ar='ns_ar',jean='buz',ac=0.8,V=[(403,341),(449,392),(499,442),(564,494),(575,498),(587,494),(650,442),(704,392),(750,341)],ad='NMT CLTIVE Oversize Zip Hoodie'),
    '007':dict(on='as_on',golge=True,ar='as_ar',jean='gri',ac=0.8,V=[(480,439),(538,502),(585,545),(631,592),(653,626),(662,631),(672,626),(693,592),(740,545),(786,502),(844,439)],ad='Angel Pullu Oversize Zip Hoodie'),
    '008':dict(on='df_on',ar='df_ar',jean='buz',ac=0.97,V=[(417,376),(464,438),(514,494),(528,502),(543,494),(592,438),(639,376)],ad='Desert Soul Double Zip Hoodie'),
    '009':dict(on='nf_on',ar='nf_ar',jean='gri',ac=0.97,V=[(405,356),(463,400),(522,455),(531,458),(540,455),(601,400),(665,345)],ad='NMT CLTIVE Oversize Zip Hoodie'),
