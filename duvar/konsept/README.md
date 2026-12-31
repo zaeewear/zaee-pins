@@ -12,3 +12,8 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
 3. **Defter ve bilgisayar** (`3-defter-bilgisayar.jpg`): masada açık defterde ürünün elle çizimi, yanında bilgisayar ekranında gerçek ürün, masa lambası, kalem, buruşturulmuş kâğıtlar, küçük objeler.
    - Her üründe ortam değişir: bilgisayarın rengi, masanın rengi, defter ve üstündeki yazılar, ışık, objeler, renkler. Aynı fotoğraf tekrar kullanılmış gibi durmaz.
    - Yapay durmaz, gerçek fotoğraf gibi olur. Yazılar okunur ve anlamlı Türkçe olur.
+4. **Tablet ve plan kâğıtları** (`4-tablet-kagitlar.jpg`): masaya dağılmış A4 çıktılar (kombinler, baskı deseni, ölçü okları, etiket ve kart taslakları, keçeli kalemle el notları), yanında ürünün ölçü tablosu açık tablet, kalem, mezura; duvarda renkli ortam ışığı, köşeden monitör.
+   - Her üründe masanın rengi, ortam, ışık rengi, kâğıtların dizilişi, tabletin yeri değişir.
+   - Referanstaki marka yazıları (Acer, Spain vb.) kullanılmaz; yalnız ZAEE.
+
+**Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
