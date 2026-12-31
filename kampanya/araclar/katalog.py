@@ -81,6 +81,8 @@ def kare(c,out):
     X=X*(m+(1-m)*fac)
     X=np.where(X>.82,.82+.18*(1-np.exp(-(X-.82)/.18)),X);I=netles(np.clip(X,0,1)**(1/2.2))
     im=Image.fromarray((I*255+.5).astype('u1'))
+    bitir(im,c,g,out)
+def bitir(im,c,g,out):
     ink=tuple(c.get('ink',(24,23,22)))
     # detay karti
     du,dn=c['detay'].split('/');D=oku(du,dn,False);x0,y0,w=c['kirp'];cw,ch=c.get('kart',(500,640));Hh,Ww=D.shape[:2];pw=int(w*Ww);ph=int(pw*ch/cw);x0=int(min(x0*Ww,Ww-pw));y0=int(min(y0*Hh,Hh-ph))
@@ -93,9 +95,9 @@ def kare(c,out):
         b=f.getbbox('H',anchor='ls');y+=-b[1];yaz(e,90-f.getbbox(t_[0],anchor='ls')[0],y,t_,f,tr);y+=ls
     f=F('Inter-SemiBold',46);yaz(e,92,y+34,c['beden'],f,1)
     # logo
-    lg=Image.open('lw.png').convert('RGBA').split()[3];lw=c.get('logo',430);lg=lg.resize((lw,int(lw*lg.size[1]/lg.size[0])),Image.LANCZOS);lb=H-100;K.paste(lg,(90,lb-lg.size[1]))
+    lg=Image.open('lw.png').convert('RGBA').split()[3];lw=c.get('logo',360);lg=lg.resize((lw,int(lw*lg.size[1]/lg.size[0])),Image.LANCZOS);lb=H-100;K.paste(lg,(90,lb-lg.size[1]))
     # not
-    nw=c.get('notw',540);x=W-90-nw;f1=F('Inter-Bold',52);f2=F('Inter-Medium',45);N=sar(c['not'],f2,nw);B=sar(c['nbas'],f1,nw)
+    nw=c.get('notw',530);x=W-90-nw;f1=F('Inter-Bold',52);f2=F('Inter-Medium',45);N=sar(c['not'],f2,nw);B=sar(c['nbas'],f1,nw)
     y=lb-(len(N)-1)*60
     for i,l in enumerate(N): yaz(e,x,y+i*60,l,f2)
     y-=84+(len(B)-1)*62
@@ -105,3 +107,69 @@ def kare(c,out):
         r=a_[bx[1]:bx[3],bx[0]:bx[2]].mean()
         if r<124: q_=Image.new('L',(W,H),0);q_.paste(K.crop(bx),bx[:2]);im.paste((248,246,242),(0,0),q_);K.paste(0,bx)
     im.paste(ink,(0,0),K);im.save(out,quality=95,subsampling=0)
+
+def olc(M):
+    b=M>.5;n,l,st,_=cv2.connectedComponentsWithStats(b.astype('u1'));k=1+st[1:,4].argmax();x,y,w,h=st[k,:4];return x,y,w,h
+def duvar(c,out):
+    """Dizden yukari kareler: gercek manken, temiz studyo duvari ve mankenin kendi golgesi."""
+    u,n=c['foto'].split('/');I,M=oku(u,n);n_,l,st,_=cv2.connectedComponentsWithStats((M>.3).astype('u1'));k=1+st[1:,4].argmax();M=M*cv2.dilate((l==k).astype('f4'),np.ones((9,9)))
+    x,y,w,h=olc(M);bas_=c.get('bas_y',690);s=(H-bas_)/(I.shape[0]-y);s=min(s,c.get('maxw',1560)/w)
+    L=I**2.2;bgp=(M<.01)&(I.mean(2)>.55);wl=np.median(L[bgp],0) if bgp.sum()>999 else np.ones(3);g=wl.mean()/wl
+    L=L*(1+(g-1)*c.get('wb',.6))*c.get('pz',1.0)
+    cx=c.get('cx',890);T=np.array([[s,0,cx-(x+w/2)*s],[0,s,H-I.shape[0]*s+2]],'f4')
+    if s<.8: L=cv2.GaussianBlur(L,(0,0),.42/s);M=cv2.GaussianBlur(M,(0,0),.42/s)
+    A=np.maximum(cv2.warpAffine(L.astype('f4'),T,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0);m=np.clip(cv2.warpAffine(M,T,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT),0,1)
+    m[-6:]=m[-7];A[-6:]=A[-7]
+    # kenar rengini iceriden al: eski duvarin izi kalmasin
+    ic=cv2.erode((m>.97).astype('f4'),np.ones((5,5)));bl=cv2.GaussianBlur(A*ic[...,None],(0,0),5)/(cv2.GaussianBlur(ic,(0,0),5)[...,None]+1e-4);kn=((m<.97)&(cv2.GaussianBlur(ic,(0,0),5)>.01)).astype('f4');kn=cv2.GaussianBlur(kn,(0,0),1)[...,None]
+    A=A*(1-kn*.8)+bl*kn*.8
+    m=np.clip((m-.12)/.8,0,1)[...,None]
+    Y,X_=np.mgrid[0:1:H*1j,0:1:W*1j].astype('f4');t=(np.array(c['ton'])/255.)**2.2
+    ik=1.10-.30*np.hypot((X_-.62)*.9,(Y-.38)*.8);r=np.random.default_rng(5)
+    p=cv2.resize(cv2.GaussianBlur(r.normal(0,1,(300,200)).astype('f4'),(0,0),9),(W,H),interpolation=cv2.INTER_CUBIC);p/=p.std();gz=cv2.GaussianBlur(r.normal(0,1,(H,W)).astype('f4'),(0,0),1.3);ik=ik*(1+.008*p+.016*gz)
+    B=ik[...,None]*t
+    gm=Image.new('L',(W,H),0)
+    if c.get('grafik'): c['grafik'](ImageDraw.Draw(gm),gm)
+    gr=(np.asarray(gm).astype('f4')/255)[...,None];B=B*(1-gr*(1-(np.array(c['gton'])/np.array(c['ton'],'f4'))**2.2))
+    sh=cv2.warpAffine(m[...,0],np.array([[1,0,-150],[0,1,60]],'f4'),(W,H),borderMode=cv2.BORDER_REPLICATE);sh=.6*cv2.GaussianBlur(sh,(0,0),38)+.4*cv2.GaussianBlur(m[...,0],(0,0),26);B=B*(1-.42*sh[...,None]*np.array([1,.96,.9]))
+    X=A*m+B*(1-m);X=np.where(X>.82,.82+.18*(1-np.exp(-(X-.82)/.18)),X);I=netles(np.clip(X,0,1)**(1/2.2))
+    bitir(Image.fromarray((I*255+.5).astype('u1')),c,g,out)
+def dis(c,out):
+    """Dis mekan boydan: gercek mekan kalir, isik ve renk duzeltilir, yazi alanlari yumusakca koyulasir."""
+    u,n=c['foto'].split('/');I=oku(u,n,False);hh,ww=I.shape[:2];z=c.get('zoom',1);s=max(W/ww,H/hh)*z;x0=np.clip(c.get('cx',.5)*ww*s-W/2,0,ww*s-W);y0=np.clip(c.get('cy',.5)*(hh*s-H),0,hh*s-H)
+    for (a,b_,e,f) in c.get('sil',[]):
+        q=.25;K=cv2.resize(I,None,fx=q,fy=q,interpolation=cv2.INTER_AREA);mk=np.zeros(K.shape[:2],'u1');h_,w_=mk.shape;mk[int(b_*h_):int(f*h_),int(a*w_):int(e*w_)]=255
+        K=cv2.inpaint((K*255).astype('u1'),mk,9,cv2.INPAINT_TELEA).astype('f4')/255;K=cv2.resize(K,(ww,hh),interpolation=cv2.INTER_CUBIC);mm=cv2.GaussianBlur(cv2.resize(mk,(ww,hh)).astype('f4')/255,(0,0),9)[...,None];I=I*(1-mm)+(K+np.random.default_rng(1).normal(0,.008,K.shape))*mm
+    if s<.8: I=cv2.GaussianBlur(I,(0,0),.42/s)
+    I=np.clip(cv2.warpAffine(I.astype('f4'),np.array([[s,0,-x0],[0,s,-y0]],'f4'),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,1)
+    L=I**2.2;L=L*np.array(c.get('kaz',(1,1,1)))*c.get('pz',1);yv=np.linspace(0,1,H)[:,None,None];d=1-c.get('ust',.55)*np.clip((.27-yv)/.27,0,1)**.8-.5*np.clip((yv-.72)/.28,0,1)**1.1;L=L*d
+    L=np.where(L>.82,.82+.18*(1-np.exp(-(L-.82)/.18)),L);I=netles(np.clip(L,0,1)**(1/2.2))
+    c=dict(c,ink=(250,248,244));bitir(Image.fromarray((I*255+.5).astype('u1')),c,np.ones(3),out)
+def basl(fn,buyuk,alt,maxw=1180,cap=215,ax=None,axk=None,kucuk=96,tr=0):
+    L=[]
+    for t in ([buyuk] if isinstance(buyuk,str) else buyuk):
+        s=min(cap,int(100*maxw/F(fn,100,ax).getlength(t)));L.append((t,F(fn,s,ax),tr,int(s*.36)))
+    for t in alt: L.append((t,F(fn,kucuk,axk or ax),0,int(kucuk*.48)))
+    a=L[-1];L[-1]=(a[0],a[1],a[2],58);return L
+def boydan(c,out):
+    """Gunes lekeli boydan kareler: gercek manken temiz sonsuz fonda, yere degen golgesiyle."""
+    u,n=c['foto'].split('/');I,M=oku(u,n);n_,l,st,_=cv2.connectedComponentsWithStats((M>.3).astype('u1'));k=1+st[1:,4].argmax();M=M*cv2.dilate((l==k).astype('f4'),np.ones((9,9)))
+    x,y,w,h=olc(M);fy=c.get('ayak',2800);s=(fy-c.get('bas_y',640))/h
+    L=I**2.2;bgp=(M<.01)&(I.mean(2)>.72);wl=np.median(L[bgp],0) if bgp.sum()>999 else np.ones(3);g=wl.mean()/wl
+    L=L*(1+(g-1)*c.get('wb',.6))*c.get('pz',1.0);cx=c.get('cx',900);T=np.array([[s,0,cx-(x+w/2)*s],[0,s,fy-(y+h)*s]],'f4')
+    if s<.8: L=cv2.GaussianBlur(L,(0,0),.42/s);M=cv2.GaussianBlur(M,(0,0),.42/s)
+    A=np.maximum(cv2.warpAffine(L.astype('f4'),T,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0);m=np.clip(cv2.warpAffine(M,T,(W,H),flags=cv2.INTER_LINEAR),0,1)
+    ic=cv2.erode((m>.97).astype('f4'),np.ones((5,5)));bw=cv2.GaussianBlur(ic,(0,0),5);bl=cv2.GaussianBlur(A*ic[...,None],(0,0),5)/(bw[...,None]+1e-4);kn=cv2.GaussianBlur(((m<.97)&(bw>.01)).astype('f4'),(0,0),1)[...,None]
+    A=A*(1-kn*.8)+bl*kn*.8;m1=np.clip((m-.12)/.8,0,1);m=m1[...,None]
+    Y,X_=np.mgrid[0:1:H*1j,0:1:W*1j].astype('f4');t=(np.array(c['ton'])/255.)**2.2
+    ik=1.08-.28*np.hypot((X_-.6)*.9,(Y-.36)*.8);uf=c.get('ufuk',.80);z=1/(1+np.exp(-(Y-uf)/.018));zem=1.10-.35*np.clip((Y-uf)/(1-uf),0,1)-.12*np.abs(X_-.5);ik=ik*(1-z)+zem*z
+    r=np.random.default_rng(5);gz=cv2.GaussianBlur(r.normal(0,1,(H,W)).astype('f4'),(0,0),1.3);ik*=1+.016*gz;B=ik[...,None]*t
+    gm=Image.new('L',(W,H),0)
+    if c.get('grafik'): c['grafik'](ImageDraw.Draw(gm),gm)
+    gr=(np.asarray(gm).astype('f4')/255*(Y<uf-.02))[...,None];gr=cv2.GaussianBlur(gr,(0,0),1)[...,None];B=B*(1-gr*(1-(np.array(c['gton'])/np.array(c['ton'],'f4'))**2.2))
+    f=fy-30;q,e=.16,.30
+    sh=cv2.warpAffine(m1,np.array([[1,e,-e*f],[0,q,f*(1-q)]],'f4'),(W,H));y1=cv2.GaussianBlur(sh,(0,0),14);y2=cv2.GaussianBlur(sh,(0,0),40);a=np.clip((f-Y*H)/260,0,1);sh=y1*(1-a)+y2*a;sh*=np.clip(1-(f-Y*H)/520,0,1)
+    alt=m1*(Y*H>fy-170);ko=cv2.GaussianBlur(cv2.warpAffine(alt,np.array([[1,0,0],[0,1,12]],'f4'),(W,H)),(0,0),16)
+    B=B*(1-.42*sh[...,None])*(1-.55*np.clip(ko,0,1)[...,None])
+    X=A*m+B*(1-m);X=np.where(X>.82,.82+.18*(1-np.exp(-(X-.82)/.18)),X);I=netles(np.clip(X,0,1)**(1/2.2))
+    bitir(Image.fromarray((I*255+.5).astype('u1')),c,g,out)

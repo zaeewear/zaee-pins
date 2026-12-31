@@ -1,0 +1,82 @@
+{
+"027-from-the-future_beyaz": {
+"tur": "boydan"
+},
+"041-quiet-place_beyaz": {
+"tur": "boydan",
+"kirp": [
+0.14,
+0.12,
+0.86
+]
+},
+"044-85-forma_siyah": {
+"tur": "boydan",
+"kirp": [
+0.16,
+0.1,
+0.8
+]
+},
+"044-85-forma_beyaz": {
+"tur": "boydan",
+"kirp": [
+0.16,
+0.12,
+0.8
+],
+"detay": "44/09"
+},
+"052-keten-sort_kobalt-mavi": {
+"zoom": 1.22,
+"cx": 0.46,
+"cy": 0.95,
+"ust": 0.75
+},
+"052-keten-sort_bugday": {
+"sil": [
+[
+0.125,
+0.0,
+0.212,
+0.096
+]
+]
+},
+"032-keten-gomlek_bordo": {
+"olcek": 0.9
+},
+"045-nakis-detay-zipp_siyah": {
+"tur": "boydan",
+"ayak": 2860,
+"bas_y": 700
+},
+"046-sports-league_gumus-gri": {
+"tur": "boydan"
+},
+"046-sports-league_siyah": {
+"tur": "boydan"
+},
+"049-zaee-nakisli_siyah": {
+"tur": "boydan"
+},
+"049-zaee-nakisli_beyaz": {
+"tur": "boydan"
+},
+"051-star-nakisli_beyaz": {
+"tur": "boydan"
+},
+"051-star-nakisli_siyah": {
+"tur": "boydan"
+},
+"054-biye-gecisli_siyah": {
+"tur": "boydan"
+},
+"054-biye-gecisli_beyaz": {
+"tur": "boydan"
+},
+"047-deri-ceket_siyah": {
+"maxw": 1330,
+"cx": 760
+}
+}
