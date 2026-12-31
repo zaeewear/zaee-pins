@@ -42,14 +42,14 @@ def hoodie():
         hem=(ax_<.42)&(zz<1.135);cuf=(ax_>.4)&(t>Lc-.075);rib=hem|cuf
         arm=[ax(.085,.15),ax(.09,.04),(.338,1.45),(.362,1.37),(.39,1.27)];seams=[arm,mr(arm)]
         hl=[[(-.4,1.135),(.4,1.135)]];cl=[[ax(Lc-.075,-.12),ax(Lc-.075,.12)]];cl=cl+[mr(cl[0])]
-        pk=[(-.235,1.135),(-.265,1.215),(-.18,1.38),(.18,1.38),(.265,1.215),(.235,1.135)]
+        pk=[(-.195,1.135),(-.215,1.215),(-.15,1.38),(.15,1.38),(.215,1.215),(.195,1.135)]
         S=line((H,W),seams+hl+cl,.0016,box);S2=line((H,W),[[(x+.008*np.sign(x),y) for x,y in L] for L in seams],.001,box)
         ht=-1.2*bl(S,.0014)-.45*bl(S2,.0006)+.0
         w=bl(S,.006)*2.2+bl(S,.02)*2.5
         fr=bl(line((H,W),hl+cl,.004,box),.001)*np.clip((noise((H,W),260,8+sd,2)-.42)*6,0,1)   # sokuk kenar
         if sd==0:
             P=line((H,W),[pk],.0016,box);inn=[(x*.955,1.38-(1.38-y)*.97-.006) for x,y in pk[1:5]];P2=line((H,W),[pk[:3],pk[3:],],.001,box)
-            inn2=[(-.165,1.372),(-.249,1.217)];P2=line((H,W),[inn2,mr(inn2),[(-.18,1.372),(.18,1.372)]],.0009,box)
+            inn2=[(-.137,1.372),(-.200,1.217)];P2=line((H,W),[inn2,mr(inn2),[(-.15,1.372),(.15,1.372)]],.0009,box)
             ht+=-.8*bl(P,.0012)-.4*bl(P2,.0005);w+=bl(P,.004)*1.6+bl(P2,.003)*.8
             m=Image.new('L',(W,H),0);ImageDraw.Draw(m).polygon([((x-box[0])*R,(box[3]-y)*R) for x,y in pk],fill=255);ht+=.55*bl(np.asarray(m,'f4')/255,.0012)
         alb=alb+.11*np.clip(w,0,1.2)*(.4+n)+.30*np.clip(fr,0,1)
@@ -57,22 +57,23 @@ def hoodie():
         co=np.where(cuf,s,xx);ht=np.where(rib,ht+.55*np.abs(np.sin(co*np.pi/.0042)),ht+.25);alb=np.where(rib,alb*.8,alb)
         pr=np.zeros((H,W),'f4')
         if sd==0:
-            wd=.092;hh=wd*star.shape[0]/star.shape[1];pr=np.maximum(pr,samp(star,(xx+wd/2)/wd,(1.612+hh/2-zz)/hh))
+            wd=.092;hh=wd*star.shape[0]/star.shape[1];pr=np.maximum(pr,samp(star,(xx+wd/2)/wd,(1.640+hh/2-zz)/hh))
             L=.375;wS=L*sl.shape[1]/sl.shape[0]*1.08;edge=.124
             m=samp(sl,1-(edge-s)/wS,(t-.106)/L)*(xx>.2);pr=np.maximum(pr,m)
         yield alb,pr,ht
 def pants():
-    box=(-.36,.03,.36,1.29);H,W=int((box[3]-box[1])*R),int((box[2]-box[0])*R)
+    box=(-.42,.01,.42,1.29);H,W=int((box[3]-box[1])*R),int((box[2]-box[0])*R)
     xx,zz=np.meshgrid((np.arange(W)+.5)/R+box[0],box[3]-(np.arange(H)+.5)/R)
-    xo=np.interp(zz,[.045,.45,.75,1.02,1.15,1.27],[.332,.328,.318,.296,.262,.205])
+    xo=np.interp(zz,[.025,.45,.75,1.02,1.15,1.27],[.398,.388,.365,.335,.300,.235])
     for sd in (0,1):
         n=noise((H,W),7,31,5);f=noise((H,W),400,5+sd,2)
         d=xo-np.abs(xx);sig=d if sd==0 else -d
-        alb=.028+.050*np.clip((n-.42)*2.8,0,1)+.008*(f-.5)+.06*np.exp(-((np.abs(xx)-.17)/.05)**2)*np.exp(-((zz-.72)/.22)**2)*(sd==0)
-        pc=[(.128,1.215),(.15,1.13),(.235,1.03)];S=line((H,W),[[(0,1.27),(0,.985)]]+([pc,[(-x,y) for x,y in pc]] if sd==0 else []),.0016,box);e=np.exp(-(d/.0022)**2);h=np.exp(-((zz-.075)/.0014)**2)
-        ht=.25-1.1*bl(S,.0012)-1.1*e-.6*h;alb=alb+.09*np.clip(bl(S,.006)*2+np.exp(-(d/.01)**2)*.7+np.exp(-((zz-.055)/.02)**2)*.8,0,1)
-        L=.80;w=L*sl.shape[1]/sl.shape[0]*1.0
-        pr=samp(sl,1-(sig-.004)/w,(1.03-zz)/L)*(xx>0)
+        alb=.028+.050*np.clip((n-.42)*2.8,0,1)+.008*(f-.5)+.06*np.exp(-((np.abs(xx)-.17)/.05)**2)*np.exp(-((zz-.78)/.16)**2)*(sd==0)*np.where(xx<0,1.6,.9)
+        alb=alb+(.30*np.exp(-((xx+.165)/.036)**2)*np.exp(-((zz-.80)/.12)**2)*(.62+.55*noise((H,W),320,77,3))*.62*(.5+n)+.07*np.exp(-((xx-.12)/.03)**2)*np.exp(-((zz-.80)/.1)**2))*(sd==0)
+        pc=[(.140,1.215),(.180,1.13),(.262,1.03)];S=line((H,W),[[(0,1.27),(0,.880)]]+([pc,[(-x,y) for x,y in pc]] if sd==0 else []),.0016,box);e=np.exp(-(d/.0022)**2);h=np.exp(-((zz-.055)/.0014)**2)
+        ht=.25-1.1*bl(S,.0012)-1.1*e-.6*h;alb=alb+.09*np.clip(bl(S,.006)*2+np.exp(-(d/.01)**2)*.7+np.exp(-((zz-.035)/.02)**2)*.8,0,1)
+        L=.67;w=L*sl.shape[1]/sl.shape[0]*1.3
+        pr=samp(sl,1-(sig-np.interp(zz,[.38,1.02],[.095,.052]))/w,(1.02-zz)/L)*(xx>0)
         yield alb,pr,ht
 for nm,g in(('hoodie',hoodie),('pants',pants)):
     A,P,H=[np.vstack(x) for x in zip(*g())]

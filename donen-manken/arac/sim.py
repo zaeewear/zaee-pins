@@ -65,10 +65,10 @@ if what=='pants':
     zt=1.2; up=.13
     b=obj('body',shr(5,.035),keep);keyshape(b,[shr(5,.035),P[5]],[1,30]);collider(b)
     s=obj('shoe',sh['V'],sh['F'].tolist());collider(s)
-    side=[(.205,1.27),(.262,1.15),(.296,1.02),(.318,.75),(.328,.45),(.332,.045)]
-    ins=[(0,.985),(.022,.90),(.03,.7),(.034,.4),(.036,.045)]
+    side=[(.235,1.27),(.300,1.15),(.335,1.02),(.365,.75),(.388,.45),(.398,.025)]
+    ins=[(0,.880),(.008,.83),(.010,.7),(.012,.4),(.014,.025)]
     S=G.rs(G.smooth(side,6),h);I=G.rs(G.smooth(ins,6),h)
-    hem=G.rs([I[-1],S[-1]],h);wa=G.rs([(-.205,1.27),(.205,1.27)],h)
+    hem=G.rs([I[-1],S[-1]],h);wa=G.rs([(-.235,1.27),(.235,1.27)],h)
     # sag taraf (x>0) S asagi, hem iceri, I yukari ; sonra sol
     outl=S[:-1]+hem[::-1][:-1]+I[::-1]+mir(I)[1:-1]+mir(hem)[:-1]+mir(S)[::-1][:-1]+wa[:-1]
     X,F,pat,side_,m=G.pillow(outl,outl,[S,I,mir(S),mir(I)],.115,h,innerF=[],innerB=[],yc=lambda P:.0*P[:,0]+.0)
@@ -79,7 +79,14 @@ if what=='pants':
     pin=(pat[:,1]>1.255).astype(float)
     # bel halkasi hedef: elips .165x.125
     T=X.copy();ang=np.arctan2(X[:,1],X[:,0]*.7);k=pin>0
-    T[k,0]=.178*np.cos(ang[k]);T[k,1]=.135*np.sin(ang[k])+.0;T[k,2]-=up
+    T[k,0]=.188*np.cos(ang[k]);T[k,1]=.140*np.sin(ang[k])+.0;T[k,2]-=up
+    iw=np.zeros(len(X));xi=np.interp(pat[:,1],[.025,.4,.7,.86,.915],[.014,.012,.010,.007,0]);dd=np.abs(np.abs(pat[:,0])-xi)
+    q=(dd<.045)&(pat[:,1]>.10)&(pat[:,1]<.90);iw[q]=.75*(1-dd[q]/.045)**.5*np.clip((pat[q,1]-.10)/.12,0,1)*np.clip((.90-pat[q,1])/.06,0,1)
+    ph=np.clip(dd[q]/.075,0,1.2);T[q,0]=np.sign(pat[q,0])*(.007+.075*(1-np.cos(ph)));T[q,1]=np.where(side_[q]==0,-1,1)*.075*np.sin(ph);T[q,2]-=up
+    zs=[.025,.45,.75,1.02,1.15,1.27];ds=np.interp(pat[:,1],zs,[.398,.388,.365,.335,.300,.235])-np.abs(pat[:,0]);wz=pat[:,1]-up
+    q=(ds<.03)&(wz>.08)&(wz<1.06);iw[q]=.16*(1-ds[q].clip(0)/.03)**.5*np.clip((wz[q]-.08)/.12,0,1)*np.clip((1.06-wz[q])/.25,0,1)
+    ph=ds[q].clip(0)/.08;T[q,0]=np.sign(pat[q,0])*(np.interp(wz[q],[.105,.22,.36,.57,.78,.92,1.06],[.262,.285,.289,.280,.263,.247,.215])-.08*(1-np.cos(ph)));T[q,1]=np.where(side_[q]==0,-1,1)*.08*np.sin(ph);T[q,2]=X[q,2]-up
+    pin=np.maximum(pin,iw)
     keyshape(o,[X,T],[8,45]);cloth(o,pin=vg(o,'pin',pin),bend=1.6,mass=.32)
     V=run(o,130);np.savez('pants.npz',V=V,F=np.array(F),pat=pat,side=side_)
 else:
@@ -108,7 +115,7 @@ else:
         t=np.linspace(-1,1,31);return [(.112*x,1.80-dz*math.sqrt(max(0,1-abs(x)**2.4))) for x in t]
     nF=nk(.080);nB=nk(.035)
     def outl(n): return TT[:-1]+cu[:-1]+BB[:-1]+hm[:-1]+mir(BB)[::-1][:-1]+mir(cu)[::-1][:-1]+mir(TT)[::-1][:-1]+n[:-1]
-    pk=[(-.235,1.142),(-.265,1.215),(-.18,1.38),(.18,1.38),(.265,1.215),(.235,1.142),(-.235,1.142)]
+    pk=[(-.195,1.142),(-.215,1.215),(-.15,1.38),(.15,1.38),(.215,1.215),(.195,1.142),(-.195,1.142)]
     ywr=w[1];yc=lambda Q:np.interp(np.abs(Q[:,0]),[.2,.3,w[0]],[0,S0[1]*.6,ywr])
     X,F,pat,side_,m=G.pillow(outl(nF),outl(nB),[TT,BB,mir(TT),mir(BB)],.10,h,innerF=[pk],yc=yc)
     # kapuson: yaka halkasi
@@ -138,7 +145,7 @@ else:
     o=obj('hoodie',X,F);import bmesh;bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(o.data)
     F=[list(q.vertices) for q in o.data.polygons]
     body=side_<2;ra=(pat[:,0]*np.sign(pat[:,0]));al=(np.stack([np.abs(pat[:,0]),pat[:,1]],1)-c0)@U
-    sk=np.where(body&(al>Lc-.078)&(np.abs(pat[:,0])>.4),1.,0);sk=np.where(body&(pat[:,1]<1.135)&(np.abs(pat[:,0])<.4),.38,sk)
+    sk=np.where(body&(al>Lc-.078)&(np.abs(pat[:,0])>.4),1.,0);sk=np.where(body&(pat[:,1]<1.135)&(np.abs(pat[:,0])<.4),.16,sk)
     X0=np.array([v.co[:] for v in o.data.vertices]);cf=body&(al>Lc-.078)&(np.abs(pat[:,0])>.4)
     KS=[X0]
     for k in range(6):

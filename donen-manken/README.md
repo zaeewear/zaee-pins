@@ -19,3 +19,6 @@ Sanal ortam: `pip install bpy numpy scipy pillow`. Tüm betikler aynı çalışm
 
 ## Duruş
 Manken düz, rahat ve kendinden emin durur: göğüs açık, baş dik, omuzlar geride, kollar gövdenin yanında, ayaklar omuz genişliğinde ve hafif dışa açık. Değerler `arac/body.py` içinde.
+
+## Eşofman kalıbı
+Ölçü kullanıcının önden fotoğrafından alındı: kalça dolgun, paça aşağı doğru A şeklinde genişler, ağ düşük, bacak arası neredeyse kapalı, paça ayakkabının üstüne yığılır. Siyah koyu durur (`render.py` için `al=.36`).

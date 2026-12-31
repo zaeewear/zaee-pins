@@ -28,7 +28,7 @@ def pose(arm,elbow,curl=13):
         L['upperarm01.'+s]=rot([0,1,0],math.radians(cur-arm)*sg)
         L['lowerarm01.'+s]=rot([1,0,0],math.radians(43-elbow))
         L['lowerarm02.'+s]=rot(T['lowerarm02.'+s]-H['lowerarm02.'+s],math.radians(TW)*sg)
-        L['upperleg01.'+s]=rot([0,1,0],math.radians(1.3)*sg);L['foot.'+s]=rot([0,0,1],math.radians(9)*sg)
+        L['upperleg01.'+s]=rot([0,1,0],math.radians(4.4)*sg);L['foot.'+s]=rot([0,0,1],math.radians(9)*sg)
         nz=lambda v:v/np.linalg.norm(v)
         def al(a,b,k):
             a,b=nz(a),nz(b);x=np.cross(a,b);n=np.linalg.norm(x);return rot(x,math.asin(min(1,n))*k) if n>1e-5 else np.eye(3)

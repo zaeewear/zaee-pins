@@ -41,8 +41,25 @@ def garment(n,box):
         up=(V[:,2]>.8)&(V[:,2]<1.08);ym=np.median(V[up,1]);xm=np.abs(V[up,0]).max()
         w=np.clip((V[:,2]-.80)/.05,0,1)*np.clip((1.10-V[:,2])/.03,0,1)*np.clip((.085-np.abs(V[:,1]-ym))/.03,0,1)*(np.abs(V[:,0])>xm*.6)
         dg=np.bincount(E.ravel(),minlength=len(V)).clip(1)[:,None]
-        for _ in range(60):
-            A=np.zeros_like(V);np.add.at(A,E[:,0],V[E[:,1]]);np.add.at(A,E[:,1],V[E[:,0]]);V+=w[:,None]*.6*(A/dg-V)
+        for _ in range(80):
+            A=np.zeros_like(V);np.add.at(A,E[:,0],V[E[:,1]]);np.add.at(A,E[:,1],V[E[:,0]]);V+=w[:,None]*(.5 if _%2==0 else -.52)*(A/dg-V)
+        w=np.clip((V[:,2]-.12)/.08,0,1)*np.clip((1.02-V[:,2])/.06,0,1)*np.clip((.11-np.abs(V[:,1]-ym))/.05,0,1)*(np.abs(V[:,0])>.19)
+        for _ in range(45):
+            A=np.zeros_like(V);np.add.at(A,E[:,0],V[E[:,1]]);np.add.at(A,E[:,1],V[E[:,0]]);V+=w[:,None]*.5*(A/dg-V)
+        w=np.clip((V[:,2]-.10)/.06,0,1)*np.clip((.80-V[:,2])/.05,0,1)*np.clip((.045-np.abs(V[:,0]))/.025,0,1)
+        for _ in range(30):
+            A=np.zeros_like(V);np.add.at(A,E[:,0],V[E[:,1]]);np.add.at(A,E[:,1],V[E[:,0]]);D_=w[:,None]*.5*(A/dg-V);D_[:,0]*=.35;V+=D_
+        for sg in (1,-1):
+            k=(V[:,0]*sg>0)&(w>.3);b=np.round(V[:,2]/.02).astype(int)
+            mn={j:np.abs(V[k&(b==j),0]).min() for j in np.unique(b[k])}
+            js=np.array(sorted(mn));of=np.convolve(np.pad([mn[j] for j in js],2,'edge'),np.ones(5)/5,'valid')-.006
+            V[:,0]-=sg*(V[:,0]*sg>0)*w*np.interp(V[:,2],js*.02,of)
+        for sg in (1,-1):
+            b=np.round(V[:,2]/.02).astype(int);k=(V[:,0]*sg>.12)&(V[:,2]>.03)&(V[:,2]<1.12);js=np.unique(b[k])
+            mx=np.array([(V[k&(b==j),0]*sg).max() for j in js]);mx=np.convolve(np.pad(mx,1,'edge'),np.ones(3)/3,'valid')
+            hd=np.interp(js*.02,[.105,.22,.36,.57,.78,.92,1.0,1.06],[.268,.287,.290,.282,.265,.248,.228,.212]);ow=np.clip((js*.02-.06)/.10,0,1)*np.clip((1.10-js*.02)/.08,0,1)
+            dl=np.interp(V[:,2],js*.02,(hd-mx)*ow);mxv=np.interp(V[:,2],js*.02,mx);u_=np.clip((V[:,0]*sg-.05)/(mxv-.05),0,1);V[:,0]+=sg*(V[:,0]*sg>.05)*dl*u_
+            print('fark cm',np.round((hd-mx)[::6]*100,1))
         print('duzelen',int((w>0).sum()),flush=True)
     bm=bmesh.new();vs=[bm.verts.new(v) for v in V];bm.verts.index_update()
     for f in F:
@@ -57,7 +74,7 @@ def garment(n,box):
         if n=='hoodie':
             kj=json.load(open('kal.json'));te=(np.stack([np.abs(pat[:,0]),pat[:,1]],1)-np.array(kj['c0']))@np.array(kj['U'])-kj['Lc']
             bd&=((sd<2)&(((np.abs(pat[:,0])<.36)&(pat[:,1]<1.0655))|((np.abs(pat[:,0])>.4)&(te>-.002))))|((sd==2)&(np.abs(pat[:,0])>.995))|((np.abs(pat[:,0])<.004)&(pat[:,1]>1.6)&(sd==0))
-        else: bd&=(pat[:,1]<.046)|(pat[:,1]>1.268)
+        else: bd&=(pat[:,1]<.026)|(pat[:,1]>1.268)
         BE=E[bd[E[:,0]]&bd[E[:,1]]&(sd[E[:,0]]<2)&(sd[E[:,1]]<2)];bc=np.bincount(BE.ravel(),minlength=len(V))
         for _ in range(14):
             S=np.zeros_like(V);np.add.at(S,BE[:,0],V[BE[:,1]]);np.add.at(S,BE[:,1],V[BE[:,0]]);ok=(bc>=2)&((np.abs(pat[:,0])<.36)|(n!='hoodie')|(_<2));V[ok]+=.45*(S[ok]/bc[ok][:,None]-V[ok])
@@ -70,7 +87,7 @@ def garment(n,box):
         for _k in range(4):
             nb=np.zeros(len(V));np.maximum.at(nb,E[:,0],seam[E[:,1]]);np.maximum.at(nb,E[:,1],seam[E[:,0]]);seam=np.maximum(seam,nb*.78)
         if n=='hoodie': seam=seam*np.where((sd<2)&(np.abs(pat[:,0])>.4),np.clip((-.072-te)/.02,0,1),1)
-        for _ in range(14): V=lap(V,.5*fr_*seam[:,None])
+        for _ in range(14): V=lap(V,(.5 if n=='hoodie' or _%2==0 else -.52)*fr_*seam[:,None])
         if n=='hoodie':
             kj=json.load(open('kal.json'));tt=(np.stack([np.abs(pat[:,0]),pat[:,1]],1)-np.array(kj['c0']))@np.array(kj['U'])-kj['Lc']
             km=np.where((sd<2)&(np.abs(pat[:,0])>.4),np.clip(1-np.abs(tt+.115)/.075,0,1),0)*np.clip(seam*1.6,0,1)
@@ -92,7 +109,7 @@ def garment(n,box):
     so=o.modifiers.new('k','SOLIDIFY');so.thickness=.0045;so.offset=1;so.use_even_offset=False
     sb=o.modifiers.new('s','SUBSURF');sb.levels=sb.render_levels=1
     return o,q
-HB=(-.88,.82,.88,1.86);PB=(-.36,.03,.36,1.29)
+HB=(-.88,.82,.88,1.86);PB=(-.42,.01,.42,1.29)
 ho,hq=garment('hoodie',HB);po,pq=garment('pants',PB)
 def normals(V,F):
     n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]);N=np.zeros_like(V)
@@ -110,8 +127,8 @@ def stud(q,x,z,r):
     if n@(p-np.array([0,0,p[2]]))<0:n=-n
     o=bpy.data.objects.new('z',sm);sc.collection.objects.link(o);o.parent=root;o.location=p+n*.0055;o.rotation_euler=Vector(n).to_track_quat('Z','Y').to_euler();o.scale=(r,r,r*.62)
 for sg in (1,-1):
-    for t in np.linspace(.07,.86,5): stud(hq,sg*((.18+(.265-.18)*t)-.017),1.38+(1.215-1.38)*t-.006,.0068)
-    for x,z in ((.140,1.19),(.147,1.155),(.158,1.12),(.178,1.09),(.200,1.06)): stud(pq,sg*x,z,.0066)
+    for t in np.linspace(.07,.86,5): stud(hq,sg*((.15+(.215-.15)*t)-.015),1.38+(1.215-1.38)*t-.006,.0068)
+    for x,z in ((.148,1.19),(.165,1.158),(.186,1.125),(.206,1.095),(.236,1.065)): stud(pq,sg*x,z,.0066)
 def cord(x,z0,z1):
     pts=[]
     for i,zz in enumerate(np.linspace(z0,z1,16)):
