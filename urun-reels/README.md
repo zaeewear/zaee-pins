@@ -85,6 +85,5 @@ Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonras�
 1 Ocak KURULU (31 Aralık 17:50): 09:00 = 9503 (021), 13:00 = 9504 (022), 19:00 = 9505 (023). Videolar commit 0c10ae16bd440cfd092c9454f9a4c5f0b15cfc2e. YENİDEN YAYINLAMA. Pinleri yayından sonra: 021 Hoodies, 022 Rhinestone, 023 Hoodies panosu.
 2 Ocak adayları: ZAEE Basic Cropped Lacivert, Raglan Saks/Pembe, 2M Motive Pembe, Kontrast Siyah. Desenli Triko Siyah'tan toplam 2 adet kaldı, alma.
 
-## Pinterest hız sınırı (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti; kullanıcı: "herkesi azalttır")
-Kullanıcı hızlanın diyene kadar: bütün sohbetler toplam saatte en fazla 4 pin; bu görev günde en fazla 6, aynı saatte en fazla 1. Planlamadan önce list_schedules'ta o saate bak: 4 pin varsa başka saat, diğer pinlerle en az 10 dk ara. Bekleyen (deferred, rate_limited) pini yeniden gönderme. Gün dolarsa pini sonraki güne koy. Günlük 3 Reels + 1 bere = 4 pin, sınırın içinde.
-YAPILACAK (1 Ocak 11:43 çalışması): 019 pini (8093c56c, 2 Ocak 14:17) ve 020 pini (db022953, 2 Ocak 15:23) başka pinlerle çakışıyor, saatlerinde 4'ten çok pin var. 1 Ocak 01:00'de 3 Ocak sonuna kadar her saat doluydu, öteki sohbetler seyreltiyor. Takvime yeniden bak, saatte 4'ün altında ve en az 10 dk boş yere update_schedule ile taşı; taşıyınca bu satırı sil.
+## Pinterest yavaşlaması (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti)
+Kullanıcı: "Şimdi herkes yavaşlasın Yarın sabah 09.00'da tekrar herkes kendi hızına dönsün". Yavaşlama yalnız 1 Ocak 09:00'a kadardı; sonra normal hız: her Reels'e 1 pin + günlük bere, diğer pinlerle en az 10 dk ara. deferred / rate_limited pini yeniden gönderme. 019 (2 Ocak 14:17) ve 020 (2 Ocak 15:23) pinleri yerinde kalır.
