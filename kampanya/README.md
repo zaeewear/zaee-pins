@@ -117,3 +117,5 @@ Kullanici kolajlara "cok cirkin" dedi: yazi bari, detay karesi, yarim gorunen ur
 - 30 Aralik'ta takvimdeki 29 pinin gorseli yenisiyle degistirildi, saatleri ayni.
 
 PinBridge asistan istegi HAFTALIK 2000 (Growth); 31 Aralik sabahi bitti, 4 Ocak 03:00te acilir. Agency paketi haftada 10.000 (hata mesajindan). Bitince de pinler takvimden cikiyor; istek harcamadan kontrol: https://www.pinterest.com/zaeewear/feed.rss
+
+31 Aralik aksami: PinBridge istegi bittigi icin pin takvimlenemedi. 37 yeni tarz gorsel + Siyah bere `hazir` (kampanya/sade/, liste araclar/l2.txt). 4 Ocak 03:00ten sonra aksam basina 20 + 1 bere takvimlenir; ondan once acilmazsa bosuna deneme.

@@ -3,9 +3,10 @@ python3 sade.py anahtar kaynak tip(st=studyo, gn=gunes isigi) [xmerkez]"""
 import cv2,numpy as np,sys
 from PIL import Image,ImageDraw
 import txt
-def isle(src,out,tip,cx=.5,dy=.35,alt=False):
+def isle(src,out,tip,cx=.5,dy=.35,alt=False,zoom=1):
     I=np.asarray(Image.open(src).convert('RGB')).astype('f4')/255
     h,w=I.shape[:2];r=2/3
+    if zoom>1: a,b=int(h/zoom),int(w/zoom);y=int((h-a)*dy);x=int((w-b)*cx);I=I[y:y+a,x:x+b];h,w=I.shape[:2]
     if w/h>r: nw=int(h*r);x=int(np.clip(w*cx-nw/2,0,w-nw));I=I[:,x:x+nw]
     else: nh=int(w/r);y=int((h-nh)*dy);I=I[y:y+nh]
     I=cv2.resize(I,(2000,3000),interpolation=cv2.INTER_AREA if I.shape[1]>2000 else cv2.INTER_LANCZOS4)
@@ -31,8 +32,8 @@ def isle(src,out,tip,cx=.5,dy=.35,alt=False):
         m=Image.new('L',im.size,0);txt.line(ImageDraw.Draw(m),x,Y,t,f,tr,a);bg=np.asarray(im.crop((x if a=='l' else 1600,Y-36,x+320 if a=='l' else 1920,Y+14))).mean()
         im.paste((38,36,34) if bg>150 else (246,243,238),(0,0),m)
     im.save(out,quality=94,subsampling=0)
-P=dict(l.split() for l in ())
-LST='''029-sunset-valley/bugday 29/09 gn .5
+D='sade2' if __import__('os').environ.get('L2') else 'sade'
+import os;LST=open('l2.txt').read().strip() if os.environ.get('L2') else '''029-sunset-valley/bugday 29/09 gn .5
 031-hrs-sarmasik/beyaz 31/00 gn .5
 031-hrs-sarmasik/siyah 31/04 gn .5
 032-keten-gomlek/beyaz 32/02 st .5
@@ -61,11 +62,11 @@ LST='''029-sunset-valley/bugday 29/09 gn .5
 021-hrdstnwyrk/beyaz 21/04 gn .5
 027-from-the-future/beyaz 27/12 gn .5'''
 def bir(l):
-    k,s,t,c=l.split();u,n=s.split('/');isle(f'u{u}/src/{n}.webp',f'sade/{k.replace("/","_")}.jpg',t.rstrip('_'),float(c),alt=t.endswith('_'))
+    k,s,t,c,*q=l.split();dy,z=map(float,q or (.35,1));u,n=s.split('/');isle(f'u{u}/src/{n}.webp',f'{D}/{k.replace("/","_")}.jpg',t.rstrip('_'),float(c),dy=dy,zoom=z,alt=t.endswith('_'))
 if __name__=='__main__':
     from multiprocessing import Pool;cv2.setNumThreads(1);q=sys.argv[1:]
     J=[l for l in LST.split('\n') if not q or any(x in l for x in q)]
     with Pool(4) as p: p.map(bir,J)
     W=Image.new('RGB',(7*280,((len(J)+6)//7)*420))
-    for i,l in enumerate(J): W.paste(Image.open(f'sade/{l.split()[0].replace("/","_")}.jpg').resize((276,414)),(i%7*280,i//7*420))
-    W.save('sade.jpg')
+    for i,l in enumerate(J): W.paste(Image.open(f'{D}/{l.split()[0].replace("/","_")}.jpg').resize((276,414)),(i%7*280,i//7*420))
+    W.save(D+'.jpg')
