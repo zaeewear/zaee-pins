@@ -130,3 +130,10 @@ PinBridge asistan istegi HAFTALIK 2000 (Growth); 31 Aralik sabahi bitti, 4 Ocak 
 Bundan sonraki urunlere otomatik uygulanir (Pinterest). Eski 27 pin 31 Ocak 2027'ye ertelendi, silinmedi; kullanici "yaptigini tekrar yapma" dedi.
 Atlananlar: 57, 59 (marka), 61 (Yankees logosu). 56'nin site aciklamasi yanlis (pelus mont yaziyor), kumas bilgisi yazilmadi.
 Sirada: 63 (sort; kareler belden asagi, corapta marka logosu var), 65, 66, 67, 69. 68 ve 70-71 marka adi.
+
+### 1 Ocak 2027 eki: katalog.py kipleri
+- `duvar`: dizden yukarı stüdyo kareleri, manken temiz duvar + kendi gölgesi.
+- `boydan`: boydan stüdyo kareleri (güneş lekeli olanlar dahil), sonsuz fon + yere değen gölge. Boydan stüdyo için varsayılan bu.
+- `dis`: dış mekân boydan; mekân kalır, ışık/renk düzeltilir, `sil` ile yazının altındaki dikkat dağıtan parça silinir.
+- Örnek ve ayarlar: `araclar/k44.py`, `araclar/ayar44.json`, bere: `araclar/k1020.py`.
+- 19-55 arasındaki bekleyen 44 görsel bu düzene çevrildi, 3-7 Ocak'a planlandı. Sıradaki yeni ürün 64'ten sonra.
