@@ -125,3 +125,4 @@ Ders: Claude'un kendi beğenisi yeterli ölçü değil. Kullanıcı görmeden pi
 - 1-11 onaya sunuldu (17:35): disli, sivi, keskin, finest, alev, sessiz, kart, kemer, damga, serif, hiz. Kalanlar 12'den devam eder.
 - Fotoğraf isteyenler (kaplan, eldiven, maske, kartal) SDXL-Lightning ile (openrail++) üretilip baskı işlenir; marka, yıl ve yaş sınırı logosu yazılmaz.
 - 12-24 onaya sunuldu (18:30): kaplan, eldiven, maske, kartal, yildiz5, pembe, plaka, oval, capraz, duygu, tag, boya, nova. Kaplan/eldiven/maske/kartalın temel görseli yapay zekâ ile üretildi. Kullanıcı numara söylemeden hiçbiri paylaşılmaz.
+- 31 Aralık 08:20: kullanıcı onay listesinden 12, 17, 18, 19, 22, 23 için "okey" dedi (pin/88-93, `planli.csv`). Diğer numaralar onaysız, paylaşılmaz. Sıradaki numara 94. PinBridge asistan istek hakkı 1900/2000, 4 Ocakta yenilenir: az sorgu yap.
