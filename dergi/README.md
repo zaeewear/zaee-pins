@@ -10,3 +10,5 @@
 - Üçüncü tur (`y3-*`, 24 adet, 1–2 Ocak 2027): kullanıcı 29 Aralık 2026'da istedi. Daha önce kullanılmamış Instagram fotoğrafları. SYNCL yazılı eşofmanlar (i366, i516) bilerek alınmadı.
 - Marka Dergisi sayfaları (`marka-dergisi/md-01..36.jpg`, 2–4 Ocak 2027): kullanıcı 30 Aralık 2026'da her sayfanın paylaşım listesine eklenmesini istedi. Sayfa sırasıyla, saatte 1.
 - Dördüncü tur (`y4-*`, 24 adet, 4–5 Ocak 2027): 31 Aralık 2026. Kullanılmamış Instagram fotoğrafları, eski kapaklar ve Marka Dergisi sayfalarıyla karşılaştırıldı. Kod: `kod/kap7.py`, kenar temizliği `kod/kap7b.py`.
+
+- Beşinci tur (31 Aralık 2026): sitedeki stüdyo çekimlerinden, daha önce kapağı yapılmamış ürünler. Dosyalar `y5-*`, kod `kod/kap8.py` + `kod/md8.json`. Son 3 kayıt bir sonraki tur için bekliyor.
