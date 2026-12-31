@@ -1,0 +1,13 @@
+from ev import *
+random.seed(943)
+duvar('plywood',1.4,(.05,.35),.80,.62,.6,kab=.06)
+grup(lambda:defter('c3def.png',.186,.264,(.16,.012,.016)),.070,-.128,.0004,3)
+e=grup(lambda:dizustu('c3ekran.png',(.030,.030,.033),114,1.0),-.060,.180,.0004,-5)
+kupa(-.285,-.030,30,'n3logo.png',(.82,.81,.78))
+kursun(-.170,-.250,68,(.30,.008,.014),.0004,L=.16);kursun(-.198,-.243,74,(.02,.02,.022),.0004,L=.15)
+kase(.312,.010,0,r=.030,col=(.12,.12,.13))
+for i,(x,y,r_,c) in enumerate(((.300,-.300,96,(.30,.006,.012)),(-.262,-.330,30,(.02,.02,.022)))):makara(x,y,c,r_,True,z=.0004,H=.046,R0=.0118)
+burusuk(-.290,-.180,.026,8)
+sun(Vector((.62,.30,-1.0)) if 'Vector' in globals() else (.62,.30,-1.0),2.2,(1,.90,.76))
+isik('photo_studio_loft_hall',.55,3.0)
+cek3([(e,'c3ekran.png')],(-.010,-.62,.86),(.000,-.012,.026),44,roll=float(os.environ.get('RO','-2')),exp=float(os.environ.get('EX','.24')),f=9)

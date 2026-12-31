@@ -11,7 +11,7 @@ FH,FW=3300,1700
 def yol(sh_,aci,uz,ince,sd):
     n=np.random.default_rng(sd).normal(0,1,(sh_[0]+300,sh_[1]+300)).astype('f4');n=cv2.GaussianBlur(n,(0,0),sigmaX=ince,sigmaY=uz);R=cv2.getRotationMatrix2D((n.shape[1]/2,n.shape[0]/2),aci,1);n=cv2.warpAffine(n,R,(n.shape[1],n.shape[0]),borderMode=cv2.BORDER_REFLECT)[150:150+sh_[0],150:150+sh_[1]];return n/n.std()
 def kesim(s,i,ol,esik=14):
-    a=al(s,i)[...,:3];k=ol;a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC);bg=np.median(a[:20].reshape(-1,3),0);m=np.abs(a.astype('f4')-bg).max(2)>esik;m=cv2.morphologyEx(np.uint8(m),cv2.MORPH_OPEN,np.ones((5,5)));n,l,st,_=cv2.connectedComponentsWithStats(m);m=nd.binary_fill_holes(l==1+st[1:,4].argmax());return a,bl(np.float32(m),2)>.5
+    a=al(s,i)[...,:3];k=ol;a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC);bg=np.median(a[:20].reshape(-1,3),0);D=np.abs(a.astype("f4")-bg).max(2);m=(D>esik)|((np.ptp(a.astype("f4"),axis=2)>22)&(D>20));m=cv2.morphologyEx(np.uint8(m),cv2.MORPH_OPEN,np.ones((5,5)));n,l,st,_=cv2.connectedComponentsWithStats(m);m=nd.binary_fill_holes(l==1+st[1:,4].argmax());return a,bl(np.float32(m),2)>.5
 def cizgiler(a,m,koyu=1.):
     G=cv2.cvtColor(a,cv2.COLOR_RGB2GRAY).astype('f4')/255;M=m.astype('f4');w=lambda x,s:bl(x*M,s)/(bl(M,s)+1e-3);lo=np.log(G+.05);x=0
     for sg,kk in((1.7,5.),(4,5.)):x=np.maximum(x,np.clip(-(w(lo,sg)-w(lo,sg*1.8))*kk-.12,0,1))
