@@ -1,0 +1,21 @@
+exec(open('k74.py').read().split("{'74'")[0])
+def k84():
+    S='zaee-usa-flag-tasli-oversize-hoodie';W,H=3350,2700;z=Kagit(W,H,seed=841)
+    koy(z,S,8,2060,560,470,.10,.23,21)
+    z.yazi('usa taşlı hoodie',150,95,250,rot=2,kal=700,koyu=1);z.cizgi([(160,400),(800,385),(1500,352)],6,.95,tek=2);z.logo(lg,2790,130,400)
+    z.yazi('yazı taşla\ndolu',150,900,118,rot=-2);z.cizgi([(560,1010),(900,1040),(1290,1260)],5,.8,ok=True)
+    z.yazi('iki kenarda\ngümüş yıldız',2690,960,112,rot=2);z.cizgi([(2700,1130),(2560,1180),(2130,1370)],5,.8,ok=True)
+    z.yazi('kanguru cep',2740,1960,112,rot=-1);z.cizgi([(2720,2030),(2560,2060),(2120,1980)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((176,24,34),'kırmızı'),((24,50,150),'mavi'),((196,198,204),'gümüş'))):z.boya(170,1530+i*340,330,150,c,60+i);z.yazi(n,170,1712+i*340,84)
+    son(z,'k84','p2.jpg')
+def k85():
+    S='cherry-kiss-tasli-oversize-tisort';W,H=2700,3350;z=Kagit(W,H,seed=852)
+    koy(z,S,0,1900,400,640,.30,.48,41)
+    z.yazi('cherry kiss',150,110,250,rot=-2,kal=700,koyu=1);z.cizgi([(160,440),(600,405),(1130,380)],6,.95,tek=2);z.logo(lg,2150,170,390)
+    a=al(S,0)[...,:3];h,w=a.shape[:2];q=Image.fromarray(a[int(.20*h):int(.56*h),int(.31*w):int(.70*w)]).convert('RGB')
+    z.yazi('dudak pembe,\nkiraz kırmızı',180,2700,120,rot=-3);z.yazi('sırtı düz siyah',1640,2760,120,rot=2)
+    z.yazi('düşük omuz',120,640,112,rot=-2);z.cizgi([(370,780),(480,880),(700,980)],5,.8,ok=True)
+    z.yazi('sap yeşil taş',1990,2560,100,rot=-2) if 0 else None
+    for i,c in enumerate(((196,40,110),(150,16,26),(24,110,50),(226,226,228))):z.boya(180+i*330,3040,260,150,c,70+i)
+    son(z,'k85','p3.jpg')
+{'84':k84,'85':k85}[sys.argv[1]]()

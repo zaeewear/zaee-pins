@@ -1,0 +1,13 @@
+from ev import *
+random.seed(1143)
+duvar('concrete_wall_008',1.5,(.40,.30),.40,.80,.6,kab=.08)
+grup(lambda:defter('h3def.png',.186,.264,(.012,.012,.014)),.075,-.115,.0004,-7)
+e=grup(lambda:dizustu('h3ekran.png',(.62,.62,.64),114,1.0),-.080,.175,.0004,8)
+kupa(.275,.095,150,'imza-k.png',(.82,.81,.78))
+cetvel(-.225,-.120,82,z=.0004)
+kursun(-.170,-.180,70,(.30,.008,.014),.0004,L=.16)
+makas(-.285,-.250,60,z=.0006,L=.105)
+for i,(x,y,r_,c) in enumerate(((.310,-.020,96,(.30,.006,.012)),)):makara(x,y,c,r_,True,z=.0004,H=.046,R0=.0118)
+burusuk(.300,-.255,.028,8);burusuk(.255,-.300,.022,3)
+area((-1.3,.9,1.2),(0,0,0),.8,.8,20,(1,.975,.94),False);isik('photo_studio_loft_hall',.42,2.6)
+cek3([(e,'h3ekran.png')],(-.015,-.63,.84),(.002,-.012,.026),45,roll=float(os.environ.get('RO','-3')),exp=float(os.environ.get('EX','.30')),f=9)

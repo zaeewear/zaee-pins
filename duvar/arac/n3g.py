@@ -1,0 +1,12 @@
+from ev import *
+random.seed(1042)
+duvar('plastered_wall_04',1.4,(.20,.40),.55,.75,.6,kab=.06)
+grup(lambda:defter('g3def.png',.186,.264,(.05,.055,.06)),-.085,-.125,.0004,-5)
+e=grup(lambda:dizustu('g3ekran.png',(.62,.62,.64),112,1.0),.090,.165,.0004,9)
+kupa(-.275,.075,20,'n3logo.png',(.030,.030,.032))
+makas(.225,-.225,128,z=.0006,L=.110)
+kursun(.170,-.120,100,(.02,.02,.022),.0004,L=.16)
+for i,(x,y,r_,c) in enumerate(((-.300,-.040,70,(.02,.02,.022)),(-.292,-.095,98,(.40,.40,.42)))):makara(x,y,c,r_,True,z=.0004,H=.046,R0=.0118)
+burusuk(.300,-.040,.027,5)
+sun(Vector((-.70,-.25,-1.0)),2.0,(1,.93,.83));isik('photo_studio_loft_hall',.50,1.2)
+cek3([(e,'g3ekran.png')],(.020,-.66,.80),(.002,-.012,.028),45,roll=float(os.environ.get('RO','2')),exp=float(os.environ.get('EX','.10')),f=9)

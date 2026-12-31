@@ -29,6 +29,15 @@ if __name__=='__main__':
         for n in range(5):q=Image.open(f'tex/d5{n}.png');q.thumbnail((395,560));O.paste(q,(n*400,0))
         O.save('kt3.jpg')
     elif k=='e':dergi('d91',[('ekose-oversize-ic',4,1350,2130,2150,-4),('ekose-oversize-ic',0,2700+930,1270,1330,5),('ekose-oversize-ic',5,2700+1760,2290,1330,-5)],[('Ekose Gömlek',270,240,190,600),('İç tişört detaylı gömlek.\\nBalon kol, lastikli etek.',270,500,66,400),('Bordo',270,3230,60,500),('Gri',2700+270,1960,60,500),('Haki',2700+1100,2980,60,500)],36,(1.,.985,.955),'Jost.ttf')
+    elif k=='b':dergi('d93',[('baskili-oversize-zipp-hoodie',7,1350,1990,1880,-3),('baskili-oversize-zipp-hoodie',5,2700+1350,1900,1850,4)],[('Tribal Zip',270,240,190,600),('Göğüsten kola akan tribal baskı.\\nÖnde boydan fermuar.',270,500,66,400),('Krem ve kahverengi',270,3230,60,500),('Siyah ve antrasit',2700+270,3230,60,500)],44,(1.,.988,.965),'Jost.ttf')
+    elif k=='t':
+        pw,ph=2700,3700;q=Image.new('RGB',(2*pw,ph),(244,243,240));d=ImageDraw.Draw(q);S='falling-detail-oversize-triko-kazak'
+        def fo_(i,w,h,dy):
+            a=Image.fromarray(al(S,i)[...,:3]);r=w/h;W_,H_=a.size;cw=min(W_,H_*r);ch=cw/r;x=(W_-cw)/2;y=(H_-ch)*dy;return a.crop((int(x),int(y),int(x+cw),int(y+ch))).resize((w,h),3)
+        q.paste(fo_(4,pw,ph,.25),(0,0));q.paste(fo_(5,1560,2080,.2),(pw+270,900))
+        for t,x,y,z,w_ in(('Falling Triko',pw+270,250,190,600),('Bordo ve siyah, örgüde iki renk.\\nDesen önden kollara taşar.',pw+270,520,66,400),('Arkada desen devam ediyor.',pw+270,3040,60,500)):d.text((x,y),t,font=fo('Jost.ttf',z,w_),fill=(20,20,24),spacing=int(z*.30))
+        l=lg.resize((380,int(lg.height*380/lg.width)),Image.LANCZOS);q.paste(Image.new('RGB',l.size,(18,18,22)),(2*pw-650,ph-300),l.point(lambda v:255-v));d.text((2*pw-270,250),'61',font=fo('Jost.ttf',50,500),fill=(22,22,26),anchor='ra')
+        g=np.array(q).astype('f4');X=np.mgrid[:ph,:2*pw][1];v=np.abs(X-pw)/pw;g*=(1-.12*np.exp(-(v/.045)**2))[...,None];q=Image.fromarray(np.uint8(g));q.save('tex/d94.png');q.resize((1080,740),3).save('d94_k.jpg')
     else:dergi('d92',[('desert-soul-premium-d',3,1350,2080,2250,3),('desert-soul-premium-d',2,2700+1350,2080,1900,-3)],[('Desert Soul',270,240,190,600),('Sırtta deve, süvari ve kuşlar.\\nHepsi nakış.',270,500,66,400),('Önü düz, çift fermuarlı.',2700+270,250,66,400)],52,(.99,.985,.97),'Jost.ttf')
 '''
 exec(compile(s[:c]+D+Mn,'kt3','exec'))

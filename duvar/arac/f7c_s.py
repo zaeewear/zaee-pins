@@ -17,14 +17,24 @@ def det(F,src,r,C,R,hed,sd):
 u=lambda k,x,y:(k['ox']+x*2.2*k['k1'],k['oy']+y*2.2*k['k1']);v_=lambda k,x,y:(k['px']+x*2.2*k['k2'],k['py']+y*2.2*k['k2'])
 sA=lambda p:(xA+p[0]*Z,yA+p[1]*Z);sB=lambda p:(xB+p[0]*Z,yB+p[1]*Z)
 f_=lambda x,y:(x/560*1700,y/560*1700)
-D={'k':[(A,(188,262),70,(205,640),165,sA,4),(A,(222,382),78,(195,1250),160,sA,5),(A,(353,632),50,(195,1850),155,sA,6),(B,(280,215),105,(1925,560),180,sB,7)],
+D={'s':[(A,(337,294),42,(1090,300),165,sA,4),(A,(278,520),80,(205,900),165,sA,5),(A,(363,608),48,(195,1650),155,sA,6),(B,(270,205),100,(1925,560),180,sB,7)],
+'t':[(A,(277,292),165,(205,640),170,sA,4),(A,(363,615),46,(195,1700),155,sA,6),(B,(280,300),110,(1930,560),185,sB,7)],
+'k':[(A,(188,262),70,(205,640),165,sA,4),(A,(222,382),78,(195,1250),160,sA,5),(A,(353,632),50,(195,1850),155,sA,6),(B,(280,215),105,(1925,560),180,sB,7)],
 'e':[(A,(236,195),75,(205,640),165,sA,4),(A,(192,525),85,(195,1250),160,sA,5),(A,(358,645),52,(195,1850),155,sA,6),(B,(282,345),100,(1930,580),180,sB,7)]}[kk]
 for F_,p,r,C,R,sk,sd in D:q=f_(*p);det(F_,q,r,C,R,sk(q),sd)
 im=Image.new('L',(W*2,H*2),0);d=ImageDraw.Draw(im)
 def yz(t,x,y,b=72,a='lm'):
     fo=ImageFont.truetype('fonts/Caveat.ttf',b*2);fo.set_variation_by_axes([460])
     for i,s in enumerate(t.split('\n')):d.text((x*2,(y+i*b*.95)*2),s,font=fo,fill=255,anchor=a)
-if kk=='k':
+if kk=='s':
+    yz('STAR double zip',80,130,118);yz('altında bol paça Dino eşofman',84,228,68)
+    yz('göğüste\nSTAR nakışı',1285,280);yz('iki uçlu\nfermuar',110,1110);yz('Dino\nnakışı',110,1855);yz('sırtı düz,\nkapüşon bol',1870,810,66)
+    N='Not: fermuar alttan da açılır.\nKol düşük omuzdan iner.'
+elif kk=='t':
+    yz('Kanat tişört',80,130,118);yz('önü baskılı, sırtı taşlı; altında Flame eşofman',84,228,68)
+    yz('Zaeestudio\nbaskısı',85,860);yz('Flame\nnakışı',110,1905);yz('sırtta omurga\nve kanat',1770,240,66)
+    N='Not: kanat omuzdan bele iner.\nOmurga sırtın tam ortasında.'
+elif kk=='k':
     yz('Kontrast dikiş takım',80,130,118);yz('fermuarlı hoodie, bol paça Dumbbell eşofman',84,228,68)
     yz('omuzda biye',80,860);yz('bel oyuğu\nbiyeyle çizili',70,1465);yz('Dumbbell\nnakışı',90,2060);yz('kapüşonda biye',1745,325,70)
     N='Not: biye omuzdan manşete iner.\nBeyaz çizgi, siyah kumaş.'

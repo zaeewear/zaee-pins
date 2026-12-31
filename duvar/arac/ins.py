@@ -14,8 +14,8 @@ def temiz(I,m,p=78,win=41,sc=8,doy=1.):
 def sayfa_(I,poly,quad,art,hariç,gren=.006,bulan=.8,**k):
     H_,W_=I.shape[:2];m=np.zeros((H_,W_),np.uint8);cv2.fillPoly(m,[np.int32(poly)],1);m[hariç>.5]=0;C=temiz(I,m,**k);h,w=art.shape[:2];M=cv2.getPerspectiveTransform(np.float32([(0,0),(w,0),(w,h),(0,h)]),np.float32(quad));s=np.hypot(*(np.float32(quad[1])-np.float32(quad[0])))/w
     A=bl(art,max(.01,.45/s)) if s<1 else art;A=cv2.warpPerspective(A,M,(W_,H_),flags=cv2.INTER_CUBIC,borderValue=(1,1,1));A=bl(A,bulan);n=bl(np.random.default_rng(3).normal(0,1,(H_,W_)).astype('f4'),.8);n/=n.std();a=bl(np.float32(m),1.1)[...,None];return I*(1-a)+(C*A.clip(0,1)+n[...,None]*gren)*a
-def cizim(s,i,w,ton=.40,renk=False,sd=3):
-    a,m=kesim(s,i,1.);ys,xs=np.where(m);k=w/(xs.max()-xs.min());a,m=kesim(s,i,k);ys,xs=np.where(m);C=renkli(a,m,sd) if renk else kursun_(a,m,sd,ton);al_=bl(np.float32(m),.9)[...,None];C=1-(1-C)*al_;return C[max(0,ys.min()-8):ys.max()+9,max(0,xs.min()-8):xs.max()+9]
+def cizim(s,i,w,ton=.40,renk=False,sd=3,e=14):
+    a,m=kesim(s,i,1.,e);ys,xs=np.where(m);k=w/(xs.max()-xs.min());a,m=kesim(s,i,k,e);ys,xs=np.where(m);C=renkli(a,m,sd) if renk else kursun_(a,m,sd,ton);al_=bl(np.float32(m),.9)[...,None];C=1-(1-C)*al_;return C[max(0,ys.min()-8):ys.max()+9,max(0,xs.min()-8):xs.max()+9]
 def yap(A,c,x,y):h,w=c.shape[:2];h=min(h,A.shape[0]-y);w=min(w,A.shape[1]-x);A[y:y+h,x:x+w]*=c[:h,:w]
 def yaz_(A,t,x,y,b,koyu=.82,w=480,f='Caveat.ttf'):
     im=Image.new('L',(A.shape[1],A.shape[0]),0);d=ImageDraw.Draw(im);fo=ImageFont.truetype('fonts/'+f,b)

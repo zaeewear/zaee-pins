@@ -3,7 +3,7 @@ import sys,cv2,numpy as np
 import bpy
 from mathutils import Vector,Matrix,Quaternion
 import math
-a,o,PN=sys.argv[1:4];CC={'y':((.90,-.02,3.95),-.15),'l':((-.75,-.10,3.80),.15)}[PN];d=cv2.imread(a).astype('f4')/255;H,W=d.shape[:2]
+a,o,PN=sys.argv[1:4];CC={'m':((-.55,-.04,3.90),.15),'o':((1.10,-.06,3.80),-.15),'y':((.90,-.02,3.95),-.15),'l':((-.75,-.10,3.80),.15)}[PN];d=cv2.imread(a).astype('f4')/255;H,W=d.shape[:2]
 c=Vector(CC[0]);zz=(c-Vector((-.01,-.07,0))).normalized();xx=Vector((0,1,0)).cross(zz).normalized();yy=zz.cross(xx);r=math.radians(CC[1]);X=xx*math.cos(r)+yy*math.sin(r);Yv=yy*math.cos(r)-xx*math.sin(r);f=H/2/math.tan(math.radians(18.25))
 def pr(p):v=Vector(p)-c;z=-v.dot(zz);return W/2+v.dot(X)/z*f,H/2-v.dot(Yv)/z*f
 for i,(n,x) in enumerate(((PN+'101',-.645),(PN+'102',0),(PN+'103',.645))):
