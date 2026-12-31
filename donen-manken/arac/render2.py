@@ -28,7 +28,7 @@ def figur(f,x,ol,poz):
     for im in bpy.data.images:
         p=im.filepath;q=os.path.basename(p)
         if q[:2] in ('a_','h_','p_') and 'yarim' not in p: im.filepath=os.path.abspath('yarim/'+('kiz/' if '/kiz/' in p else '')+q);im.reload()
-    ob=[o for o in b.objects if o];[sc.collection.objects.link(o) for o in ob];rt=[o for o in ob if o.type=='EMPTY'][0]
+    ob=[o for o in b.objects if o and (not o.name.startswith('sac') or 'sac' in A)];[sc.collection.objects.link(o) for o in ob];rt=[o for o in ob if o.type=='EMPTY'][0]
     if poz:
         done=set()
         for o in ob:

@@ -25,3 +25,4 @@ Manken düz, rahat ve kendinden emin durur: göğüs açık, baş dik, omuzlar g
 
 ## Çift video (erkek + kız)
 Kız mankenin dosyaları `arac/kiz/`. Sıra: her figür için `render.py kaydet=<ad>.blend`, sonra `pisir.py <ad>.blend` (bellek 14 GB yerine 2,6 GB), sonra `render2.py`. Kız duruşu `render2.py` içindeki `durus()`: ağırlık tek bacakta, kalça yanda, öbür diz hafif kırık.
+Kızda saç yok: kullanıcı ürünün parçası gibi göründüğü için kaldırttı.
