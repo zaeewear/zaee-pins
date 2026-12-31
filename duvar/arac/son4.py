@@ -8,7 +8,8 @@ for n in N:
     s='v4/'+src if src[0]=='e' else src;p=s.replace('.jpg','.png')
     if src[0]=='e' and not any(l.split()[0]==src[:-4] for l in open('bitti.txt')):print('bekliyor',src);continue
     if src[0]=='e':
-        if k in(3,4):sp.run(['python3','ekb.py',p,s],check=True,stderr=sp.DEVNULL)
+        if k==1:sp.run(['python3','birlestir2.py',p,s],check=True)
+        elif k in(3,4):sp.run(['python3','ekb.py',p,s],check=True,stderr=sp.DEVNULL)
         elif k==10:sp.run(['python3','b10e.py',p,s,'m' if src=='e17.jpg' else 'o'],check=True,stderr=sp.DEVNULL)
         elif k in(5,6,9):
             d=cv2.imread(p).astype('f4');g=cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,d.shape[:2]).astype('f4'),(0,0),.8);cv2.imwrite(s,np.uint8((d+(g/g.std()*1.6)[...,None]).clip(0,255)),[1,95])
