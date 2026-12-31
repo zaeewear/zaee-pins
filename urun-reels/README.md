@@ -76,3 +76,7 @@ Sonra: "Boynu uzatma, hoodie havada durmasın, omza otursun." Boyun UZATILMAZ. K
 31 Aralık: eski yayınlar 7917 ve 7918 iptal; yayin.json {"dur": true} yapıldı ve ÖYLE KALIR. Yeni yayınların durdurma dosyası artık `yayin-2.json` ("dur": true yapmak hepsini, "iptal" listesine video yolu yazmak tek yayını durdurur).
 
 31 Aralık YENİDEN KURULDU: 13:00 ve 19:00 numaraları kayit.csv'de; 7917, 7918, 8962 iptal.
+
+## Pinbridge haftalık istek hakkı bitti (31 Aralık 11:45)
+Growth planındaki haftalık 2.000 istek doldu, 4 Ocak Pazartesi sıfırlanıyor. O güne kadar pin planlanamaz ve takvim okunamaz: tekrar tekrar deneme, üst paket alma, başka yoldan pin atma. Reels'ler normal çıkar.
+Pini BEKLEYENLER (4 Ocak 11:43 çalışmasında, önce list_schedules, sonra boş saatlere): 019 Yıldız Triko Pembe, 020 VNM Lacivert (reel-2.mp4, gorsel-2.png) ve o güne kadar çıkan her yeni Reels (kayit.csv'de "pin bekliyor"). Kaçan günlerin beresi toplu atılmaz; 4 Ocak'ta günlük tek bereyle devam. Bere adayı: Star Lacivert (31 Aralık stok 6).
