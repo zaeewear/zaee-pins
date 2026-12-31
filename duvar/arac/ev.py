@@ -56,7 +56,7 @@ def defter(fn,w=.176,h=.250,kap=(.012,.012,.014)):
     K=simple('kapak',kap,.55);yuv(2*w+.010,h+.008,.006,0,.0022,K,.0006);H_=.0085;zf=lambda x,y:.0024+H_*(1-math.exp(-abs(x)/.0065))*(1+.10*math.exp(-abs(x)/.05))-.0022*(abs(x)/w)**3+.0005*math.sin(y*21+x*9)*(abs(x)/w)**2
     xs=np.r_[-np.linspace(1,0,60)**1.6,np.linspace(0,1,60)[1:]**1.6]*w;ys=np.linspace(-h/2,h/2,40);V=[];U=[]
     for x in xs:
-        for y in ys:V.append((x,y,zf(x,y)));U.append(((x+w)/(2*w),(y+h/2)/h))
+        for y in ys:V.append((x,y,zf(x,y)+.0011*(abs(x)/w)**1.5));U.append(((x+w)/(2*w),(y+h/2)/h))
     n=len(ys);Fc=[(i*n+j,(i+1)*n+j,(i+1)*n+j+1,i*n+j+1) for i in range(len(xs)-1) for j in range(n-1)];sf=obj('sayfa',V,Fc,resim('sayfa',f'tex/{fn}',.78,sp=.2),uv=U)
     # sayfa kalınlığı: üst üste ince yapraklar
     pm=[simple('yp%d'%i,c,.85) for i,c in enumerate(((.80,.77,.69),(.62,.59,.52)))]
