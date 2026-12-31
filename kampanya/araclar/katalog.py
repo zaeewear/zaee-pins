@@ -108,12 +108,15 @@ def bitir(im,c,g,out):
         if r<124: q_=Image.new('L',(W,H),0);q_.paste(K.crop(bx),bx[:2]);im.paste((248,246,242),(0,0),q_);K.paste(0,bx)
     im.paste(ink,(0,0),K);im.save(out,quality=95,subsampling=0)
 
-def olc(M):
-    b=M>.5;n,l,st,_=cv2.connectedComponentsWithStats(b.astype('u1'));k=1+st[1:,4].argmax();x,y,w,h=st[k,:4];return x,y,w,h
+def tut(M,cok):
+    n,l,st,_=cv2.connectedComponentsWithStats((M>.3).astype('u1'));a=st[1:,4];k=[1+i for i in range(len(a)) if a[i]>=(a.max()*.25 if cok else a.max())];return M*cv2.dilate(np.isin(l,k).astype('f4'),np.ones((9,9)))
+def olc(M,cok=False):
+    b=M>.5
+    if cok: return cv2.boundingRect(cv2.morphologyEx(b.astype('u1'),cv2.MORPH_OPEN,np.ones((5,5))))
+    n,l,st,_=cv2.connectedComponentsWithStats(b.astype('u1'));k=1+st[1:,4].argmax();x,y,w,h=st[k,:4];return x,y,w,h
 def duvar(c,out):
     """Dizden yukari kareler: gercek manken, temiz studyo duvari ve mankenin kendi golgesi."""
-    u,n=c['foto'].split('/');I,M=oku(u,n);n_,l,st,_=cv2.connectedComponentsWithStats((M>.3).astype('u1'));k=1+st[1:,4].argmax();M=M*cv2.dilate((l==k).astype('f4'),np.ones((9,9)))
-    x,y,w,h=olc(M);bas_=c.get('bas_y',690);s=(H-bas_)/(I.shape[0]-y);s=min(s,c.get('maxw',1560)/w)
+    u,n=c['foto'].split('/');I,M=oku(u,n);M=tut(M,c.get('cok'));x,y,w,h=olc(M,c.get('cok'));bas_=c.get('bas_y',690);s=(H-bas_)/(I.shape[0]-y);s=min(s,c.get('maxw',1560)/w)
     L=I**2.2;bgp=(M<.01)&(I.mean(2)>.55);wl=np.median(L[bgp],0) if bgp.sum()>999 else np.ones(3);g=wl.mean()/wl
     L=L*(1+(g-1)*c.get('wb',.6))*c.get('pz',1.0)
     cx=c.get('cx',890);T=np.array([[s,0,cx-(x+w/2)*s],[0,s,H-I.shape[0]*s+2]],'f4')
@@ -153,8 +156,7 @@ def basl(fn,buyuk,alt,maxw=1180,cap=215,ax=None,axk=None,kucuk=96,tr=0):
     a=L[-1];L[-1]=(a[0],a[1],a[2],58);return L
 def boydan(c,out):
     """Gunes lekeli boydan kareler: gercek manken temiz sonsuz fonda, yere degen golgesiyle."""
-    u,n=c['foto'].split('/');I,M=oku(u,n);n_,l,st,_=cv2.connectedComponentsWithStats((M>.3).astype('u1'));k=1+st[1:,4].argmax();M=M*cv2.dilate((l==k).astype('f4'),np.ones((9,9)))
-    x,y,w,h=olc(M);fy=c.get('ayak',2800);s=(fy-c.get('bas_y',640))/h
+    u,n=c['foto'].split('/');I,M=oku(u,n);M=tut(M,c.get('cok'));x,y,w,h=olc(M,c.get('cok'));fy=c.get('ayak',2800);s=(fy-c.get('bas_y',640))/h
     L=I**2.2;bgp=(M<.01)&(I.mean(2)>.72);wl=np.median(L[bgp],0) if bgp.sum()>999 else np.ones(3);g=wl.mean()/wl
     L=L*(1+(g-1)*c.get('wb',.6))*c.get('pz',1.0);cx=c.get('cx',900);T=np.array([[s,0,cx-(x+w/2)*s],[0,s,fy-(y+h)*s]],'f4')
     if s<.8: L=cv2.GaussianBlur(L,(0,0),.42/s);M=cv2.GaussianBlur(M,(0,0),.42/s)
@@ -173,3 +175,18 @@ def boydan(c,out):
     B=B*(1-.42*sh[...,None])*(1-.55*np.clip(ko,0,1)[...,None])
     X=A*m+B*(1-m);X=np.where(X>.82,.82+.18*(1-np.exp(-(X-.82)/.18)),X);I=netles(np.clip(X,0,1)**(1/2.2))
     bitir(Image.fromarray((I*255+.5).astype('u1')),c,g,out)
+def dism(c,out):
+    """Dis mekan, kalabalik zemin: mekan yumusar ve koyulasir, mankenler net kalir."""
+    u,n=c['foto'].split('/');I,M=oku(u,n);M=tut(M,True);hh,ww=I.shape[:2];x,y,w,h=olc(M,True)
+    fy=c.get('ayak',2660);s=min((fy-c.get('bas_y',640))/h,1780/w);cx=c.get('cx',1000);T=np.array([[s,0,cx-(x+w/2)*s],[0,s,fy-(y+h)*s]],'f4')
+    L=(I**2.2).astype('f4');ic=1-cv2.dilate(M,np.ones((41,41)))[...,None]
+    def bl(k): return cv2.GaussianBlur(L*ic,(0,0),k)/(cv2.GaussianBlur(ic[...,0],(0,0),k)[...,None]+1e-4)
+    d=np.clip(cv2.GaussianBlur(ic[...,0],(0,0),9),0,1)[...,None];Bg=bl(20);Bf=bl(60);Bg=Bg*np.minimum(1,ic+0)+Bf*(1-ic)*1.0
+    Bg=cv2.GaussianBlur(Bg.astype('f4'),(0,0),9)
+    B=cv2.warpAffine(Bg,T,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    A=np.maximum(cv2.warpAffine(L,T,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0);m=np.clip(cv2.warpAffine(M,T,(W,H)),0,1)
+    m=np.clip((m-.15)/.75,0,1)[...,None];yv=np.linspace(0,1,H)[:,None,None]
+    B=np.clip(B,0,1)*(.62-.34*np.clip((.26-yv)/.26,0,1)-.30*np.clip((yv-.74)/.26,0,1))
+    ko=cv2.GaussianBlur(m[...,0]*(yv[...,0]*H>fy-900),(0,0),22)*(yv[...,0]*H>fy-1000);B=B*(1-.45*ko[...,None])
+    X=A*c.get('pz',1.05)*m+B*(1-m);X=np.where(X>.82,.82+.18*(1-np.exp(-(X-.82)/.18)),X);I=netles(np.clip(X,0,1)**(1/2.2))
+    bitir(Image.fromarray((I*255+.5).astype('u1')),dict(c,ink=(250,248,244)),np.ones(3),out)

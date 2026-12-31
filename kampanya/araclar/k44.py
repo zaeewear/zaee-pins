@@ -93,7 +93,7 @@ ekle('055-nakisli_siyah',D,'55/05','55/06',(.05,.05,.92),(190,196,204),baslik=nk
 AY=json.load(open('ayar44.json')) if __import__('os').path.exists('ayar44.json') else {}
 def yap(k):
     c=dict(P[k]);t=c.pop('tur');a=AY.get(k,{});t=a.get('tur',t);c.update(a)
-    try: {'duvar':duvar,'boy':kare,'dis':dis,'boydan':boydan}[t](c,f'k44/{k}.jpg');return k
+    try: {'duvar':duvar,'boy':kare,'dis':dis,'boydan':boydan,'dism':dism}[t](c,f'k44/{k}.jpg');return k
     except Exception as e: import traceback;return k+' HATA '+traceback.format_exc()[-400:]
 if __name__=='__main__':
     from multiprocessing import Pool;import os;os.makedirs('k44',exist_ok=True)
