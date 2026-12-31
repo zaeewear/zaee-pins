@@ -9,8 +9,7 @@ def F(sz,w):
     return f
 def yazi(c,t,sub,col):
     d=ImageDraw.Draw(c);d.text((62,1872),t,font=F(112,500),fill=col,anchor='ls');d.text((64,1934),sub,font=F(38,400),fill=col,anchor='ls');d.text((1438,1934),'Kış 2026/27',font=F(38,400),fill=col,anchor='rs')
-ST={'ZK11':('ZAEE','Kışlık eşofman, gümüş gri','r'),'ZK28':('ZAEE','Kışlık eşofman, bordo','c'),'ZK9':('ZAEE','Kışlık eşofman, siyah','c'),'ZK15':('ZAEE','Kışlık eşofman, gümüş gri','c'),'ZK55':('ZAEE','Kışlık eşofman, koyu kahverengi','c'),'ZK43':('ZAEE','Kışlık eşofman, pembe','r'),
-'SK31':('Star','Kışlık eşofman, pembe','r'),'SK35':('Star','Kışlık eşofman, kurşun','r'),'SK1':('Star','Kışlık eşofman, siyah','r'),'SK19':('Star','Kışlık eşofman, bordo','r'),'SK26':('Star','Kışlık eşofman, füme','r')}
+ST={'u5_0':('Alone','Şövalye nakışlı baggy eşofman','r'),'u61_0':('Geisha','Nakışlı baggy eşofman','r'),'u157_0':('Sakura Flow','Çiçek nakışlı baggy eşofman','r'),'u47_0':('Baskılı','Kaplan baskılı baggy eşofman','r'),'u217_0':('Dark Ronin','Deri aplikeli baggy eşofman','r'),'u78_0':('Japanese Script','Baskılı baggy eşofman','r')}
 MD={'i324':('VNM','Nakışlı baggy eşofman',.5,.5),
 'i27':('Sakura','Sırtta nakışlı ağaç',.5,.5),'i47':('Script','Yıkamalı oversize zip hoodie',.5,.5),'i58':('ZAEE Basics','Zip hoodie ve eşofman, dört renk',.5,.5),
 'i72':('Motive 2M','Taşlı hoodie, siyah',.5,.5),'i80':('Kapüşon','Nakışlı hoodie, mürdüm ve gri',.5,.5),'i98':('Script','Yıkamalı zip hoodie',.5,.5),
@@ -25,13 +24,15 @@ import json
 MD={k:(*v,.5,1. if k=='u111_0' else 0.) for k,v in json.load(open('w/md8.json')).items()};AD=json.load(open('w/aday8.json'))
 def SRC(k):
     im=Image.open(AD[k][0]).convert('RGB')
-    if k in('u92_2','u222_0','u219_1','u160_2','u214_1'):
+    if k in('u92_2','u222_0','u219_1','u160_2','u214_1','u148_2','u109_1','u63_1','u198_1','u124_1'):
         a=np.asarray(im);n=round(a.shape[0]*.75)-a.shape[1];l=max(n,0)//2;im=Image.fromarray(np.pad(a,((0,0),(l,max(n,0)-l),(0,0)),'reflect'))
     return im
 if len(sys.argv)>2: MD={k:MD[k] for k in sys.argv[2:]}
 if sys.argv[1]=='studyo':
     for k,(t,sub,al) in ST.items():
-        im=(Image.open(f'n/m/{k}.jpg') if os.path.exists(f'n/m/{k}.jpg') and k not in('i193','i58') else SRC(k)).convert('RGB');top=62+lh+40;h=1760-top;w=round(im.width*h/im.height);a=np.asarray(im.resize((w,h),3)).astype('f')
+        im=(Image.open(f'n/m/{k}.jpg') if os.path.exists(f'n/m/{k}.jpg') and k not in('i193','i58') else SRC(k)).convert('RGB');top=62+lh-3;h=1790-top;w=round(im.width*h/im.height);a=np.asarray(im.resize((w,h),3)).astype('f')
+        if k in('u5_0','u61_0','u157_0'):
+            m=cv2.resize(np.load(f'd8/{k}_m.npy'),(w,h),interpolation=2)[...,None].clip(0,1);y=np.linspace(0,1,h)[:,None,None];T=np.float32([214,213,211])/255*(1.0+.05*y);a=a*(m+(1-m)*T)
         x0=1500-w if al=='r' else (1500-w)//2
         def kenar(col):  # kenar sutununun zemin rengi, dikeyde yumusak
             c=np.median(col,1);y=np.linspace(-1,1,h);ok=np.ones(h,bool)
@@ -46,7 +47,7 @@ if sys.argv[1]=='studyo':
         m=np.ones((h,w),'f');q=70;r=np.linspace(0,1,q)
         if x0>0: m[:,:q]*=r
         if x0+w<1500: m[:,-q:]*=r[::-1]
-        m[-50:]*=np.linspace(1,0,50)[:,None];s=C[top:top+h,x0:x0+w];C[top:top+h,x0:x0+w]=s*(1-m[...,None])+a*m[...,None]
+        m[-50:]*=np.linspace(1,0,50)[:,None];m[:]=m;s=C[top:top+h,x0:x0+w];C[top:top+h,x0:x0+w]=s*(1-m[...,None])+a*m[...,None]
         c=Image.fromarray(C.clip(0,255).astype('uint8'));c.paste((18,18,18),(62,62),logo);yazi(c,t,sub,(18,18,18));c.save(f'kap8/{k}.jpg',quality=93)
 else:
     import onnxruntime as ort

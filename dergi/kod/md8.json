@@ -1,7 +1,174 @@
-{"u8_0":["Arabic Art","Nakış detaylı hoodie, lacivert"],"u92_2":["Kuş Figürlü","Nakış detaylı hoodie, siyah"],"u131_0":["Peacock","Nakışlı oversize hoodie, siyah"],"u155_0":["Royal Motif","Nakışlı oversize hoodie, petrol yeşili"],
-"u75_0":["Invisible Wounds","Oversize hoodie, siyah"],"u107_0":["Özel Seri","Nakışlı unisex deri ceket"],"u194_0":["VNM","Taşlı oversize hoodie"],"u222_0":["Zaeestudio","Desenli oversize triko kazak"],
-"u223_2":["Zaeestudio","Kapüşonu nakışlı hoodie, gri"],"u225_0":["ZS","Nakışlı oversize zip hoodie"],"u226_2":["ZS","Sırt baskılı oversize hoodie"],"u208_2":["Signature","ZAEE baskılı oversize hoodie"],
-"u209_0":["ZAEE Club","Baskılı oversize hoodie"],"u219_1":["USA Flag","ZAEE taşlı oversize hoodie"],"u183_2":["Tribal","Desenli oversize sweatshirt"],"u64_0":["Grafik","Desenli oversize triko kazak"],
-"u133_0":["Kadife","Dokulu oversize denim ceket"],"u84_2":["Kelebek","Pullu oversize zip hoodie"],"u6_0":["Angel","Pullu oversize zip hoodie"],"u111_0":["Full Taş","Taşlı oversize hoodie, siyah"],
-"u123_1":["06 Koul","Özel seri, taşlı oversize hoodie"],"u216_1":["NMT","Taşlı baggy eşofman"],"u160_2":["Scuba","Zip hoodie ve bol paça eşofman"],"u144_1":["R Drop","Oversize crop deri ceket"],
-"u34_0":["Dark Washed","Oversize crop sweatshirt"],"u214_1":["ZAEE","Nakışlı double zip hoodie, pembe"],"u119_1":["Peluş","Oversize peluş ceket, krem"],"u35_2":["Triko","Desenli oversize kazak"]}
+{
+ "u8_0": [
+  "Arabic Art",
+  "Nakış detaylı hoodie, lacivert"
+ ],
+ "u92_2": [
+  "Kuş Figürlü",
+  "Nakış detaylı hoodie, siyah"
+ ],
+ "u131_0": [
+  "Peacock",
+  "Nakışlı oversize hoodie, siyah"
+ ],
+ "u155_0": [
+  "Royal Motif",
+  "Nakışlı oversize hoodie, petrol yeşili"
+ ],
+ "u75_0": [
+  "Invisible Wounds",
+  "Oversize hoodie, siyah"
+ ],
+ "u107_0": [
+  "Özel Seri",
+  "Nakışlı unisex deri ceket"
+ ],
+ "u194_0": [
+  "VNM",
+  "Taşlı oversize hoodie"
+ ],
+ "u222_0": [
+  "Zaeestudio",
+  "Desenli oversize triko kazak"
+ ],
+ "u223_2": [
+  "Zaeestudio",
+  "Kapüşonu nakışlı hoodie, gri"
+ ],
+ "u225_0": [
+  "ZS",
+  "Nakışlı oversize zip hoodie"
+ ],
+ "u226_2": [
+  "ZS",
+  "Sırt baskılı oversize hoodie"
+ ],
+ "u208_2": [
+  "Signature",
+  "ZAEE baskılı oversize hoodie"
+ ],
+ "u209_0": [
+  "ZAEE Club",
+  "Baskılı oversize hoodie"
+ ],
+ "u219_1": [
+  "USA Flag",
+  "ZAEE taşlı oversize hoodie"
+ ],
+ "u183_2": [
+  "Tribal",
+  "Desenli oversize sweatshirt"
+ ],
+ "u64_0": [
+  "Grafik",
+  "Desenli oversize triko kazak"
+ ],
+ "u133_0": [
+  "Kadife",
+  "Dokulu oversize denim ceket"
+ ],
+ "u84_2": [
+  "Kelebek",
+  "Pullu oversize zip hoodie"
+ ],
+ "u6_0": [
+  "Angel",
+  "Pullu oversize zip hoodie"
+ ],
+ "u111_0": [
+  "Full Taş",
+  "Taşlı oversize hoodie, siyah"
+ ],
+ "u123_1": [
+  "06 Koul",
+  "Özel seri, taşlı oversize hoodie"
+ ],
+ "u216_1": [
+  "NMT",
+  "Taşlı baggy eşofman"
+ ],
+ "u160_2": [
+  "Scuba",
+  "Zip hoodie ve bol paça eşofman"
+ ],
+ "u144_1": [
+  "R Drop",
+  "Oversize crop deri ceket"
+ ],
+ "u34_0": [
+  "Dark Washed",
+  "Oversize crop sweatshirt"
+ ],
+ "u214_1": [
+  "ZAEE",
+  "Nakışlı double zip hoodie, pembe"
+ ],
+ "u119_1": [
+  "Peluş",
+  "Oversize peluş ceket, krem"
+ ],
+ "u35_2": [
+  "Triko",
+  "Desenli oversize kazak"
+ ],
+ "u15_1": [
+  "Baskılı",
+  "Ton sür ton oversize zip hoodie"
+ ],
+ "u148_2": [
+  "RB",
+  "Nakışlı oversize triko kazak"
+ ],
+ "u124_1": [
+  "Aion",
+  "Nakışlı oversize zip hoodie"
+ ],
+ "u70_0": [
+  "Henley",
+  "Düğmeli yaka triko kazak, bordo"
+ ],
+ "u116_2": [
+  "Mont",
+  "Kapüşonlu oversize mont, kahverengi"
+ ],
+ "u94_0": [
+  "Leopar",
+  "Desenli düğmeli ceket"
+ ],
+ "u88_1": [
+  "Klasik Drop",
+  "Bol kalıp deri ceket"
+ ],
+ "u18_2": [
+  "Biker",
+  "Premium deri ceket, kahverengi"
+ ],
+ "u37_0": [
+  "Desert Landscape",
+  "Kadife oversize bomber ceket"
+ ],
+ "u138_1": [
+  "Dik Yaka",
+  "Oversize deri bomber, siyah"
+ ],
+ "u63_1": [
+  "Graffiti",
+  "Desenli oversize triko kazak"
+ ],
+ "u79_1": [
+  "Kadife",
+  "Bomber ceket, siyah"
+ ],
+ "u198_1": [
+  "Yarım Fermuar",
+  "Premium triko kazak, krem"
+ ],
+ "u171_1": [
+  "Star",
+  "Kışlık double zip hoodie, gri"
+ ],
+ "u87_1": [
+  "Kanat",
+  "Taşlı oversize zip hoodie, beyaz"
+ ]
+}

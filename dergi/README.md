@@ -12,3 +12,4 @@
 - Dördüncü tur (`y4-*`, 24 adet, 4–5 Ocak 2027): 31 Aralık 2026. Kullanılmamış Instagram fotoğrafları, eski kapaklar ve Marka Dergisi sayfalarıyla karşılaştırıldı. Kod: `kod/kap7.py`, kenar temizliği `kod/kap7b.py`.
 
 - Beşinci tur (31 Aralık 2026): sitedeki stüdyo çekimlerinden, daha önce kapağı yapılmamış ürünler. Dosyalar `y5-*`, kod `kod/kap8.py` + `kod/md8.json`. Son 3 kayıt bir sonraki tur için bekliyor.
+- Altıncı tur (31 Aralık 2026): kalan stüdyo çekimleri ve nakışlı/baskılı eşofmanlar. Dosyalar `y6-*` ve `y5-u34-0`, `y5-u35-2`, `y5-u119-1`.
