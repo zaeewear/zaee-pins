@@ -121,3 +121,12 @@ PinBridge asistan istegi HAFTALIK 2000 (Growth); 31 Aralik sabahi bitti, 4 Ocak 
 31 Aralik aksami: PinBridge istegi bittigi icin pin takvimlenemedi. 37 yeni tarz gorsel + Siyah bere `hazir` (kampanya/sade/, liste araclar/l2.txt). 4 Ocak 03:00ten sonra aksam basina 20 + 1 bere takvimlenir; ondan once acilmazsa bosuna deneme.
 
 31 Aralik 20:05: kullanici Agency aldi (haftada 10.000 istek, ayda 5.000 pin; ustteki istek engeli kalkti). 35-45 arasi 20 pin + Siyah bere 1 Ocak 20:00 - 2 Ocak 12:25 arasina dizildi. Siradaki: 46dan itibaren 17 `hazir`.
+
+## KATALOG DUZENI (31 Aralik 2026 gecesi, kullanicinin yeni standardi; "sade" ve kolaj birakildi)
+`araclar/katalog.py` + urun basina `kNN.py`, cikti `katalog/`. Kullanicinin kurallari:
+1. Butun kareler incelenir; once dis mekan boydan, yoksa studyo boydan. Isik, renk, netlik duzeltilir, fondaki kusur temizlenir; urunun rengi, baskisi, kalibi degismez.
+2. Sol alt gercek ZAEE logosu, ust sol urunun gercek adi ve bedenleri, sag ust detay yakin cekimi, sag alt kumas / hikaye / baski anlami. Detay yoksa grafik ya da slogan. Her urune ayri yazi tipi ve duvar grafigi.
+3. Dogru urun linki, gercek ad baslik, aramaya uygun aciklama. Paylasmadan once gorsel, baslik, metin, link kontrol. Bilgi uydurulmaz.
+Bundan sonraki urunlere otomatik uygulanir (Pinterest). Eski 27 pin 31 Ocak 2027'ye ertelendi, silinmedi; kullanici "yaptigini tekrar yapma" dedi.
+Atlananlar: 57, 59 (marka), 61 (Yankees logosu). 56'nin site aciklamasi yanlis (pelus mont yaziyor), kumas bilgisi yazilmadi.
+Sirada: 63 (sort; kareler belden asagi, corapta marka logosu var), 65, 66, 67, 69. 68 ve 70-71 marka adi.
