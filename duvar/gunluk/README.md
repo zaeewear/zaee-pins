@@ -10,8 +10,7 @@ Konseptlerin tarifi `duvar/konsept/README.md`. Her konseptten günde iki yeni g�
 Aynı konseptin iki görseli arasında 10 saat olur.
 
 - Görseller `gunluk/<gün>/<konsept>-<ad>.jpg`, kayıtlar `sira.json`. `durum`: `hazir` (görsel ve yazı tamam) ya da `planlandi` (PinBridge takviminde).
-- 1. gün (4 Ocak 2027) istisna: 13:25'te başlar, ilk örnekler ve ikinci görselleri 5 Ocak 07:25'e kadar sürer. Hepsi `numune/pinler.json` içinde.
-- 5 Ocak'ın 8. konsept ilk görseli hazır (kamuflaj, 15:25). O gün için 19 görsel daha gerekir.
+- 1. gün 2 Ocak 2027 oldu (08:27 → 3 Ocak 03:25), 20 pin PinBridge'de planlı. Görselleri `numune/`, `tepeden/` ve `gunluk/2027-01-04/` klasörlerinde; klasör adı ilk plandan kaldı. Sıradaki gün 3 Ocak.
 - Bir günün iki görselinde ürün, zemin, ışık ve açı farklı olur; son günlerin ürünü tekrar etmez (`sira.json` içinden bak).
 - Konsept 6'da insan yok. Konsept 8'de her zaman gerçek stok fotoğraf; liste `duvar/tepeden/README.md`.
 - Ürün fotoğrafının rengi ve deseni değişmez. Başka marka logosu olan ürün kullanılmaz.
