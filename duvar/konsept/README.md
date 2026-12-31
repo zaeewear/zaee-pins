@@ -19,9 +19,8 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Sol üstte ZAEE ve www.zaeegiyim.com.tr, sağ üstte ZAEE logosu, sağ altta sayfa numarası (1/5).
    - Koleksiyon mantığı: her sayfa bir grup (ceketler, hoodie'ler, eşofmanlar, jean'ler). Arkadaki sayfalar kısmen görünür.
    - Her seferinde zemin, ürün grubu ve sayfaların dizilişi değişir. Yalnız ZAEE ürünleri, başka marka adı yok.
-6. **Çelik pano, tasarım toplantısı** (`6-celik-pano.jpg`, yalnız pano kısmı): fırçalanmış çelik duvarda mıknatıs/raptiyeyle asılı koleksiyon föyleri (yan yana dizilmiş ürün çizimleri: üstte hoodie'ler, altta eşofmanlar), aralarında kumaş parçaları, etiketler, fermuar ve ribana numuneleri. Önünde ekip, elde askılı ürün, açık dizüstü, arkada askı rayı.
-   - Referanstaki kişiler kullanılmaz. Kişiler ZAEE çekimlerindeki mankenlerden, arkadan ya da yüzü görünmeden; tanınmaz.
-   - Kıyafet sade: siyah veya beyaz tişört, hoodie ya da zip; kapüşonu ZAEE nakışlı hoodie olabilir.
+6. **Çelik pano, tasarım toplantısı** (`6-celik-pano.jpg`, yalnız pano kısmı): fırçalanmış çelik duvarda mıknatıs/raptiyeyle asılı koleksiyon föyleri (yan yana dizilmiş ürün çizimleri: üstte hoodie'ler, altta eşofmanlar), aralarında kumaş parçaları, etiketler, fermuar ve ribana numuneleri.
+   - Kişi YOK: mankenli iki deneme yapıldı, kullanıcı "yapay duruyor, en iyisi mankenleri kaldır" dedi. Yalnız pano, föyler, kumaşlar, etiketler.
    - Föy başlıkları ZAEE. Her seferinde pano, föyler, kumaşlar ve ortam değişir.
 7. **Karakalem teknik çizim** (`7-karakalem-teknik.jpg`): beyaz kâğıtta gölgeli karakalem, tam boy takım (hoodie + bol eşofman); çevresinde daire ve kutu içinde detay büyütmeleri (bel ribanası, manşet, kalıp parçası, paça ve ayakkabı), oklarla ürüne bağlı. Kenarlarda soluk kahverengi mürekkeple defter notları ve küçük teknik çizimler.
    - Konsept 2'den farkı: gri karakalem gölgeleme, büyüteçli detaylar, eskiz defteri havası.
@@ -35,5 +34,11 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Sol üstte daktilo yazısıyla küçük künye: ürün adı, kategori, sezon (Türkçe, uydurma bilgi yok).
    - En çok sırtı baskılı, nakışlı veya taşlı ürünlere uyar; ön ve arka fotoğrafı olan ürün seçilir. Ürün kendi renginde kalır.
    - Her üründe zemin, sayfa tonu, derginin açısı ve yerleşim değişir.
+
+10. **Duvarda üç afiş** (`10-duvarda-uc-afis.jpg`): sade beyaz galeri duvarı, altta beton zemin, geniş boşluk. Yan yana üç dikey afiş: solda mankenin tam boy fotoğrafı, ortada aynı ürünün notlu karakalem çizimi, sağda yakın fotoğrafı.
+   - Aynı ürünün hem tam boy hem yakın çekimi olmalı; fotoğraflar kendi renginde kalır, notlar okunur Türkçe.
+   - Her üründe duvar, zemin, ışık ve kadraj değişir.
+
+**Ürün seçimi:** aynı ürün tekrar tekrar kullanılmaz (High Flyer çok kullanıldı, kullanıcı istemiyor).
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
