@@ -22,3 +22,6 @@ Manken düz, rahat ve kendinden emin durur: göğüs açık, baş dik, omuzlar g
 
 ## Eşofman kalıbı
 Ölçü kullanıcının önden fotoğrafından alındı: kalça dolgun, paça aşağı doğru A şeklinde genişler, ağ düşük, bacak arası neredeyse kapalı, paça ayakkabının üstüne yığılır. Siyah koyu durur (`render.py` için `al=.36`).
+
+## Çift video (erkek + kız)
+Kız mankenin dosyaları `arac/kiz/`. Sıra: her figür için `render.py kaydet=<ad>.blend`, sonra `pisir.py <ad>.blend` (bellek 14 GB yerine 2,6 GB), sonra `render2.py`. Kız duruşu `render2.py` içindeki `durus()`: ağırlık tek bacakta, kalça yanda, öbür diz hafif kırık.

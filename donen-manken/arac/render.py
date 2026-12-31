@@ -139,6 +139,7 @@ def cord(x,z0,z1):
 ipm=mat('ip',(.018,.018,.019),.8)
 cord(.030,1.24,.93);cord(-.030,1.24,.955)
 # kapuson ici koyu kalir; fon
+if 'kaydet' in A: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A['kaydet']));sys.exit()
 bg=bpy.data.materials.new('fon');nd,ln,b=nodes(bg);b.inputs['Base Color'].default_value=(.36,.36,.375,1);b.inputs['Roughness'].default_value=.9;b.inputs['Specular IOR Level'].default_value=.1
 V=[];n=40;prof=[(-8,0)]+[(1.6+1.6*math.sin(a),1.6-1.6*math.cos(a)) for a in np.linspace(0,math.pi/2,n)]+[(3.2,9)]
 for y,z in prof: V+=[(-12,y,z),(12,y,z)]
