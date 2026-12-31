@@ -84,3 +84,6 @@ Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonras�
 
 1 Ocak KURULU (31 Aralık 17:50): 09:00 = 9503 (021), 13:00 = 9504 (022), 19:00 = 9505 (023). Videolar commit 0c10ae16bd440cfd092c9454f9a4c5f0b15cfc2e. YENİDEN YAYINLAMA. Pinleri yayından sonra: 021 Hoodies, 022 Rhinestone, 023 Hoodies panosu.
 2 Ocak adayları: ZAEE Basic Cropped Lacivert, Raglan Saks/Pembe, 2M Motive Pembe, Kontrast Siyah. Desenli Triko Siyah'tan toplam 2 adet kaldı, alma.
+
+## Pinterest hız sınırı (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti; kullanıcı: "herkesi azalttır")
+Kullanıcı hızlanın diyene kadar: bütün sohbetler toplam saatte en fazla 4 pin; bu görev günde en fazla 6, aynı saatte en fazla 1. Planlamadan önce list_schedules'ta o saate bak: 4 pin varsa başka saat, diğer pinlerle en az 10 dk ara. Bekleyen (deferred, rate_limited) pini yeniden gönderme. Gün dolarsa pini sonraki güne koy. Günlük 3 Reels + 1 bere = 4 pin, sınırın içinde.
