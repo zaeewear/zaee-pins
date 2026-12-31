@@ -73,4 +73,4 @@ Boş pin saatleri (30 Aralık 19:05): 1 Ocak 01:32 ve 02:32 (İstanbul); 31 Aral
 
 ## Boyun görünsün (kullanıcı, 31 Aralık 2026: "adamın boynu görünmüyor ya kötü durmuş üstü")
 Kapüşonlu ve fermuarlı üründe manken başı kapüşona gömülmez: kur.py'de `boyun=95` (cropped için fh=1165). Yakından bakıp boynun net göründüğünü kontrol et, yoksa yayınlama.
-31 Aralık 19:00: eski yayın 7918 iptal; yayin.json 13:05'ten sonra {"dur": true} yapılır ve ÖYLE KALIR. Yeni yayınların durdurma dosyası artık `yayin-2.json` ("dur": true yapmak hepsini, "iptal" listesine video yolu yazmak tek yayını durdurur).
+31 Aralık: eski yayınlar 7917 ve 7918 iptal; yayin.json {"dur": true} yapıldı ve ÖYLE KALIR. Yeni yayınların durdurma dosyası artık `yayin-2.json` ("dur": true yapmak hepsini, "iptal" listesine video yolu yazmak tek yayını durdurur).
