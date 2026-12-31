@@ -48,7 +48,6 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-- 014-son-dokunus-aksesuar: 31 Aralık 16:00 paylaşımı (15:20 çalışması).
 - 015-bir-ocak-rahat: 31 Aralık 19:00 paylaşımı (18:20 çalışması), ardından aynı klasördeki reel.mp4, şarkı Drift Skunk 1039098790480932.
 - Sıradaki yeni no 016.
 
@@ -75,3 +74,4 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 012, 30 Aralık 2026: https://www.instagram.com/p/DhlD2zBG85d/ (pinleri 19:30 ve gece 03:37-07:25 arası sırada)
 - 010 Reels, 30 Aralık 2026 (Lofi Street 544713431841568): https://www.instagram.com/reel/DhlEQEgu4tR/
 - 013, 31 Aralık 2026: https://www.instagram.com/p/Dhm6ZMciiw9/
+- 014, 31 Aralık 2026: https://www.instagram.com/p/Dhne5jmirJZ/
