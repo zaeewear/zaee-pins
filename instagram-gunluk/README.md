@@ -48,7 +48,7 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-- 015-bir-ocak-rahat: 31 Aralık 19:00 paylaşımı (18:20 çalışması), ardından aynı klasördeki reel.mp4, şarkı Drift Skunk 1039098790480932.
+Yok, 31 Aralık'ın üçü de yayınlandı. 1 Ocak için yeni konu, ürün ve bere gerekir.
 - Sıradaki yeni no 016.
 
 **Pinterest bekleyenler:** PinBridge haftalık 2.000 istek hakkı 31 Aralık'ta bitti, 4 Ocak 2027 Pazartesi yenileniyor. O zamana kadar her günün bütün sayfaları ve beresi `pinterest-bekleyen.json` dosyasına eklenir (metin, pano, link hazır). Hak yenilenince `create_schedule` ile en az 10 dakika arayla sırala, gönderileni `durum: sirada` yap. Önce stok ve fiyatı bir daha doğrula. Paket satın alma. PinBridge çağrılarını az tut.
@@ -75,3 +75,5 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 010 Reels, 30 Aralık 2026 (Lofi Street 544713431841568): https://www.instagram.com/reel/DhlEQEgu4tR/
 - 013, 31 Aralık 2026: https://www.instagram.com/p/Dhm6ZMciiw9/
 - 014, 31 Aralık 2026: https://www.instagram.com/p/Dhne5jmirJZ/
+- 015, 31 Aralık 2026: https://www.instagram.com/p/DhoCr6Xinw6/
+- 015 Reels, 31 Aralık 2026 (Drift Skunk 1039098790480932): https://www.instagram.com/reel/DhoCmdAPntj/
