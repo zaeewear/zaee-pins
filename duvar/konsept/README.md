@@ -19,5 +19,9 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Sol üstte ZAEE ve www.zaeegiyim.com.tr, sağ üstte ZAEE logosu, sağ altta sayfa numarası (1/5).
    - Koleksiyon mantığı: her sayfa bir grup (ceketler, hoodie'ler, eşofmanlar, jean'ler). Arkadaki sayfalar kısmen görünür.
    - Her seferinde zemin, ürün grubu ve sayfaların dizilişi değişir. Yalnız ZAEE ürünleri, başka marka adı yok.
+6. **Çelik pano, tasarım toplantısı** (`6-celik-pano.jpg`, yalnız pano kısmı): fırçalanmış çelik duvarda mıknatıs/raptiyeyle asılı koleksiyon föyleri (yan yana dizilmiş ürün çizimleri: üstte hoodie'ler, altta eşofmanlar), aralarında kumaş parçaları, etiketler, fermuar ve ribana numuneleri. Önünde ekip, elde askılı ürün, açık dizüstü, arkada askı rayı.
+   - Referanstaki kişiler kullanılmaz. Kişiler ZAEE çekimlerindeki mankenlerden, arkadan ya da yüzü görünmeden; tanınmaz.
+   - Kıyafet sade: siyah veya beyaz tişört, hoodie ya da zip; kapüşonu ZAEE nakışlı hoodie olabilir.
+   - Föy başlıkları ZAEE. Her seferinde pano, föyler, kumaşlar ve ortam değişir.
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
