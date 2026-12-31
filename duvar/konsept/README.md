@@ -27,5 +27,9 @@ Referans görselleri bu klasörde. Konseptleri marka sahibi belirler, liste tama
    - Konsept 2'den farkı: gri karakalem gölgeleme, büyüteçli detaylar, eskiz defteri havası.
    - Referanstaki yazılar anlamsız; bizde bütün notlar okunur ve anlamlı Türkçe. Çark ve devre yerine tekstil çizimleri (kalıp, dikiş, iğne, iplik).
    - Yüz tanınmaz ya da boş bırakılır. Her üründe duruş, detaylar ve notlar değişir.
+8. **Tepeden tasarımcı masası** (`8-tepeden-tasarimci.jpg`): tam tepeden çekim. Koyu masada tasarımcı oturmuş, spiralli deftere ürünü kurşun kalemle çiziyor. Üstünde çizdiği ürünün aynısı var, başında şapka, yüzü görünmüyor.
+   - Çevresinde aynı ürünün föyleri (ön/arka, üst + alt takım), mankenli çekim çıktısı, ikinci bir çizgili defter; üstte açık dizüstünde ürün dosyası.
+   - Tek renk hikâyesi: giysi, föyler ve ekran aynı ürün rengi; masa ve zemin nötr.
+   - Yalnız ZAEE ürünleri, ZAEE şapkası ve logosu. Her üründe renk, masa, kâğıt dizilişi ve kişinin duruşu değişir.
 
 **Hepsi için geçerli kural:** doğal, yüzde yüz gerçek fotoğraf gibi. Asla yapay durmaz.
