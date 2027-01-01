@@ -48,8 +48,11 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-Yok, 31 Aralık'ın üçü de yayınlandı. 1 Ocak için yeni konu, ürün ve bere gerekir.
-- Sıradaki yeni no 016.
+1 Ocak: 016 (13:00), 017 (16:00), 018 (19:00, 6 sayfa). Metinler `aciklamalar-2027-01-01.md`. Yayından hemen önce canlı stok bak: 338 1085 940 1038 4 / 5 233 996 1021 1095 / 1043 358 604 1077. Bere ve akşam Reels'i (şarkı Drift Skunk olmasın) henüz yapılmadı.
+- Sıradaki yeni no 019.
+
+**YAZI DİLİ (kullanıcı, 1 Ocak 2027):** "yazıları daha güzel daha ürün odaklı yap örnek Taşlı eşofman mı arıyosun gibi ... saçma sapan yazılar yazma biraz merak uyandırsın". Başlıkta ürünün türü geçsin; aranan şeyi sor ya da üründe gerçekten görünen bir detayla merak uyandır. Ürünü anlatmayan espri yok. Bere, Reels ve pinlerde de böyle.
+998 yamalı jean'de başka marka ve karakter logoları var, kullanma.
 
 **Pinterest bekleyenler:** PinBridge 31 Aralık 23:05'te yeniden açıldı (denendi; Reis sohbeti kullanıcının planı yükselttiğini bildirdi: haftada 10.000 istek). 31 Aralık'ın 22 pini `pinterest-bekleyen.json` dosyasında, henüz sıralanmadı. Neden: 31 Aralık 10:07-10:08'de iki pin daha Pinterest'ten silindi (HRS Taşlı Oversize Premium Tişört Beyaz; Star Koleksiyonu), toplam 6. Kullanıcıya kendisinin silip silmediği soruldu. "Ben sildim" derse engel yok, yeni eşik 6. Cevap yoksa pinleme, yeni günün sayfalarını dosyaya ekle. 1 Ocak 01:00'de "reels Pinterest" sohbeti (session_01GygeAHjWqMxnzpNHxtKz1Q) bildirdi: iki pini kullanıcı silmemiş; kullanıcı orada "Şimdi herkes yavaşlasın Yarın sabah 09.00'da tekrar herkes kendi hızına dönsün" yazmış (aktarma, bu sohbette teyit yok). 09:00'dan önce pin yok. 12:20 çalışmasında: kullanıcının bu sohbetteki son mesajına bak, `list_pins removed=true` (6'dan fazlaysa dur, yaz) ve rate_limited bekleyenlere bak. Yeni silinen yoksa ve bekleyenler erimişse kullanıcının sabit düzeniyle bekleyenleri boş saatlere en az 10 dakika arayla yay, toplu gönderme. 4 pin hâlâ rate_limited bekliyordu, takvim 1 Ocak 21:17'ye kadar dolu. Sıralarken `create_schedule` ile en az 10 dakika arayla sırala, gönderileni `durum: sirada` yap. Önce stok ve fiyatı bir daha doğrula. Paket satın alma. PinBridge çağrılarını az tut.
 Ürün seçerken sayfanın `<title>` etiketine ve adresine de bak: adı temizlenmiş bazı ürünlerde hâlâ "(Ön Sipariş)" yazıyor (938, 939, 1048), bunları kullanma. Verona gömlekte başka marka nakışı var, kullanma.
