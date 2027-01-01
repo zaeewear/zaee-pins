@@ -57,7 +57,7 @@ def poster(ad,w,r=34):
     if q*4>h*3: n=h*3//4; g=g.crop(((q-n)//2,0,(q-n)//2+n,h))
     else: n=q*4//3; g=g.crop((0,(h-n)//2,q,(h-n)//2+n))
     g=g.resize((w,w*4//3),Image.LANCZOS).convert('RGBA'); m=Image.new('L',(w*2,w*4//3*2)); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),r*2*w/820,fill=255); g.putalpha(m.resize(g.size,Image.LANCZOS)); return g
-KART=[('1-bere.jpg','Bere mi arıyorsun?'),('2-hoodie.jpg','Nakışlı hoodie mi?'),('3-baggy.jpg','Ya baggy eşofman?'),('4-yildiz.jpg','Yıldıza yakından bak.')]
+KART=[('1-bere.jpg','Bere mi arıyorsun?'),('2-hoodie.jpg','Nakışlı hoodie mi?'),('3-esofman.jpg','Ya ZAEE eşofman?'),('4-yildiz.jpg','Yıldıza yakından bak.')]
 BTN=yuvar(240,92,46,(244,243,245)); HAL=Kat((lambda i:(ImageDraw.Draw(i).ellipse((6,6,393,393),outline=(255,255,255,255),width=7),i)[1])(Image.new('RGBA',(400,400),(255,255,255,0)))); CUR=yuvar(6,84,3,(90,140,255))
 AX=-400; ADIM=1750; KW=740; KX=-300   # kartlar
 ky=lambda i:900+i*ADIM
@@ -158,7 +158,7 @@ def dikis(t):  # 12.25 - 14.3 zikzak
     n=15; X=np.linspace(-430,430,n); am=np.array([150+105*np.sin(i*1.7)*np.cos(i*.9+t*4.2) for i in range(n)]); amp=e3(t,12.45,13.3)
     Z=[(-3200,40),(-600,40)]+[(X[i],(-1)**i*am[i]*amp*sm(t,12.45+i*.035,12.75+i*.035)+10) for i in range(n)]+[(600,40),(1600,40)]
     P=yuvarla(Z,26); L=boy(P); P,s0=dilim(P,0,mix(1250,L,sm(t,11.9,12.75))); serit(im,K,P,17,s0=s0)
-    a=sm(t,12.6,12.9); koy(im,K,AV,-460,-560,116,a); yaz(im,K,'zaeestudio',-315,-566,36,(170,168,176),'Inter-Medium',al=a); tx='Dikiş dikiş.'; yaz(im,K,tx[:int(kl((t-12.7)/.5)*len(tx)+.001)],-317,-520,92); return im
+    a=sm(t,12.6,12.9); koy(im,K,AV,-460,-560,116,a); yaz(im,K,'zaeestudio',-315,-566,36,(170,168,176),'Inter-Medium',al=a); tx='ZAEE ZAEE ZAEE'; yaz(im,K,tx[:5*int(kl((t-12.45)/.75)*3+.001)],-317,-520,92); return im
 def beyaz(t):  # 14.2 - 18.2
     im=np.empty((H,W,3),'f4'); im[:]=mix(.047,.925,sm(t,14.14,14.30))
     k=e3(t,14.2,15.6); z=mix(2.1,.60,k)*(1+.05*(t-15.6)*(t>15.6)); q=eio(t,15.75,16.5); dal=eio(t,17.45,18.25); DW=4160; D=onb('duvar',duvar); Lh=12*413
