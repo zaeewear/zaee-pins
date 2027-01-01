@@ -88,3 +88,6 @@ Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonras�
 ## Pinterest yavaşlaması (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti)
 Kullanıcı: "Şimdi herkes yavaşlasın Yarın sabah 09.00'da tekrar herkes kendi hızına dönsün". Yavaşlama yalnız 1 Ocak 09:00'a kadardı; sonra normal hız: her Reels'e 1 pin + günlük bere, diğer pinlerle en az 10 dk ara. deferred / rate_limited pini yeniden gönderme. 019 (2 Ocak 14:17) ve 020 (2 Ocak 15:23) pinleri yerinde kalır.
 Pinterest takvimi 1 Ocak 09:05'te 6 Ocak'a kadar dolu (10 dk kuralıyla). Ayrılan boş saatler, 6 Ocak İstanbul: 021 = 08:20 (planlandı), 022 = 10:10 (planlandı), 1 Ocak beresi = 18:25 (planlandı), 023 = 11:30. Önce list_schedules'a bak; daha erken boşluk açılırsa onu kullan.
+
+2 Ocak KURULU (1 Ocak 17:54): 09:00 = 11100 (024), 13:00 = 11103 (025), 19:00 = 11104 (026). Videolar commit 41487f3681a275591a3297fb63cc5430e4ff98eb. YENİDEN YAYINLAMA. Pinleri yayından sonra: 024 Graphic Tees, 025 ve 026 Hoodies. Saatlik kontroller kuruldu.
+3 Ocak adayları: Raglan Pembe, 2M Motive Pembe veya Mavi/Beyaz, Yıldız Triko Mor/Haki, Kontrast Lacivert (stok bak).
