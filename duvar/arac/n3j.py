@@ -1,0 +1,11 @@
+from ev import *
+random.seed(1343)
+duvar('painted_concrete',1.5,(.25,.50),.45,.80,.6,kab=.08)
+grup(lambda:defter('j3def.png',.186,.264,(.012,.014,.03)),.060,-.120,.0004,5)
+e=grup(lambda:dizustu('j3ekran.png',(.62,.62,.64),112,1.0),-.095,.172,.0004,-7)
+kupa(.270,.110,60,'n3logo.png',(.82,.81,.78))
+kursun(-.190,-.150,104,(.46,.08,.15),.0004,L=.16);kursun(-.215,-.165,98,(.02,.02,.022),.0004,L=.16)
+for i,(x,y,r_,c) in enumerate(((.305,-.030,80,(.55,.06,.16)),(.300,-.088,100,(.64,.28,.38)))):makara(x,y,c,r_,True,z=.0004,H=.046,R0=.0118)
+burusuk(-.265,-.290,.027,6)
+sun(Vector((.65,-.35,-1.0)),2.1,(1,.94,.85));isik('photo_studio_loft_hall',.48,2.2)
+cek3([(e,'j3ekran.png')],(.020,-.63,.84),(-.002,-.012,.026),45,roll=float(os.environ.get('RO','3')),exp=float(os.environ.get('EX','.15')),f=9)

@@ -10,5 +10,7 @@ Kıyafet rengi yalnız temiz duruyorsa değişir. Kişinin üstündeki için "ZA
 | 4 | ZS sırt baskılı, altlık (3 Ocak) | Pexels 9849312 |
 | 5 | London hoodie, kuru boya masası (4 Ocak) | Pexels 4219150 |
 | 6 | Eye of Horus eşofman, halı (4 Ocak) | Pexels 9052854 |
+| 7 | Arabic Art hoodie, kitaplı masa (5 Ocak) | Pexels 8085940 |
+| 8 | Chérie Coffee Club tişört, beton zemin (5 Ocak) | Pexels 5186355 |
 
 Kullanılmayacak: Pexels 6282079 (dikeye çevrilince kafa yan yatmış duruyor), 8423081 (çocuk).
