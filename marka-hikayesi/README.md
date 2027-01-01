@@ -19,3 +19,4 @@ Müzik: TRG Banks, "Above Birmingham" (CC0). Seslendirme yapay zekâ. Kurgu dosy
 63 sn, Türkçe, 24 kare, sinema bantlı. Sahne listesi `film4/plan.py`, görüntü `kare.py`, ses `ses.py`, fotoğraf derinliği `derin.py`.
 Görüntüler kendi çekimlerimiz ve hesaplarımızdaki videolar; iki dans sahnesi işbirliği videolarından (`pr-videolari` 15 ve 32).
 Müzik: Monplaisir, "Belano" (CC0). Seslendirme yapay zekâ, efektler `ses.py` içinde üretildi. Paylaşılmadı.
+2. sürüm: yapay zekâ bozkır görüntüleri çıkarıldı; yerine zaeestudio Reels'lerinden gerçek çekimler ve Kızılay yol tarifi videosundan kareler girdi. Ağır çekimler ffmpeg minterpolate ile 60 kareye tamamlandı.

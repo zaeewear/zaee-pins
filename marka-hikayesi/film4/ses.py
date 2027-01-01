@@ -7,7 +7,7 @@ def zarf(*p): return np.interp(tt,[a for a,_ in p],[b for _,b in p])
 # seslendirme
 vo=np.zeros(N)
 for s,a,b,t,_ in V:
-  x,_r=librosa.load(f'{S}ses4/{"a_0" if s=="a" else s}.wav',sr=24000);x=x[int(a*24000):int(b*24000)]
+  x,_r=librosa.load(f'{S}ses4/{"b_0" if s=="b" else s}.wav',sr=24000);x=x[int(a*24000):int(b*24000)]
   q=np.where(abs(x)>.012)[0];x=x[:q[-1]+2400];x=x*(.085/np.sqrt((x[abs(x)>.01]**2).mean()))
   n=240;x[:n]*=np.linspace(0,1,n);x[-n*3:]*=np.linspace(1,0,n*3);x=librosa.resample(x,orig_sr=24000,target_sr=R);i=int(t*R);vo[i:i+len(x)]+=x;print(s,t,round(t+len(x)/R,2))
 sf.write('vo.wav',vo,R)
@@ -16,7 +16,7 @@ E=np.zeros((N,2))
 def ekle(t,x,g,pan=0):
   i=int(t*R);x=x[:N-i];E[i:i+len(x),0]+=x*g*(1-max(0,pan));E[i:i+len(x),1]+=x*g*(1+min(0,pan))
 w=np.stack([bp(rng.normal(0,1,N),120,700) for _ in 'ab'],1);lf=.6+.4*np.sin(tt*.9)*np.sin(tt*.37+1)
-E+=w/w.std()*(lf*zarf((0,0),(.8,.03),(7,.02),(7.6,.004),(15,.004),(18.6,.008),(29,.006),(29.6,.04),(40,.04),(41.8,.006),(42.5,.014),(54,.01),(55,.045),(59,.04),(60,.01),(T,0)))[:,None]
+E+=w/w.std()*(lf*zarf((0,0),(.8,.03),(7,.02),(7.6,.004),(15,.004),(18.6,.008),(29,.006),(29.6,.022),(40,.022),(41.8,.006),(42.5,.014),(54,.01),(55,.028),(59,.025),(60,.01),(T,0)))[:,None]
 def vur(f0,f1,d,g=1):
   t=np.arange(int(d*R))/R;f=f1+(f0-f1)*np.exp(-t*9);return np.sin(2*np.pi*np.cumsum(f)/R)*np.exp(-t*4/d)*g
 def tok(d,a,b): t=np.arange(int(d*R))/R;x=bp(rng.normal(0,1,len(t)),a,b);return x/x.std()*np.exp(-t*7/d)
@@ -26,15 +26,9 @@ while t<6.7: ekle(t,tok(.06,500,3500),.010+.006*rng.random(),.2*rng.normal());t+
 ekle(7.0,tok(.9,60,1200),.10);ekle(7.0,vur(95,34,1.9),.30)
 # nakis makinesi 13 vurus/sn
 for t in np.arange(7.75,15.5,1/13): ekle(t,tok(.035,900,5000),.016+.004*rng.random(),.15);ekle(t+.035,tok(.045,120,500),.020,-.15)
-# at: bir iki uc
-for a,b,g in((34.0,37.0,.05),(37.0,40.3,.045)):
-  for t in np.arange(a,b,.62):
-    for k,o in enumerate((0,.13,.27)): ekle(t+o,tok(.10,70,420),g*(1 if k<2 else .8),-.2)
-# yuruyus
-for t in np.arange(29.8,32.5,.68): ekle(t,tok(.16,60,300),.06)
-# araba gecisi, sonra cam kapanir gibi bogulur
-t=np.arange(int(4.6*R))/R;x=bp(rng.normal(0,1,len(t)),90,1400);x=x/x.std()*np.exp(-((t-2.0)/.95)**2);ekle(37.0,x,.035,-.1)
-x=bp(rng.normal(0,1,len(t)),35,130);ekle(37.0,x/x.std()*np.interp(t,[0,1.5,3.4,4.6],[0,1,.8,0]),.045)
+# yuruyus, sonra kosu (yaprakli zemin)
+for t in np.arange(36.2,38.4,.62): ekle(t,tok(.14,70,420),.022,.15)
+for t in np.arange(38.5,41.2,.36): ekle(t,tok(.13,60,380),.045,-.15);ekle(t+.03,tok(.12,900,4200),.010,-.15)
 # gecis vuruslari ve yukselis
 for a,g in((18.6,.22),(29.0,.26),(54.2,.34),(59.3,.30)): ekle(a,vur(80,30,2.4),g)
 t=np.arange(int(2.6*R))/R
