@@ -139,3 +139,6 @@ Sirada: 63 (sort; kareler belden asagi, corapta marka logosu var), 65, 66, 67, 6
 - 19-55 arasındaki bekleyen 44 görsel bu düzene çevrildi, 3-7 Ocak'a planlandı. Sıradaki yeni ürün 64'ten sonra.
 - `dism`: dış mekân ama arka plan kalabalıksa; mekân bulanıklaşır, mankenler net kalır. Çift mankenli kareler için `cok=True`. Örnek: `araclar/k77.py`.
 - 77, 83, 87, 89, 98, 99 yapıldı. Belden aşağı çekilmiş altlar (63, 65, 66, 67, 69, 100) sırada.
+
+## 1 Ocak 2027: DURDURULDU
+Kullanici katalog duzenini begenmedi ("Cok cirkin yapiyosn durdur"). Aksam gorevi kapali, 85 pin 1-6 Mart 2027ye alindi (bekletildi). Kullanici yeni duzeni onaylamadan uretme, paylasma.
