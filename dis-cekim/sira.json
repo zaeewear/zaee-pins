@@ -176,7 +176,7 @@
   "no": 2,
   "tarih": 1798643432,
   "aciklama": "Your Season. Your Statement. Your ZAEE. \n\n#zaee #streetwear",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "sapka": true,
   "urun": "ZAEE Studio bere (model kesin değil)",
   "baslik": "ZAEE Studio Bere, Bordo ve Siyah | ZAEE",
@@ -185,7 +185,8 @@
   "link": "https://zaeegiyim.com.tr/bere",
   "hazir": true,
   "stokta": true,
-  "asset_id": "db0c1d2c-43ea-4cee-98ad-d109f0ff7f1d"
+  "asset_id": "db0c1d2c-43ea-4cee-98ad-d109f0ff7f1d",
+  "plan": "2027-01-01T20:00:00+03:00"
  },
  {
   "foto": "Dhk8IQaO9aW",
@@ -193,7 +194,7 @@
   "no": 3,
   "tarih": 1798643432,
   "aciklama": "Your Season. Your Statement. Your ZAEE. \n\n#zaee #streetwear",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "urun": "Japanese Taşlı Baggy Kışlık Eşofman Altı (Siyah)",
   "baslik": "Siyah ve Kırmızı Taşlı Takım, Kapüşon Kapalı | ZAEE",
   "pin_aciklama": "Eşofmanın bacağından aşağı kırmızı taşlı Japonca karakterler iniyor. Üstte aynı tonda taşlı zip hoodie var.\n\n#zaee #streetwear #baggyeşofman #taşlı #oversize",
@@ -201,7 +202,8 @@
   "link": "https://zaeegiyim.com.tr/japanese-tasli-baggy-ayarlanabilir-paca-kislik-esofman-alti?vid=d66139fa-2d0f-48df-a575-fd31c516774b",
   "hazir": true,
   "stokta": true,
-  "asset_id": "e019af0e-dadb-447a-a48a-032dbf380b06"
+  "asset_id": "e019af0e-dadb-447a-a48a-032dbf380b06",
+  "plan": "2027-01-01T09:36:00+03:00"
  },
  {
   "foto": "Dhkt-qIulKu",
@@ -209,14 +211,16 @@
   "no": 1,
   "tarih": 1798635946,
   "aciklama": "ZAEE Script Nakışlı Baggy Eşofman Altı Hem Online Hem Mağazalarımızda.\n\n#zaeewear #streetwear #baggysweatpants",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "(Ön Sipariş) ZAEE Script Nakışlı Baggy Eşofman Altı",
   "stokta": true,
   "baslik": "Script Nakışlı Baggy Eşofman, Üç Nakış Rengi | ZAEE",
   "pin_aciklama": "Siyah baggy eşofmanın paçasında boydan boya “Be Different with ZAEE” nakışı var. Kırmızı, beyaz ve sarı, beton zeminde yan yana.\n\n#zaee #streetwear #baggyeşofman #nakış #sweatpants",
   "alt_metin": "Three black baggy sweatpants with red, white and yellow script embroidery laid out on a concrete floor",
-  "link": "https://zaeegiyim.com.tr/on-siparis-zaee-script-nakisli-baggy-esofman-alti"
+  "link": "https://zaeegiyim.com.tr/on-siparis-zaee-script-nakisli-baggy-esofman-alti",
+  "plan": "2027-01-01T10:41:00+03:00",
+  "asset_id": "724acac0-0bd4-436c-9cd1-42e3d3396640"
  },
  {
   "foto": "Dhkt-uTOwAF",
@@ -233,14 +237,16 @@
   "no": 3,
   "tarih": 1798635946,
   "aciklama": "ZAEE Script Nakışlı Baggy Eşofman Altı Hem Online Hem Mağazalarımızda.\n\n#zaeewear #streetwear #baggysweatpants",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "(Ön Sipariş) ZAEE Script Nakışlı Baggy Eşofman Altı",
   "stokta": true,
   "baslik": "Siyah Baggy Eşofman, Yakından Script Nakış | ZAEE",
   "pin_aciklama": "Kıvrımlı el yazısı nakış dizin üstünden paçaya kadar iniyor. Paçalar büzgü ipiyle ayarlanıyor.\n\n#zaee #streetwear #eşofman #baggy #nakışdetay",
   "alt_metin": "Close diagonal view of three black sweatpants with flowing script embroidery down the leg on concrete",
-  "link": "https://zaeegiyim.com.tr/on-siparis-zaee-script-nakisli-baggy-esofman-alti"
+  "link": "https://zaeegiyim.com.tr/on-siparis-zaee-script-nakisli-baggy-esofman-alti",
+  "plan": "2027-01-01T17:35:00+03:00",
+  "asset_id": "713a933c-a3c3-4c9f-bd35-7adb8ee7ae6b"
  },
  {
   "foto": "DhinzcZOevp",
@@ -452,13 +458,15 @@
   "no": 4,
   "tarih": 1798365851,
   "aciklama": "Camouflage Details. Unconventional Style.\n\n#zaee #streetwear #ankara",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "(sitede birebir ürün bulunamadı)",
   "baslik": "Beyaz Raglan Üst ve Bol Denim | ZAEE",
   "pin_aciklama": "Aynı kamuflaj kollu üst iki farklı altla: yıkanmış siyah denim ve kum rengi pantolon.\n\n#zaee #streetwear #raglan #baggy #kamuflaj",
   "alt_metin": "Two models in white raglan tops with camouflage sleeves and wide jeans standing in front of a terracotta wall",
-  "link": "https://zaeegiyim.com.tr"
+  "link": "https://zaeegiyim.com.tr",
+  "plan": "2027-01-01T13:00:00+03:00",
+  "asset_id": "cb1404de-52fc-4d0d-8426-c2ff53332665"
  },
  {
   "foto": "DhYPSQTOgq4",
@@ -555,14 +563,16 @@
   "no": 1,
   "tarih": 1798217190,
   "aciklama": "ZAEE Basics.\n\n#zaee #streetwear #ankara",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "ZAEE Kışlık Oversize Double Zip Hoodie (Gri) - ürünü kullanıcı söyledi",
   "baslik": "ZAEE Basics Gri Takım, Kafe Çekimi | ZAEE",
   "pin_aciklama": "Göğsünde küçük ZAEE yazısı olan gri kışlık hoodie. Eşofmanıyla aynı ton, kesimi geniş.\n\n#zaee #streetwear #zaeebasics #grihoodie #kışlık",
   "alt_metin": "Two models seated in a modern lounge wearing grey ZAEE hoodies and sweatpants, one with the hood up",
   "link": "https://zaeegiyim.com.tr/zaee-kislik-oversize-double-zip-hoodie?vid=8313b3f1-b3e9-43e8-ab92-11a4b8427747",
-  "stokta": true
+  "stokta": true,
+  "plan": "2027-01-01T14:35:00+03:00",
+  "asset_id": "327a967f-1fb3-42c2-921d-af77600741f3"
  },
  {
   "foto": "DhYPSWTuR2l",
@@ -955,7 +965,7 @@
  {
   "foto": "a0d87ccd-cb28-423a-aee5-9435caca0e1f",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "ZAEE Kürk Kapüşonlu Premium Oversize Double Zip Hoodie (Gül Kurusu)",
   "stokta": true,
@@ -963,12 +973,13 @@
   "pin_aciklama": "Kapüşonu gül kurusu kürkle çevrili siyah double zip hoodie. Göğsünde ince script nakış var.\n\n#zaee #streetwear #kürklühoodie #ziphoodie #nakış",
   "alt_metin": "Close view of two black zip hoodies with rose coloured fur hoods and script embroidery",
   "link": "https://zaeegiyim.com.tr/zaee-kurk-kapusonlu-premium-oversize-double-zip-hoodie?vid=39e42dee-8061-4875-a434-362ac65c13bf",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/a0d87ccd-cb28-423a-aee5-9435caca0e1f/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/a0d87ccd-cb28-423a-aee5-9435caca0e1f/3840/image_3840.webp",
+  "plan": "2027-01-01T10:21:00+03:00"
  },
  {
   "foto": "8060106b-448d-4eec-9d56-f7e18390e92d",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "STARFANG Premium Oversize Hoodie (Siyah)",
   "stokta": true,
@@ -976,12 +987,13 @@
   "pin_aciklama": "Göğüste keskin hatlı beyaz yıldız grafiği, kollarda alev baskısı. Kapüşonlar kapalı çekildi.\n\n#zaee #streetwear #starfang #hoodie #baskılı",
   "alt_metin": "Two models hiding their faces under black hoodies with white star and flame graphics",
   "link": "https://zaeegiyim.com.tr/starfang-premium-oversize-hoodie?vid=2a4d6bf7-6f50-432d-8998-112d2c6acb85",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/8060106b-448d-4eec-9d56-f7e18390e92d/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/8060106b-448d-4eec-9d56-f7e18390e92d/3840/image_3840.webp",
+  "plan": "2027-01-01T11:21:00+03:00"
  },
  {
   "foto": "992bfb1b-bc9f-4ec9-8fbf-78ddb55491ba",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "ZAEE Nakışlı Oversize Hoodie (Gümüş Gri)",
   "stokta": false,
@@ -989,7 +1001,8 @@
   "pin_aciklama": "Hoodie ve eşofman aynı açık gri. Nakış küçük, kesim rahat; bir bahçe merdiveninde çektik.\n\n#zaee #streetwear #hoodie #eşofmantakımı #gri",
   "alt_metin": "Model in a light grey ZAEE hoodie and sweatpants set leaning on a white stair railing",
   "link": "https://zaeegiyim.com.tr/zaee-nakisli-oversize-sweatshirt?vid=97fe0a1d-4b11-41fc-be3d-4ae36e9b8afe",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/992bfb1b-bc9f-4ec9-8fbf-78ddb55491ba/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/992bfb1b-bc9f-4ec9-8fbf-78ddb55491ba/3840/image_3840.webp",
+  "plan": "2027-01-01T12:21:00+03:00"
  },
  {
   "foto": "4d5d92a2-78dc-4daa-8ce1-68839203b9f3",
@@ -1007,7 +1020,7 @@
  {
   "foto": "0bf4c93c-5e33-4a4f-a1a2-ede730e7657a",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Yıkamalı Script Baskılı Oversize Zip Hoodie (Light Grey)",
   "stokta": true,
@@ -1015,7 +1028,8 @@
   "pin_aciklama": "Açık gri yıkamalı kumaşta siyah script baskı. Koyu denim, baskının rengini tekrarlıyor.\n\n#zaee #streetwear #ziphoodie #script #denim",
   "alt_metin": "Two models in light grey zip hoodies with black script lettering and dark wide jeans",
   "link": "https://zaeegiyim.com.tr/yikamali-script-baskili-oversize-zip-hoodie?vid=f742fe9e-f13b-4183-b6a3-6222dea2a8e6",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/0bf4c93c-5e33-4a4f-a1a2-ede730e7657a/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/0bf4c93c-5e33-4a4f-a1a2-ede730e7657a/3840/image_3840.webp",
+  "plan": "2027-01-01T13:20:00+03:00"
  },
  {
   "foto": "58efc20d-7469-4051-b9de-f0700035ba8e",
@@ -1035,7 +1049,7 @@
  {
   "foto": "cd166659-41c0-4e01-89b5-5d5bc10d0a75",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Taşlı Kanatlı Oversize Zip Hoodie (Bordo)",
   "stokta": false,
@@ -1043,12 +1057,13 @@
   "pin_aciklama": "Bordo üzerine gotik harfler, altta siyah ZAEE eşofman. Kış güneşinde, yol kenarında çekildi.\n\n#zaee #streetwear #ziphoodie #bordo #gotik",
   "alt_metin": "Two models in burgundy zip hoodies with gothic lettering and black ZAEE sweatpants beside a car",
   "link": "https://zaeegiyim.com.tr/kislik-kumas-tasli-kanatli-fermuarli-sweatshirt?vid=8acde1e7-42f9-4df3-8093-bbb82e625c2a",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/cd166659-41c0-4e01-89b5-5d5bc10d0a75/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/cd166659-41c0-4e01-89b5-5d5bc10d0a75/3840/image_3840.webp",
+  "plan": "2027-01-01T14:14:00+03:00"
  },
  {
   "foto": "15c728df-364b-4092-9b07-8bcfb1a3a98c",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Star Oversize Acıd Wash Zipp Hoodie (Siyah)",
   "stokta": true,
@@ -1056,7 +1071,8 @@
   "pin_aciklama": "Acid wash yıkama siyahı griye çekiyor. Önünde tek bir yıldız konturu var.\n\n#zaee #streetwear #acidwash #star #ziphoodie",
   "alt_metin": "Model in a charcoal acid wash star zip hoodie with another model in navy by a car behind",
   "link": "https://zaeegiyim.com.tr/star-oversize-acid-wash-zipp-hoodie?vid=672e462a-a09d-4c58-ad1d-1d71cd4d0820",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/15c728df-364b-4092-9b07-8bcfb1a3a98c/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/15c728df-364b-4092-9b07-8bcfb1a3a98c/3840/image_3840.webp",
+  "plan": "2027-01-01T15:35:00+03:00"
  },
  {
   "foto": "aa20168f-b114-4ed8-899b-070e76e1a458",
@@ -1089,7 +1105,7 @@
  {
   "foto": "661a8fd3-5809-4a5c-bb60-3d80e2b9bb59",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Long Sleeve Biye Geçişli Oversize Sweat (Sütlü Kahve)",
   "stokta": false,
@@ -1097,12 +1113,13 @@
   "pin_aciklama": "Kum rengi ve gri paneller kavisli biyelerle ayrılıyor. Beyaz uzun kol, içine ayrı bir üst giyilmiş gibi duruyor.\n\n#zaee #streetwear #sweatshirt #longsleeve #biyeli",
   "alt_metin": "Model in a sand and grey panelled sweatshirt with white sleeves beside a sunlit cream door",
   "link": "https://zaeegiyim.com.tr/long-sleeve-biye-gecisli-oversize-sweat?vid=d8174776-788e-4628-a95d-9c2428fce577",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/661a8fd3-5809-4a5c-bb60-3d80e2b9bb59/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/661a8fd3-5809-4a5c-bb60-3d80e2b9bb59/3840/image_3840.webp",
+  "plan": "2027-01-01T16:40:00+03:00"
  },
  {
   "foto": "0f00f899-1a96-45e5-9374-b5fd7420b998",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Kombinini Tamamla 06 ()",
   "stokta": false,
@@ -1110,7 +1127,8 @@
   "pin_aciklama": "Aynı 06 hoodie iki renkte: kahverengi ve siyah. Arkadaki duvar baştan sona graffiti.\n\n#zaee #streetwear #hoodie #ankara #graffiti",
   "alt_metin": "Model in a brown 06 hoodie reaching toward the camera with another in black before a graffiti wall",
   "link": "https://zaeegiyim.com.tr/kombinini-kendin-yap-zaee-esofman-spider-suzine-kazak-tarzini-kendin-olusturabilecegin-bu-paket-spider-suzine-nakisli-triko-kazak-ile-zaee-baggy-esofman-altini-bir-araya-getirerek-g?vid=bd9df2d2-5f90-4669-94eb-aa941c1719bf",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/0f00f899-1a96-45e5-9374-b5fd7420b998/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/0f00f899-1a96-45e5-9374-b5fd7420b998/3840/image_3840.webp",
+  "plan": "2027-01-01T18:35:00+03:00"
  },
  {
   "foto": "122e0653-aaeb-43b7-b7e3-6f45108a1568",
@@ -1199,7 +1217,7 @@
  {
   "foto": "179b10db-6e96-458c-bd53-1dd25a16f2e9",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Star Taşlı Oversize Premium Zipp Hoodie (Siyah)",
   "stokta": true,
@@ -1207,7 +1225,8 @@
   "pin_aciklama": "Taş işlemeli yıldızlar gece ışığında parlıyor. Altta çiçek desenli bol denim var.\n\n#zaee #streetwear #taşlıhoodie #star #denim",
   "alt_metin": "Two models in black zip hoodies with silver stars and floral patterned jeans outside a building at night",
   "link": "https://zaeegiyim.com.tr/star-oversize-premium-zipp-hoodie?vid=2278202e-c578-4f21-9552-b6807409f81a",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/179b10db-6e96-458c-bd53-1dd25a16f2e9/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/179b10db-6e96-458c-bd53-1dd25a16f2e9/3840/image_3840.webp",
+  "plan": "2027-01-01T19:00:00+03:00"
  },
  {
   "foto": "eb699d76-1c49-4187-a3ad-fbfb8329055a",
@@ -1257,7 +1276,7 @@
  {
   "foto": "b48c2303-6ad6-4cf5-9782-3653129ef606",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Kombinini Tamamla 63",
   "stokta": true,
@@ -1265,7 +1284,8 @@
   "pin_aciklama": "Koyu kahve fermuarlı ceket, krem düğmeli üst, bol kesim bej pantolon. Beton duvarlı bir iç mekânda çektik.\n\n#zaee #streetwear #ceket #kahverengi #kombin",
   "alt_metin": "Model in a dark brown jacket, cream henley and beige trousers leaning on a concrete column indoors",
   "link": "https://zaeegiyim.com.tr/kombinini-tamamla-63?vid=c18f659f-a167-409d-be04-22fc1c20db34",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/b48c2303-6ad6-4cf5-9782-3653129ef606/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/b48c2303-6ad6-4cf5-9782-3653129ef606/3840/image_3840.webp",
+  "plan": "2027-01-01T19:41:00+03:00"
  },
  {
   "foto": "822386da-9098-4ee4-b18f-7230aa853046",
