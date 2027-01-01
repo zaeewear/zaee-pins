@@ -8,3 +8,4 @@ Konseptlerin tarifi `duvar/konsept/README.md`. 1 Ocak 2027'den beri gece gündü
 - Konsept 6'da insan yok. Konsept 8'de her zaman gerçek stok fotoğraf; liste `duvar/tepeden/README.md`.
 - Ürün fotoğrafının rengi ve deseni değişmez. Başka marka logosu olan ürün kullanılmaz.
 - Ürün seçmeden önce stok bak: `arac/stok.py` tüm ürünler, `arac/varyant.py <ürün>` renk renk. Yalnız stoktaki renk ana ürün olur.
+- 1 Ocak 2027'de kullanıcının onayıyla diğer serilerin pinleri 7 Ocak 03:00'e kadar saatte en çok 5'e indirildi: 79 pin 6-7 Ocak'a kaydı, silinen yok. Eski ve yeni saatler `seyreltme-2027-01-01.json` içinde. Sebep: hesap saatte yaklaşık 8 pin geçiriyor.
