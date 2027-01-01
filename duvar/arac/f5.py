@@ -5,16 +5,19 @@ K_=dict(s='on-siparis-kirmizi-nakis-detayli-kamuflaj-uzun-kollu-oversize-tisort'
 D_=dict(s='desenli-oversize-triko-kazak',i=0,o=(755,835),k=.974,P=((375,-210),(615,-210),(625,90),(640,180),(590,258),(500,280),(405,258),(350,180),(370,90)),p='eye-of-horus-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti',pi=0,siy=False,e=20)
 A_=dict(s='stl-oversize-triko-kazak',i=100,o=(293,311),k=.48,P=((365,-215),(635,-215),(645,110),(690,165),(620,235),(500,262),(380,235),(305,165),(355,110)),p='flash-premium-baggy-ayarlanabilir-paca-esofman-alti',pi=4,siy=False)
 B_=dict(s='desenli-oversize-premium-triko',i=105,o=(293,311),k=.48,P=((365,-215),(635,-215),(645,110),(690,165),(620,235),(500,262),(380,235),(305,165),(355,110)),p='777-premium-baggy-ayarlanabilir-paca-esofman-alti',pi=0,siy=True)
+HT,HP=dict(k=(940,1420),z=(1060,1420),c=(960,1420)).get(sys.argv[1],(950,1420))
+def olc(m,h):
+    ys,xs=np.where(m);o=(xs>xs.mean()-60)&(xs<xs.mean()+60);return h/(ys[o].max()-ys.min())
 def ucl(m):
     ys,xs=np.where(m);x0,x1=xs.min(),xs.max();w=x1-x0;R=[]
     for a,b in((x0,x0+int(w*.20)),(x1-int(w*.20),x1)):
         q=m[:,a:b+1];y=np.where(q.any(1))[0].max();r=np.where(q[y-14:y].any(0))[0];R.append((a+(r.min()+r.max())/2,y))
     return R
 def yap(D,ad,sd):
-    a,m=kesim(D['s'],D['i'],1.,D.get('e',14));ys,xs=np.where(m);k1=1270/(xs.max()-xs.min());a,m=kesim(D['s'],D['i'],k1,D.get('e',14))
+    a,m=kesim(D['s'],D['i'],1.,D.get('e',14));ys,xs=np.where(m);k1=olc(m,HT);a,m=kesim(D['s'],D['i'],k1,D.get('e',14))
     if D is D_:
         m=m.copy();yy=np.where(m)[0];q=np.asarray(a);q=q*255 if q.max()<=1.01 else q;m[(np.arange(m.shape[0])[:,None]>yy.min()+.86*(yy.max()-yy.min()))&(q[...,:3].min(2)>70)]=0;n_,l_,t_,_=cv2.connectedComponentsWithStats(np.uint8(m));m=(l_==1+t_[1:,4].argmax()).astype(m.dtype)
-    ys,xs=np.where(m);b,n=kesim(D['p'],D['pi'],1.);yn,xn=np.where(n);k2=905/(xn.max()-xn.min());b,n=kesim(D['p'],D['pi'],k2);yn,xn=np.where(n)
+    ys,xs=np.where(m);b,n=kesim(D['p'],D['pi'],1.);yn,xn=np.where(n);k2=HP/(yn.max()-yn.min());b,n=kesim(D['p'],D['pi'],k2);yn,xn=np.where(n)
     cx=FW//2;ox=cx-(xs.min()+xs.max())//2;oy=480-ys.min();hem=oy+ys[(xs>xs.mean()-60)&(xs<xs.mean()+60)].max();px=cx-(xn.min()+xn.max())//2;py=int(hem-85)-yn.min();alt=py+yn.max()
     q=xn[yn>yn.max()-60];mid=(xn.min()+xn.max())/2;z=Figur(sd);z.ayak(px+q[q<mid].mean()-4,0,int(alt)+30);z.ayak(px+q[q>mid].mean()+4,1,int(alt)+30)
     z.bas(renkli(b,n,sd+31,D['siy']),n,px,py);z.golge(m,ox,oy);U=ucl(m);z.el(ox+U[0][0],oy+U[0][1]-38,0,-22);z.el(ox+U[1][0],oy+U[1][1]-38,1,-22);z.bas(renkli(a,m,sd+11),m,ox,oy)
