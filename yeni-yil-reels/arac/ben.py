@@ -1,8 +1,8 @@
-"""Kullanıcının kendi videolarıyla. Önce cek.py ile b/ hazırlanır. python3 ben.py <ny klasörü> <logo> kare t1,t2,.. | parca i n   : 1080x1920, 30 fps, 8 sn, döngülü
+"""Kullanıcının kendi videolarıyla. Önce cek.py ile b/ hazırlanır. python3 ben.py <ny klasörü> <logo> kare t1,t2,.. | parca i n   : 1080x1920, 30 fps, 15,6 sn, döngülü
 Işık gibi yanan kelimeler modellerin ARKASINDA durur; her kelimede sahne değişir."""
 import cv2,numpy as np,sys,os,subprocess
 from PIL import Image,ImageDraw,ImageFont
-NY,LOGO,MOD=sys.argv[1:4]; W,H,F,SURE=1080,1920,30,8.0; M=90; CW,CH=W+2*M,H+2*M
+NY,LOGO,MOD=sys.argv[1:4]; W,H,F,SURE=1080,1920,30,15.6; M=90; CW,CH=W+2*M,H+2*M
 PIN=NY+'/m/pinyon.ttf'; INT='/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 B=lambda a,s: cv2.GaussianBlur(a,(0,0),s)
 def BB(a,s): # büyük bulanıklık, küçük ölçekte
@@ -113,7 +113,7 @@ class Video:
         s.y0=M+H/2-z*H/2+dy; s.y1=s.y0+z*H; s.kare_(0)
         if logo:
             lw,ly,t0=logo; l=np.asarray(Image.open(LOGO).convert('RGB').convert('L').resize((lw*2,lw*2*253//1000),Image.LANCZOS),np.float32)/255; l=1-l if l[0,0]>.5 else l
-            s.lg=np.zeros((CH,CW),np.float32); x=M+W//2-lw//2; l=cv2.resize(l,(lw,lw*253//1000),interpolation=cv2.INTER_AREA); s.lg[ly+M:ly+M+l.shape[0],x:x+lw]=l; s.metin.append(dict(t=(t0,9),m=s.lg,yan=1))
+            s.lg=np.zeros((CH,CW),np.float32); x=M+W//2-lw//2; l=cv2.resize(l,(lw,lw*253//1000),interpolation=cv2.INTER_AREA); s.lg[ly+M:ly+M+l.shape[0],x:x+lw]=l; s.metin.append(dict(t=(t0,99),m=s.lg,yan=1))
     def kare_(s,u):
         i=min(int(u*F*s.hiz+.01),len(s.v)-1); f=cv2.warpAffine(np.ascontiguousarray(s.v[i]).astype(np.float32)/255,s.A,(CW,CH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); a=cv2.warpAffine(np.ascontiguousarray(s.a[i]).astype(np.float32)/255,s.A,(CW,CH),borderMode=cv2.BORDER_REPLICATE)
         a=kl((a-.06)/.88); k=np.ones((CH,CW),np.float32)
@@ -121,27 +121,28 @@ class Video:
         s.bg=f*s.g*k[...,None]; s.fg=f*a[...,None]*s.gs; s.al=a[...,None]
 def me(*a,**k): return (a,k)
 def w_(t0,t1,m,**k): return dict(t=(t0,t1),m=m,**k)
-ZS=[0,.37,.63,.87,1.12,2.10,2.47,3.48,3.68,3.87,4.06,4.24,4.45,4.60,4.85,5.35,5.87]
+ZS=[0,1.12,2.10,3.10,4.06,4.85,5.35,5.95,6.65,7.20,7.80,8.87,9.80,10.75,11.70,12.45,13.45]
+KR=dict(c=(1,.42,.36),c0=(1,.2,.15)); MV=dict(c=(.62,.90,1)); TR=dict(c=(1,.84,.58),c0=(.95,.45,.2))
 SAHNE=[
- lambda:Video('kor',[w_(0,9,me('new',540,0,800))],g=.36,gs=.8,z=1.25,dx=-130,dy=200,ayna=1),
- lambda:Video('oto',[w_(.37,.63,me('year',480,0,640),c=(1,.42,.36),c0=(1,.2,.15))],g=.55,ton=(1.25,.5,.45)),
- lambda:Video('ber',[w_(.63,.87,me('new',540,0,820))],g=.45),
- lambda:Video('out',[w_(.87,1.12,me('me',660,0,760))],g=.42),
- lambda:Video('sin',[w_(1.12,1.6,me('be',520,0,640)),w_(1.6,2.1,me('be',330,0,440)),w_(1.6,2.1,me('Different',305,-30,1480,ad=PIN),on=1)],g=.62),
- lambda:Video('ara',[w_(2.1,2.25,me('with',430,0,520)),w_(2.25,2.47,me('zaee',430,0,520))],g=.6),
- lambda:Video('sal',[w_(2.47,2.73,me('this',540,0,800)),w_(2.73,3.48,me('year',500,0,800),c0=(.9,.75,.45))],g=.38),
- lambda:Video('mot',g=.72),
- lambda:Video('atl',g=.7,z=1.7,dy=272),
- lambda:Video('mut',g=.8,gs=.9),
- lambda:Video('cab',[w_(4.06,4.24,me('new',540,0,560))],g=.42,gs=.92),
- lambda:Video('oto2',[w_(4.24,4.45,me('new year',262,0,620),c=(1,.42,.36),c0=(1,.2,.15))],g=.55,ton=(1.25,.5,.45)),
- lambda:Video('ber2',[w_(4.45,4.6,me('new',540,0,760),c=(.62,.90,1))],g=.45,ton=(.6,.9,1.25)),
- lambda:Video('kor2',[w_(4.6,4.85,me('me',640,0,700),c=(1,.84,.58),c0=(.95,.45,.2))],g=.34,ton=(1.25,.85,.5),gs=.8,ayna=1,z=1.15,dx=-75,dy=130),
- lambda:Video('ben2',[w_(4.85,5.1,me('more',440,0,560)),w_(5.1,5.35,me('work',440,0,560))],g=.55),
- lambda:Video('sal2',[w_(5.35,5.6,me('less',500,0,560)),w_(5.6,5.87,me('talk',500,0,560))],g=.36),
- lambda:Video('son',[w_(6.,6.12,me('the',150,-268,410)),w_(6.12,6.25,me('the year',150,-88,410)),w_(6.25,9,me('the year of',150,0,410))],g=.42,logo=(860,505,6.6))]
+ lambda:Video('a1',[w_(0,.37,me('new',520,0,430)),w_(.37,.63,me('year',470,0,400)),w_(.63,.87,me('new',520,0,430)),w_(.87,1.12,me('me',560,0,440))],g=.62),
+ lambda:Video('a2',[w_(1.12,1.6,me('be',520,0,640)),w_(1.6,2.1,me('be',330,0,440)),w_(1.6,2.1,me('Different',305,-30,1480,ad=PIN),on=1)],g=.62),
+ lambda:Video('a3',[w_(2.1,2.47,me('no',620,0,560)),w_(2.47,2.73,me('days',470,0,560)),w_(2.73,3.1,me('off',560,0,560))],g=.5),
+ lambda:Video('a4',g=.95,z=1.4,dy=384,vin=.4),
+ lambda:Video('a5',[w_(4.06,4.24,me('new',540,0,560)),w_(4.24,4.45,me('new year',262,0,560)),w_(4.45,4.6,me('new',540,0,560)),w_(4.6,4.85,me('me',620,0,560))],g=.6,gs=1.35),
+ lambda:Video('a6',[w_(4.85,5.1,me('more',440,0,560)),w_(5.1,5.35,me('work',440,0,560))],g=.55),
+ lambda:Video('a7',[w_(5.35,5.6,me('less',500,0,560)),w_(5.6,5.95,me('talk',500,0,560))],g=.5),
+ lambda:Video('a8',[w_(5.95,6.25,me('made',400,0,1420),on=1),w_(6.25,6.65,me('by us',370,0,1420),on=1)],g=.8,gs=.95),
+ lambda:Video('a9',g=.72,z=1.7,dy=272),
+ lambda:Video('b1',g=.8,gs=.9),
+ lambda:Video('b2',[w_(7.8,8.17,me('same',420,0,640)),w_(8.17,8.43,me('grind',400,0,640)),w_(8.43,8.67,me('new',540,0,640),**MV),w_(8.67,8.87,me('level',440,0,640),**MV)],g=.45,z=1.3,dx=60,dy=-60),
+ lambda:Video('b3',[w_(8.87,9.3,me('stay',520,0,440)),w_(9.3,9.8,me('stay',520,0,440)),w_(9.3,9.8,me('Different',305,-30,1560,ad=PIN),on=1)],g=.7),
+ lambda:Video('b4',[w_(9.8,10.2,me('keep',470,0,520)),w_(10.2,10.75,me('moving',300,0,500))],g=.3,gs=.95,z=1.45,dy=432),
+ lambda:Video('b5',g=.55,gs=.82,ayna=1),
+ lambda:Video('b6',[w_(11.7,12.,me('no',560,0,520)),w_(12.,12.45,me('limits',400,0,520))],g=.6),
+ lambda:Video('b7',[w_(12.45,12.7,me('this',500,0,600),**TR),w_(12.7,12.95,me('is',560,0,600),**TR),w_(12.95,13.2,me('our',520,0,600),**TR),w_(13.2,13.45,me('year',500,0,560),**TR)],g=.62,gs=1.35),
+ lambda:Video('b8',[w_(13.55,13.7,me('the',150,-268,410)),w_(13.7,13.85,me('the year',150,-88,410)),w_(13.85,99,me('the year of',150,0,410))],g=.5,logo=(860,505,14.2))]
 def kare(t):
-    n=max(i for i,z in enumerate(ZS) if z<=t+1e-4); im=ciz(n,t-ZS[n],t); g=sm(t,7.5,7.95)
+    n=max(i for i,z in enumerate(ZS) if z<=t+1e-4); im=ciz(n,t-ZS[n],t); g=sm(t,15.05,15.55)
     if g>0: im=im*(1-g)+ciz(0,0,0)*g
     r=np.random.default_rng(int(round(t*F))+7).normal(0,1,(H,W,1)).astype(np.float32); im=kl(im)+r*.011; return (kl(im)*255+.5).astype(np.uint8)
 if MOD=='kare':
