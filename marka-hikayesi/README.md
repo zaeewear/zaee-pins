@@ -7,3 +7,7 @@
 - Müzik: Komiku, "Remember this shadow", CC0 (Free Music Archive, parça 145630).
 - Görüntü: `kur.py`. Kaynak fotoğraflar epic-faraday, fervent-fermat ve practical-dirac dallarında.
 - Sıra: `tts.py`, `tts3.py`, `mix.py`, `kur.py`, ardından ffmpeg ile ses birleştirme.
+
+## İkinci film (zaee-marka-filmi.mp4)
+Fotoğraflar @zaeewear Instagram gönderilerinden, mağaza kareleri kendi çekimlerimizden. Kesmeler müziğin vuruşunda (117,5 BPM).
+Müzik: TRG Banks, "Above Birmingham" (CC0). Seslendirme yapay zekâ. Kurgu dosyaları `film2/`.
