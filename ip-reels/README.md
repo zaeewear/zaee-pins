@@ -1,0 +1,9 @@
+# İp filmi (Reels)
+Kullanıcının 1 Ocak 2027'de attığı ekran videosundan esinlendi: her sahneyi birbirine bağlayan ip sonunda logoya dönüşür. Marka, metin, ürün ve görseller tamamen ZAEE.
+
+Akış (24,6 sn, 1080x1920, 30 kare): makro ip → "Bugün ne giysek?" → bere, kapüşon nakış, Blade Star, Star hoodie → hoodie'deki yıldız ipten çizilir → dikiş → koleksiyon duvarı → ip ZAEE logosunu yazar.
+
+- `arac/ip.py` ip çizimi, `arac/film.py` sahneler, `arac/ses.py` ses efektleri (sentez).
+- Gerekli: numpy, numba, scipy, pillow, opencv-python-headless, ffmpeg, Inter yazı tipi. Logo: `claude/festive-noether-eg9ctb` dalında `urun-reels/araclar/logo.webp`.
+- Deneme karesi: `python3 film.py <klasör> logo.webp kare 4.2,24` (önce `<klasör>/kare` aç). Tam çekim: `parca <i> 8`, sonra parçalar ffmpeg concat ile birleşir.
+- Ürün değiştirmek için `film.py` içinde `KART`. Son kart yıldızlı ürün olmalı; yıldızın yeri `afis()` içinde.
