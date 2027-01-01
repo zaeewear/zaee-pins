@@ -48,7 +48,7 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-1 Ocak: 016 (13:00), 017 (16:00), 018 (19:00, 6 sayfa). Metinler `aciklamalar-2027-01-01.md`. Yayından hemen önce canlı stok bak: 338 1085 940 1038 4 / 5 233 996 1021 1095 / 1043 358 604 1077. Bere ve akşam Reels'i (şarkı Drift Skunk olmasın) henüz yapılmadı.
+1 Ocak: 016 (13:00), 017 (16:00), 018 (19:00, 6 sayfa). Metinler `aciklamalar-2027-01-01.md`. Yayından hemen önce canlı stok bak: 338 1085 940 1038 4 / 5 233 996 1021 1095 / 1043 358 604 1077. Bere hazır: `bere/2027-01-01/star-pembe-tasli.jpg` (Star Premium Beanie Pembe 449,99, Pembe 02 taşlı 599,99; yalnız Pinterest). Akşam Reels'i hazır: `016-tasli-esofman/reel.mp4` (şarkı Phonk 643389928404502; Drift Skunk olmasın).
 - Sıradaki yeni no 019.
 
 **YAZI DİLİ (kullanıcı, 1 Ocak 2027):** "yazıları daha güzel daha ürün odaklı yap örnek Taşlı eşofman mı arıyosun gibi ... saçma sapan yazılar yazma biraz merak uyandırsın". Başlıkta ürünün türü geçsin; aranan şeyi sor ya da üründe gerçekten görünen bir detayla merak uyandır. Ürünü anlatmayan espri yok. Bere, Reels ve pinlerde de böyle.
