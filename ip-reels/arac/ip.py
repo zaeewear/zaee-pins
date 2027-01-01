@@ -8,7 +8,7 @@ def doku(onbellek):
     r=np.random.default_rng(4); W=int(TL*PR); H=int(2*UM*PR)
     s=(np.arange(W)+.5)/PR; u=(np.arange(H)+.5)/PR-UM; S,U=np.meshgrid(s,u)
     a,rr=.47,.60; best=np.full(S.shape,-9.,'f4'); AO=np.zeros_like(best); FL=np.zeros_like(best); AL=np.zeros_like(best)
-    N=2048; n1=r.standard_normal((64,N)).astype('f4')
+    N=512; n1=r.standard_normal((64,N)).astype('f4')
     n1=np.fft.ifft(np.fft.fft(n1,axis=0)*np.exp(-(np.minimum(np.arange(64),64-np.arange(64))/5.)**2)[:,None],axis=0).real; n1/=n1.std()
     def ns(row,q):
         y=(row%64); y0=y.astype(int)%64; fy=y-np.floor(y); x=q%N; x0=x.astype(int)%N; fx=x-np.floor(x); x1=(x0+1)%N; y1=(y0+1)%64
@@ -17,8 +17,8 @@ def doku(onbellek):
         th=2*np.pi*(S/7+k/3); v=(U-a*np.sin(th))/rr; c=np.sqrt(np.clip(1-v*v,0,1)); h=a*np.cos(th)+rr*c
         ph=np.arcsin(np.clip(v,-1,1)); row=S*64/TL*2+k*21
         # elyaf: teli çevreleyen ters burgu
-        q=(ph*95+S*N/TL*.25)   # periyodik
-        f=.62*ns(row,q)+.38*ns(row*1+9,q*3+k*300)+.30*ns(row+30,q*.5+77)
+        q=(ph*95+S*N/TL)   # periyodik
+        f=.62*ns(row,q)+.38*ns(row*1+9,q*3+k*300)+.30*ns(row+30,q*2+77)
         h=h+.0105*f*(c>.05); ok=(np.abs(v)<1)&(h>best)
         best=np.where(ok,h,best); AO=np.where(ok,np.clip(c,0,1)**.55,AO); FL=np.where(ok,f,FL)
         AL=np.maximum(AL,np.clip((1-np.abs(v))*rr*PR/2.,0,1))
