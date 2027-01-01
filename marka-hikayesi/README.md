@@ -11,3 +11,6 @@
 ## İkinci film (zaee-marka-filmi.mp4)
 Fotoğraflar @zaeewear Instagram gönderilerinden, mağaza kareleri kendi çekimlerimizden. Kesmeler müziğin vuruşunda (117,5 BPM).
 Müzik: TRG Banks, "Above Birmingham" (CC0). Seslendirme yapay zekâ. Kurgu dosyaları `film2/`.
+
+## İngilizce film (zaee-brand-film-en.mp4)
+46 sn. Fotoğraflar söze göre seçildi, karartma efektleri `film3/kur3.py` içinde (`karart`). Mağaza adları Türkçe ses kaydından. Müzik ikinci filmle aynı. Paylaşılmadı.
