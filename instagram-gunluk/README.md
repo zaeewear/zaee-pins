@@ -48,7 +48,7 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (görsel hazır, pin sırada bekliyor).
 
 ## Hazır bekleyenler
-1 Ocak: 016 çıktı (16:53, instagram.com/p/Dhp9E--iqCJ, 7 pini sırada). 017 17:50'de, 018 19:20'de (6 sayfa; siyah eskitme 2 bedene düştü, yerine kobalt mavi kondu). Reels akşam en son. Metinler `aciklamalar-2027-01-01.md`. Yayından hemen önce canlı stok bak: 338 1085 940 1038 4 / 5 233 996 1021 1095 / 1043 358 604 1077. Bere hazır: `bere/2027-01-01/star-pembe-tasli.jpg` (Star Premium Beanie Pembe 449,99, Pembe 02 taşlı 599,99; yalnız Pinterest). Akşam Reels'i hazır: `016-tasli-esofman/reel.mp4` (şarkı Phonk 643389928404502; Drift Skunk olmasın).
+1 Ocak: 016 çıktı (16:53, instagram.com/p/Dhp9E--iqCJ, 7 pini sırada). 017 çıktı (17:55, instagram.com/p/DhqEI2LChhV, 7 pini sırada), 018 19:20'de (6 sayfa; siyah eskitme 2 bedene düştü, yerine kobalt mavi kondu). Reels akşam en son. Metinler `aciklamalar-2027-01-01.md`. Yayından hemen önce canlı stok bak: 338 1085 940 1038 4 / 5 233 996 1021 1095 / 1043 358 604 1077. Bere hazır: `bere/2027-01-01/star-pembe-tasli.jpg` (Star Premium Beanie Pembe 449,99, Pembe 02 taşlı 599,99; yalnız Pinterest). Akşam Reels'i hazır: `016-tasli-esofman/reel.mp4` (şarkı Phonk 643389928404502; Drift Skunk olmasın).
 - Sıradaki yeni no 019.
 
 **YAZI DİLİ (kullanıcı, 1 Ocak 2027):** "yazıları daha güzel daha ürün odaklı yap örnek Taşlı eşofman mı arıyosun gibi ... saçma sapan yazılar yazma biraz merak uyandırsın". Başlıkta ürünün türü geçsin; aranan şeyi sor ya da üründe gerçekten görünen bir detayla merak uyandır. Ürünü anlatmayan espri yok. Bere, Reels ve pinlerde de böyle.
@@ -57,7 +57,7 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 **Pinterest durumu (1 Ocak 12:30):** PinBridge açık. Silinen pin 6 (artarsa dur, kullanıcıya yaz). Hesap saatte yaklaşık 8 pin kaldırıyor; takvim 5 Ocak'a kadar dolu, o yüzden pinler yalnız 10 dakika kuralına uyan boş yerlere konur. 31 Aralık'ın 22 pini ve 1 Ocak beresi sıraya girdi (1 Ocak 22:27 - 6 Ocak 21:15).
 Bugünün sayfalarına ayrılan saatler (Instagram'a çıktıktan sonra sırala, önce o dakikanın hâlâ boş olduğuna bak):
 - 016 (SIRAYA GİRDİ): kapak 1 Ocak 21:27; 2: 3 Ocak 05:22; 3: 3 Ocak 14:02; 4: 4 Ocak 13:02; 5: 5 Ocak 14:00; 6: 5 Ocak 23:05; 7: 6 Ocak 17:42
-- 017: kapak 2 Ocak 11:10; 2: 3 Ocak 16:02; 3: 4 Ocak 14:10; 4: 5 Ocak 22:05; 5: 6 Ocak 11:35; 6: 6 Ocak 16:05; 7: 6 Ocak 20:42
+- 017 (SIRAYA GİRDİ): kapak 2 Ocak 11:10; 2: 3 Ocak 16:02; 3: 4 Ocak 14:10; 4: 5 Ocak 22:05; 5: 6 Ocak 11:35; 6: 6 Ocak 16:05; 7: 6 Ocak 20:42
 - 018: kapak 2 Ocak 12:25; 2: 3 Ocak 17:10; 3: 4 Ocak 20:12; 4: 6 Ocak 13:25; 5: 6 Ocak 19:25; 6: 6 Ocak 22:05
 Ürün seçerken sayfanın `<title>` etiketine ve adresine de bak: adı temizlenmiş bazı ürünlerde hâlâ "(Ön Sipariş)" yazıyor (938, 939, 1048), bunları kullanma. Verona gömlekte başka marka nakışı var, kullanma.
 30 Aralık sabahı silinen 4 logo pinini (balık, selçuk, kedi, simit) kullanıcı kendisi sildi: "Ben sildim onlar kötüydü". Pinlemeye engel değil.
