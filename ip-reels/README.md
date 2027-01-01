@@ -11,3 +11,5 @@ Akış (24,6 sn, 1080x1920, 30 kare): makro ip → "Bugün ne giysek?" → bere,
 Fotoğraflar: kullanıcı (1 Ocak 2027) "fotoları Instagram'dan al, profesyonel olsun, saçma sapan foto alma" dedi. `foto/` tamamen @zaeestudio gönderilerinden; üstü yazılı, mizah, kampanya, başka marka veya kulüp logolu ve ünlü yüzü olan kareler alınmaz.
 
 Kullanıcı düzeltmesi (1 Ocak 2027): "Dikiş dikiş." yanlış anlaşılabilir, yerine "ZAEE ZAEE ZAEE". Bere kartı kullanıcının attığı araba karesi, hoodie kartı sitedeki "ZAEE Detail" bandı (üstündeki yazılar silindi), eşofman kartı sitedeki ZAEE nakışlı eşofman.
+
+YAYINLANDI (1 Ocak 2027, 23:12, n8n 11495): zaeestudio https://www.instagram.com/reel/DhqoQo_BqmY/ , zaeeculture https://www.instagram.com/reel/DhqoOZyRr5m/ . Şarkı: Masterpiece, LAVLO (1583825469924235); bir daha kullanılmaz. Pinterest: ZAEE In Motion, 23:32 (plan 83fde381-953e-41e9-99e3-0fb1eb6a443d). YENİDEN YAYINLAMA.
