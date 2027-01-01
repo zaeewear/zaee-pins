@@ -1,0 +1,9 @@
+# ZAEE marka hikâyesi videosu
+
+`zaee-marka-hikayesi.mp4`: 45 sn, 1080x1920. Taslak; paylaşılmadı.
+
+- Metin: sitenin Hakkımızda ve İletişim sayfalarındaki bilgiler.
+- Ses: Chatterbox Multilingual (yapay ses), `tts.py` ve `tts3.py`. Seçilen okumalar `mix.py` içinde.
+- Müzik: Komiku, "Remember this shadow", CC0 (Free Music Archive, parça 145630).
+- Görüntü: `kur.py`. Kaynak fotoğraflar epic-faraday, fervent-fermat ve practical-dirac dallarında.
+- Sıra: `tts.py`, `tts3.py`, `mix.py`, `kur.py`, ardından ffmpeg ile ses birleştirme.
