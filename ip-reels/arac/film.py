@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 from ip import *
 cv2.setNumThreads(1)
 S,LOGO=sys.argv[1:3]; W,H=1080,1920; FPS=30; SURE=24.6
-PO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../tasarimlar/5/')
+PO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../foto/')
 M=doku(S+'/doku.npz'); BEY=(.95,.94,.95); KIR=(.80,.045,.095); SIY=(.055,.055,.06)
 kl=lambda x,a=0,b=1:min(b,max(a,x))
 def e3(t,a,b): x=kl((t-a)/(b-a)); return 1-(1-x)**3
@@ -52,28 +52,29 @@ def logo(renk): a=np.zeros(la.shape+(4,),'u1'); a[...,:3]=renk; a[...,3]=la; ret
 i=Image.new('RGBA',(480,480),(255,255,255,0)); ImageDraw.Draw(i).ellipse((2,2,477,477),fill=(244,243,245,255)); l=Image.fromarray(logo((12,12,14))).resize((336,85),Image.LANCZOS); i.alpha_composite(l,(72,198)); AV=Kat(i)
 i=Image.new('RGBA',(480,480),(0,0,0,0)); ImageDraw.Draw(i).ellipse((2,2,477,477),fill=(14,14,16,255)); i.alpha_composite(Image.fromarray(logo((255,255,255))).resize((336,85),Image.LANCZOS),(72,198)); AVK=Kat(i)
 def poster(ad,w,r=34):
-    g=Image.open(glob.glob(PO+ad)[0]).convert('RGB').resize((w,w*3//2),Image.LANCZOS).convert('RGBA'); m=Image.new('L',(w*2,w*3)); ImageDraw.Draw(m).rounded_rectangle((0,0,w*2-1,w*3-1),r*2*w/820,fill=255); g.putalpha(m.resize(g.size,Image.LANCZOS)); return g
-KART=[('428-3-*','Kafadan başla.'),('422-1-*','Kapüşona nakış.'),('501-5-*','Altı hep rahat.'),('479-1-*','Ve o yıldız.')]
+    """3:4 fotoğraf, yuvarlak köşe"""
+    g=Image.open(PO+ad).convert('RGB'); q,h=g.size
+    if q*4>h*3: n=h*3//4; g=g.crop(((q-n)//2,0,(q-n)//2+n,h))
+    else: n=q*4//3; g=g.crop((0,(h-n)//2,q,(h-n)//2+n))
+    g=g.resize((w,w*4//3),Image.LANCZOS).convert('RGBA'); m=Image.new('L',(w*2,w*4//3*2)); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),r*2*w/820,fill=255); g.putalpha(m.resize(g.size,Image.LANCZOS)); return g
+KART=[('1-bere.jpg','Bere mi arıyorsun?'),('2-hoodie.jpg','Nakışlı hoodie mi?'),('3-baggy.jpg','Ya baggy eşofman?'),('4-yildiz.jpg','Yıldıza yakından bak.')]
 BTN=yuvar(240,92,46,(244,243,245)); HAL=Kat((lambda i:(ImageDraw.Draw(i).ellipse((6,6,393,393),outline=(255,255,255,255),width=7),i)[1])(Image.new('RGBA',(400,400),(255,255,255,0)))); CUR=yuvar(6,84,3,(90,140,255))
 AX=-400; ADIM=1750; KW=740; KX=-300   # kartlar
 ky=lambda i:900+i*ADIM
 # hoodie üstündeki yıldız (2000x3000 afiş koordinatı)
-Yp=np.array([(108,276),(415,206),(213,374),(327,318),(378,439),(265,372),(129,430),(293,254),(178,320)],float); Yk=np.array([(263,155),(279,196),(208,250)],float)
-yk=KW/2000; O3=np.array([KX,ky(3)+130.])
-def afis(P): # 3. paneldeki yıldız -> siyah hoodie üstü (1054..1150, 1109..1206)
-    q=(P-[108,155])/[307,284]; return O3+(q*[96,97]+[1054,1109])*yk
+Yp=np.array([(80,290),(357,155),(190,368),(302,287),(378,398),(265,343),(127,432),(277,232),(163,318)],float); Yk=np.array([(224,147),(247,190),(190,247)],float)
+yk=KW/3072; O3=np.array([KX,ky(3)+130.])
+def afis(P): return O3+(P*.5357+[2445.8,2860.5])*yk  # yakın çekim ızgarası -> 4-yildiz.jpg (3072x4096) -> dünya
 YA,YB=afis(Yp),afis(Yk); YM=(YA.min(0)+YA.max(0))/2
 _c={}
 def onb(k,f):
     if k not in _c: _c[k]=f()
     return _c[k]
 def duvar():
-    L=[n for n in sorted(os.listdir(PO)) if not n.startswith(('341','342'))]; L=[n for n in L if 'kontrast' not in n]; r=np.random.default_rng(7); r.shuffle(L)
-    C,Rw,w=16,14,190; g=Image.new('RGBA',(C*(w+70),Rw*(285+80)),(0,0,0,0)); D=ImageDraw.Draw(g); k=0
+    L=sorted(os.listdir(PO+'duvar')); r=np.random.default_rng(7); C,Rw,w=13,12,250; g=Image.new('RGBA',(C*320,Rw*413),(0,0,0,0)); T=[poster('duvar/'+n,w,40) for n in L]; son=[]
     for c in range(C):
-        of=(c%2)*170
         for y in range(Rw):
-            p=poster(L[k%len(L)],w,40); k+=1; g.alpha_composite(p,(c*260+48,min(y*365+20+of-85+85,g.height-286))) if y*365+20+of<g.height-286 else None
+            k=next(k for k in r.permutation(len(T)) if k not in son[-45:]); son.append(k); g.alpha_composite(T[k],(c*320+52,y*413+12+(c%2)*55))
     return Kat(g)
 def zemin(im,b): im[:]=b
 def sal(t,a=1,f=1): return a*(np.sin(t*2.1*f)+.5*np.sin(t*3.7*f+1))
@@ -95,7 +96,7 @@ def ust(t):  # 0 - 9.9 sn: makro, gönderi, kartlar
     # kamera
     z=np.exp(mix(np.log(13.5),0,eio(t,1.55,2.75))); k1=eio(t,1.55,2.75)
     cx=AX+sal(t,2.0)*(1-k1)+400*k1/z; cy=-118+14*t*(1-k1)+158*k1/z; roll=mix(.98+.05*t,0,k1)
-    T=[5.0,6.15,7.25,8.35]; hedef=[ky(i)+690 for i in range(4)]; v=0; tl=0
+    T=[5.0,6.15,7.25,8.35]; hedef=[ky(i)+600 for i in range(4)]; v=0; tl=0
     for a,h in zip(T,hedef):
         q=eio(t,a,a+.62); cy=mix(cy,h,q); v+=np.sin(np.pi*q)
     for i,a in enumerate(T):
@@ -124,12 +125,12 @@ def ust(t):  # 0 - 9.9 sn: makro, gönderi, kartlar
         if t<2.6: Pk=np.vstack([[AX-3,-420],Pk]) if k1<.4 else Pk
         serit(im,K,Pk,r,s0=0)
     for i in range(4):
-        if abs(cy-ky(i)-690)>2600: continue
+        if abs(cy-ky(i)-600)>2600: continue
         y=ky(i); a=kart_al*sm(t,4.35,4.6)
         if i<3: 
             if t>4.5: serit(im,K,asili((AX,ys[i+1]),(AX,ys[i+2]),t+i,20,hiz=hz),13)
-        koy(im,K,onb(f'k{i}',lambda:Kat(poster(KART[i][0],1000 if i<3 else 2000))),KX,y+130,KW,a); im[:]=cv2.GaussianBlur(im,(0,0),.16*K.z) if i==3 and K.z>5 and a>0 else im; koy(im,K,AV,AX-58,y-20,116,a)
-        yaz(im,K,KART[i][1],-310,y+24,74,al=a); yaz(im,K,'zaeestudio',-308,y-28,34,(170,168,176),'Inter-Medium',al=a)
+        koy(im,K,onb(f'k{i}',lambda:Kat(poster(KART[i][0],1100 if i<3 else 3072))),KX,y+130,KW,a); im[:]=cv2.GaussianBlur(im,(0,0),.16*K.z) if i==3 and K.z>5 and a>0 else im; koy(im,K,AV,AX-58,y-20,116,a)
+        yaz(im,K,KART[i][1],-310,y+27,68,al=a); yaz(im,K,'zaeestudio',-308,y-28,34,(170,168,176),'Inter-Medium',al=a)
     if t<6.2: koy(im,K,AV,AX-62,-242,124,a1 if t<3 else 1)
     if t<3.2: koy(im,K,AV,AX-26,124,52,a1*(1-sm(t,3.0,3.2)))
     elif t<4.9: koy(im,K,AV,AX-26,mix(124,ys[1]-26,eio(t,4.45,5.2)),52,1-sm(t,4.45,4.6))
@@ -160,12 +161,12 @@ def dikis(t):  # 12.25 - 14.3 zikzak
     a=sm(t,12.6,12.9); koy(im,K,AV,-460,-560,116,a); yaz(im,K,'zaeestudio',-315,-566,36,(170,168,176),'Inter-Medium',al=a); tx='Dikiş dikiş.'; yaz(im,K,tx[:int(kl((t-12.7)/.5)*len(tx)+.001)],-317,-520,92); return im
 def beyaz(t):  # 14.2 - 18.2
     im=np.empty((H,W,3),'f4'); im[:]=mix(.047,.925,sm(t,14.14,14.30))
-    k=e3(t,14.2,15.6); z=mix(2.6,.50,k)*(1+.05*(t-15.6)*(t>15.6)); q=eio(t,15.75,16.5); dal=eio(t,17.45,18.25); DW=4160; D=onb('duvar',duvar); Lh=14*365
+    k=e3(t,14.2,15.6); z=mix(2.1,.60,k)*(1+.05*(t-15.6)*(t>15.6)); q=eio(t,15.75,16.5); dal=eio(t,17.45,18.25); DW=4160; D=onb('duvar',duvar); Lh=12*413
     cy=mix(mix(-500,0,eio(t,14.0,14.6)),4200,q); z=mix(z,1,q); cy+=2300*dal; z*=1+.5*dal; K=Kam(mix(60-90*(t-14.2),0,q),cy,z,mix(mix(.0,-.20,k),0,q),ty=mix(mix(.1,.42,k),0,q),tx=mix(mix(0,.38,k),0,q))
     al=sm(t,14.14,14.30)
     if t<16.5:
-        for c in range(0,17):
-            X=-DW/2+c*260+14; serit(im,K,np.array([(X+7*np.sin(y*.004+c+t*2),y) for y in np.linspace(-Lh/2-100,Lh/2+150,60)]),4.2,SIY,ks=.1)
+        for c in range(0,14):
+            X=-DW/2+c*320+14; serit(im,K,np.array([(X+7*np.sin(y*.004+c+t*2),y) for y in np.linspace(-Lh/2-100,Lh/2+150,60)]),4.2,SIY,ks=.1)
         koy(im,K,D,-DW/2,-Lh/2,DW,al)
     if t>15.7:
         y=4200; 
