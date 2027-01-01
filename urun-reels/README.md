@@ -87,4 +87,4 @@ Boş pin saatleri (İstanbul, 31 Aralık 20:08): 2 Ocak 16:15 civarı ve sonras�
 
 ## Pinterest yavaşlaması (1 Ocak 2027 gecesi, "reels Pinterest" sohbeti iletti)
 Kullanıcı: "Şimdi herkes yavaşlasın Yarın sabah 09.00'da tekrar herkes kendi hızına dönsün". Yavaşlama yalnız 1 Ocak 09:00'a kadardı; sonra normal hız: her Reels'e 1 pin + günlük bere, diğer pinlerle en az 10 dk ara. deferred / rate_limited pini yeniden gönderme. 019 (2 Ocak 14:17) ve 020 (2 Ocak 15:23) pinleri yerinde kalır.
-Pinterest takvimi 1 Ocak 09:05'te 6 Ocak'a kadar dolu (10 dk kuralıyla). Ayrılan boş saatler, 6 Ocak İstanbul: 021 = 08:20 (planlandı), 022 = 10:15, 1 Ocak beresi = 11:20, 023 = 12:18. Önce list_schedules'a bak; daha erken boşluk açılırsa onu kullan.
+Pinterest takvimi 1 Ocak 09:05'te 6 Ocak'a kadar dolu (10 dk kuralıyla). Ayrılan boş saatler, 6 Ocak İstanbul: 021 = 08:20 (planlandı), 022 = 10:15, 1 Ocak beresi = 18:25 (planlandı), 023 = 12:13. Önce list_schedules'a bak; daha erken boşluk açılırsa onu kullan.
