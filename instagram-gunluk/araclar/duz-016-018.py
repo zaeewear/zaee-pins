@@ -15,3 +15,8 @@ for k,f in (('jp0',.13),('bk0',.10),('dv0',0),('bh0',0)):
   if f:
     r=np.where(m[int(t+(b-t)*.14)]>128)[0];m[t:int(t+(b-t)*f),r[0]:r[-1]]=255
   a.putalpha(Image.fromarray(m));a.save(f'cut/{k}k.png')
+# dk0: soluk sağ el, aynı pozdaki de0 maskesiyle tamamlanır
+a=Image.open('cut/dk0.png');m=np.asarray(a.getchannel('A')).copy();d=np.asarray(Image.open('cut/de0.png').getchannel('A').resize(a.size))
+ys=np.where((m>40).any(1))[0];t,b=ys[0],ys[-1];e=int(t+(b-t)*.32)
+m[:e]=np.maximum(m[:e],d[:e]);top=m[:e];top[top>45]=255
+a.putalpha(Image.fromarray(m));a.save('cut/dk0k.png')

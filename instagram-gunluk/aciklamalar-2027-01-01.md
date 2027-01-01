@@ -27,7 +27,7 @@ zaeegiyim.com.tr
 #zaee #trikokazak #oversizetriko #kışkombini
 
 ## 018
-Bol paça jean mi arıyorsun? Siyahı da var, kiremiti de, kamuflajı da 👀
+Bol paça jean mi arıyorsun? Kobalt mavisi de var, kiremiti de, kamuflajı da 👀
 
 1. ZAEE Denim Baggy Kalıp Jean Pantolon, 1.099,99 TL
 2. Ballon Fit Jean, 1.199 TL
