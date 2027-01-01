@@ -94,7 +94,7 @@ def ust(t):  # 0 - 9.9 sn: makro, gönderi, kartlar
     im=np.empty((H,W,3),'f4'); im[:]=(.047,.039,.039)
     # kamera
     z=np.exp(mix(np.log(13.5),0,eio(t,1.55,2.75))); k1=eio(t,1.55,2.75)
-    cx=mix(AX+sal(t,2.0)*(1-k1),0,k1); cy=mix(-118+14*t,40,k1); roll=mix(.98+.05*t,0,k1)
+    cx=AX+sal(t,2.0)*(1-k1)+400*k1/z; cy=-118+14*t*(1-k1)+158*k1/z; roll=mix(.98+.05*t,0,k1)
     T=[5.0,6.15,7.25,8.35]; hedef=[ky(i)+690 for i in range(4)]; v=0; tl=0
     for a,h in zip(T,hedef):
         q=eio(t,a,a+.62); cy=mix(cy,h,q); v+=np.sin(np.pi*q)
@@ -155,8 +155,8 @@ def yildizs(t):  # 10.5-12.3
 def dikis(t):  # 12.25 - 14.3 zikzak
     im=np.empty((H,W,3),'f4'); im[:]=(.047,.039,.039); x0=1240*(1-eio(t,11.95,12.55)); ck=eio(t,13.95,14.5); K=Kam(-x0,ck*1500,1+.10*sm(t,12.4,14.2),.03*np.sin(t*1.3)-.05,ty=.22-.16*sm(t,12.3,14.2))
     n=15; X=np.linspace(-430,430,n); am=np.array([150+105*np.sin(i*1.7)*np.cos(i*.9+t*4.2) for i in range(n)]); amp=e3(t,12.45,13.3)
-    Z=[(-1600,40),(-600,40)]+[(X[i],(-1)**i*am[i]*amp*sm(t,12.45+i*.035,12.75+i*.035)+10) for i in range(n)]+[(600,40),(1600,40)]
-    P=yuvarla(Z,26); L=boy(P); P,s0=dilim(P,0,L*mix(.58,1,eio(t,12.1,13.5))); serit(im,K,P,17,s0=s0)
+    Z=[(-3200,40),(-600,40)]+[(X[i],(-1)**i*am[i]*amp*sm(t,12.45+i*.035,12.75+i*.035)+10) for i in range(n)]+[(600,40),(1600,40)]
+    P=yuvarla(Z,26); L=boy(P); P,s0=dilim(P,0,mix(1250,L,sm(t,11.9,12.75))); serit(im,K,P,17,s0=s0)
     a=sm(t,12.6,12.9); koy(im,K,AV,-460,-560,116,a); yaz(im,K,'zaeestudio',-315,-566,36,(170,168,176),'Inter-Medium',al=a); tx='Dikiş dikiş.'; yaz(im,K,tx[:int(kl((t-12.7)/.5)*len(tx)+.001)],-317,-520,92); return im
 def beyaz(t):  # 14.2 - 18.2
     im=np.empty((H,W,3),'f4'); im[:]=mix(.047,.925,sm(t,14.14,14.30))
@@ -165,7 +165,7 @@ def beyaz(t):  # 14.2 - 18.2
     al=sm(t,14.14,14.30)
     if t<16.5:
         for c in range(0,17):
-            X=-DW/2+c*260+14; serit(im,K,np.array([(X+7*np.sin(y*.004+c+t*2),y) for y in np.linspace(-Lh/2-100,4020 if c==8 else Lh/2+150,60)]),4.2 if c!=8 else 9,SIY,ks=.1)
+            X=-DW/2+c*260+14; serit(im,K,np.array([(X+7*np.sin(y*.004+c+t*2),y) for y in np.linspace(-Lh/2-100,Lh/2+150,60)]),4.2,SIY,ks=.1)
         koy(im,K,D,-DW/2,-Lh/2,DW,al)
     if t>15.7:
         y=4200; 
@@ -201,7 +201,7 @@ def sahne(t):
     if t<18.0: return beyaz(t)
     return son(t)
 def kare(t):
-    dt=.5/FPS; a=sahne(t); b=sahne(t+dt); d=float(np.abs(cv2.resize(a,(270,480))-cv2.resize(b,(270,480))).mean()); n=3 if d<.004 else 5 if d<.012 else 9 if d<.03 else 14
+    dt=.5/FPS; a=sahne(t); b=sahne(t+dt); d=float(np.abs(cv2.resize(a,(270,480))-cv2.resize(b,(270,480))).mean()); n=3 if d<.004 else 5 if d<.012 else 10 if d<.022 else 30
     o=a+b
     for i in range(1,n-1): o+=sahne(t+dt*i/(n-1))
     o/=n; r=np.random.default_rng(int(t*1000)); g=cv2.resize(r.standard_normal((H//2,W//2)).astype('f4'),(W,H)); return (np.clip(o*VIN+g[...,None]*.006,0,1)*255+.5).astype('u1')
