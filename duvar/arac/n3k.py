@@ -1,0 +1,11 @@
+from ev import *
+random.seed(1361)
+duvar('dark_wood',1.3,(.20,.60),.45,.62,.6,kab=.08)
+grup(lambda:defter('k3def.png',.186,.264,(.012,.012,.014)),.055,-.128,.0004,-7)
+e=grup(lambda:dizustu('k3ekran.png',(.62,.62,.64),114,1.0),-.085,.172,.0004,9)
+kupa(.262,.085,40,'imza-k.png',(.030,.030,.032))
+kursun(-.190,-.130,100,(.02,.02,.022),.0004,L=.16)
+makas(-.250,-.240,118,z=.0006,L=.105)
+for i,(x,y,r_,c) in enumerate(((-.262,-.060,76,(.02,.02,.022)),(-.270,-.005,96,(.40,.40,.42)))):makara(x,y,c,r_,True,z=.0004,H=.046,R0=.0118)
+area((1.2,.9,1.1),(0,0,0),.7,.7,21,(1,.97,.93),False);isik('photo_studio_loft_hall',.44,.9)
+cek3([(e,'k3ekran.png')],(-.020,-.66,.80),(.000,-.012,.028),45,roll=float(os.environ.get('RO','2')),exp=float(os.environ.get('EX','.22')),f=9)

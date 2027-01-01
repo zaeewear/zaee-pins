@@ -1,0 +1,26 @@
+exec(open('k1_ort.py').read())
+g=lambda p:[k for k in J if k.startswith(p)][0]
+def k96():
+    W,H=2700,3350;z=Kagit(W,H,seed=961);h=koy(z,g('motive-2m'),105,1560,600,720,-.6,-.5,21)
+    z.yazi('motive 2M',150,110,250,rot=-2,kal=700,koyu=1);z.cizgi([(160,440),(600,405),(1080,380)],6,.95,tek=2);z.logo(lg,2150,170,390)
+    z.yazi('kapüşon\niki kat',120,700,118,rot=-2) if 0 else z.yazi('sırtta tek\nbüyük yıldız',110,1180,118,rot=-2);z.cizgi([(560,1330),(760,1420),(1080,1500)],5,.8,ok=True)
+    z.yazi('taşlar sık,\ngümüş',2220,2230,118,rot=2);z.cizgi([(2260,2210),(2120,2030),(1640,1700)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((240,240,238),'beyaz'),((24,24,27),'siyah'),((112,20,36),'bordo'),((26,34,66),'lacivert'))):z.boya(190+i*610,2790,400,150,c,60+i);z.yazi(n,220+i*610,2990,96)
+    son(z,'k96','p2.jpg')
+def k97():
+    W,H=3350,2700;z=Kagit(W,H,seed=972)
+    koy(z,g('vintage-baskili-over'),100,1420,270,620,-.6,-.5,41);koy(z,g('vintage-baskili-over'),108,1120,1980,1080,-.6,-.5,42)
+    z.yazi('vintage baskı',150,95,250,rot=2,kal=700,koyu=1);z.cizgi([(160,400),(600,385),(1290,345)],6,.95,tek=2);z.logo(lg,2790,130,400)
+    z.yazi('gazoz kapağı',1830,520,122,rot=2);z.cizgi([(1900,690),(1750,900),(1230,1230)],5,.8,ok=True)
+    z.yazi('zümrüt yeşili',2300,830,112,rot=-1);z.cizgi([(2560,960),(2570,1000),(2560,1060)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((230,104,40),'turuncu'),((34,62,86),'lacivert'),((244,226,180),'krem'))):z.boya(260+i*560,2290,380,140,c,70+i);z.yazi(n,290+i*560,2470,92)
+    son(z,'k97','p3.jpg')
+def k98():
+    S='star-arc-baskili-oversize-tisort';W,H=3350,2700;z=Kagit(W,H,seed=983)
+    koy(z,S,3,1660,180,640,-.6,-.5,51);koy(z,S,0,1060,2130,1330,-.6,-.5,52)
+    z.yazi('star arc',150,95,250,rot=2,kal=700,koyu=1);z.cizgi([(160,400),(500,385),(850,360)],6,.95,tek=2);z.logo(lg,2790,130,400)
+    z.yazi('beş yıldız,\nyay gibi dizili',2030,560,122,rot=2);z.cizgi([(2010,680),(1850,740),(1400,1100)],5,.8,ok=True)
+    z.yazi('beyazda aynı kırmızı',2210,1140,104,rot=-1)
+    for i,(c,n) in enumerate((((160,24,30),'kırmızı'),((24,24,27),'siyah'),((240,240,238),'beyaz'))):z.boya(900+i*420,2400,300,130,c,80+i)
+    son(z,'k98','p4.jpg')
+{'96':k96,'97':k97,'98':k98}[sys.argv[1]]()

@@ -12,5 +12,7 @@ Kıyafet rengi yalnız temiz duruyorsa değişir. Kişinin üstündeki için "ZA
 | 6 | Eye of Horus eşofman, halı (4 Ocak) | Pexels 9052854 |
 | 7 | Arabic Art hoodie, kitaplı masa (5 Ocak) | Pexels 8085940 |
 | 8 | Chérie Coffee Club tişört, beton zemin (5 Ocak) | Pexels 5186355 |
+| 9 | Pano desen triko kazak, koyu ahşap (5 Ocak) | Pexels 7592171 |
+| 10 | 2M Motive taşlı tişört, elde kâğıt (5 Ocak) | Pexels 7148032 |
 
 Kullanılmayacak: Pexels 6282079 (dikeye çevrilince kafa yan yatmış duruyor), 8423081 (çocuk).
