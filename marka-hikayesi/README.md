@@ -14,3 +14,8 @@ Müzik: TRG Banks, "Above Birmingham" (CC0). Seslendirme yapay zekâ. Kurgu dosy
 
 ## İngilizce film (zaee-brand-film-en.mp4)
 46 sn. Fotoğraflar söze göre seçildi, karartma efektleri `film3/kur3.py` içinde (`karart`). Mağaza adları Türkçe ses kaydından. Müzik ikinci filmle aynı. Paylaşılmadı.
+
+## Sinematik film (zaee-sinematik-film.mp4)
+63 sn, Türkçe, 24 kare, sinema bantlı. Sahne listesi `film4/plan.py`, görüntü `kare.py`, ses `ses.py`, fotoğraf derinliği `derin.py`.
+Görüntüler kendi çekimlerimiz ve hesaplarımızdaki videolar; iki dans sahnesi işbirliği videolarından (`pr-videolari` 15 ve 32).
+Müzik: Monplaisir, "Belano" (CC0). Seslendirme yapay zekâ, efektler `ses.py` içinde üretildi. Paylaşılmadı.
