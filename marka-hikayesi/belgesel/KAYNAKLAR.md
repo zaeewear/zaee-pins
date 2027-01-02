@@ -43,7 +43,7 @@ Filmdeki bütün görüntüler gerçek çekim. Yapay zekâ ile yapıldığını 
 - Müzik: "At The Count", Broke For Free, Slam Funk albümü. **CC BY 3.0: paylaşırken isim yazmak zorunlu.**
   Açıklamaya eklenecek satır: `Müzik: "At The Count", Broke For Free (CC BY 3.0) · freemusicarchive.org`
   Parça yeniden kurgulandı (bölüm sırası değişti).
-- Sesler: dikiş ve nakış makinesi ile cadde sesi senin videolarından. Kalan efektler FSD50K arşivindeki CC0 kayıtlar (freesound no: 394913, 260122, 421168, 402238, 402204, 402203, 402262, 402209, 398412, 403069, 389548, 397609, 397608, 414820, 388477, 388479, 428569, 431211); vuruşlar sentez.
+- Sesler: dikiş ve nakış makinesi ile cadde sesi senin videolarından. Kalan efektler FSD50K arşivindeki CC0 kayıtlar (freesound no: 394913, 260122, 421168, 402238, 402204, 402203, 402262, 402209, 398412, 403069, 389548, 397609, 414820, 388477, 388479, 428569, 431211); vuruşlar sentez.
 - Yazı tipi: Archivo (SIL Open Font License).
 - Bilgiler: zaeegiyim.com.tr Hakkımızda ve İletişim sayfaları.
 
