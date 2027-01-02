@@ -5,7 +5,10 @@ from PIL import Image
 import m
 from m import G,P,poly,aff,over,head
 from scipy.ndimage import binary_fill_holes,gaussian_filter1d
-U={'024':dict(on='rs_on',dx=-11,ar='rs_ar',jean='gri',ac=1.0,V=[(510,430),(520,467),(530,487),(550,510),(577,524),(610,529),(640,525),(670,510),(687,493),(700,467),(711,430)],ad='Script Raglan Uzun Kollu Tişört'),
+U={'027':dict(on='m2_on',boyun=22,kap=(378,.5),fh=1145,ar='m2_ar',jean='buz',ac=.8,V=[(360,300),(400,358),(439,404),(476,444),(510,482),(516,485),(521,487),(527,485),(534,482),(565,450),(600,410),(630,375),(668,328),(684,300)],ad='2M Motive Taşlı Oversize Zip Hoodie'),
+   '028':dict(on='vb_on',dx=-12,boyun=22,kap=(575,.5),fh=1135,ar='vb_ar',jean='gri',ac=.93,V=[(437,485),(461,519),(500,563),(537,597),(571,631),(600,657),(612,670),(622,684),(631,687),(641,683),(652,669),(673,645),(707,611),(751,568),(786,534),(818,485)],ad='VNM Nakışlı Cropped Zip Hoodie'),
+   '029':dict(on='kw_on',golge=900,boyun=22,kap=(395,.5),fh=1145,ar='kw_ar',jean='buz',ac=.8,aca=1.0,V=[(371,302),(391,341),(422,380),(459,418),(490,450),(510,472),(526,498),(533,503),(540,498),(553,472),(600,421),(637,385),(675,343),(690,305)],ad='ZAEE Kışlık Double Zip Hoodie'),
+   '024':dict(on='rs_on',dx=-11,ar='rs_ar',jean='gri',ac=1.0,V=[(510,430),(520,467),(530,487),(550,510),(577,524),(610,529),(640,525),(670,510),(687,493),(700,467),(711,430)],ad='Script Raglan Uzun Kollu Tişört'),
    '025':dict(on='zl_on',dx=-12,boyun=22,kap=(500,.5),fh=1135,ar='zl_ar',jean='buz',ac=.93,V=[(427,440),(480,500),(540,562),(583,600),(594,612),(602,616),(610,612),(620,600),(640,580),(673,543),(700,520),(740,480),(777,440)],ad='ZAEE Basic Cropped Zip Hoodie'),
    '026':dict(on='kt_on',golge=1480,boyun=22,kap=(440,.5),fh=1145,ar='kt_ar',jean='gri',ac=.8,V=[(457,343),(477,377),(507,407),(550,443),(587,480),(620,517),(643,543),(653,550),(661,553),(670,550),(682,543),(703,517),(733,487),(763,457),(793,430),(830,390),(857,353)],ad='Premium Kontrast Dikişli Oversize Zip Hoodie'),
    '021':dict(on='sc_on',golge=1300,dx=-12,boyun=22,kap=(575,.5),fh=1135,ar='sc_ar',jean='gri',ac=1.0,V=[(450,515),(500,565),(551,622),(590,655),(621,677),(637,690),(652,680),(672,668),(720,622),(775,565),(825,512)],ad='Star Nakışlı Cropped Zip Hoodie'),
@@ -29,7 +32,7 @@ U={'024':dict(on='rs_on',dx=-11,ar='rs_ar',jean='gri',ac=1.0,V=[(510,430),(520,4
    '014':dict(on='mb_on',ar='mb_ar',jean='gri',ac=1.0,V=[(372, 310), (400, 340), (425, 366), (450, 397), (480, 432), (505, 464), (518, 482), (527, 485), (538, 482), (547, 464), (575, 434), (607, 397), (640, 355), (670, 312), (688, 285)],ad='2M Motive Taşlı Oversize Zip Hoodie'),
    '015':dict(on='dt_on',dx=-11,ar='dt_ar',jean='buz',ac=.8,V=[(466, 382), (470, 400), (480, 421), (500, 445), (520, 455), (540, 461), (560, 463), (580, 461), (600, 455), (620, 445), (642, 421), (652, 400), (656, 382)],ad='Diş Desenli Oversize Triko Kazak'),
    '012':dict(on='rg_on',dx=-11,ar='rg_ar',jean='gri',ac=1.0,V=[(507,424),(512,450),(529,481),(560,512),(607,523),(653,515),(693,484),(708,450),(710,424)],ad='Script Raglan Uzun Kollu Tişört')}
-DAR={'kp_on':3,'kp_ar':3}   # kenarda beyaz iz kalırsa kaç piksel daha içeriden kesilsin
+DAR={'kw_ar':1,'kp_on':3,'kp_ar':3}   # kenarda beyaz iz kalırsa kaç piksel daha içeriden kesilsin
 def kes(n,ac,S=2.,golge=False):
     im=Image.open(f'k/{n}.png'); src=np.asarray(Image.open(f'k/{n}_3840.webp').convert('RGB')).astype('f4'); a=np.asarray(im.getchannel('A')).astype('f4')/255
     nw=(src.min(-1)<243)|(a>.5); lab=cv2.connectedComponentsWithStats(nw.astype('u1')); big=lab[1]==1+lab[2][1:,4].argmax()
@@ -111,7 +114,7 @@ def figur(u,S=2.):
     return crop(B,A)
 def yap(no):
     import y,d; u=U[no]; Z=d.Z
-    d.I.update({'on':crop(*kes(u['on'],u['ac'],golge=u.get('golge',False))),'ar':crop(*kes(u['ar'],u['ac'],golge=u.get('golge',False))),'F2':figur(u)})
+    d.I.update({'on':crop(*kes(u['on'],u['ac'],golge=u.get('golge',False))),'ar':crop(*kes(u['ar'],u.get('aca',u['ac']),golge=u.get('golge',False))),'F2':figur(u)})
     B=d.bg(222,(3,1,-4),.79,13,9); y.logo(B,64,232,952); h=lambda k,w:w*d.I[k].height/d.I[k].width; w=404; gap=48; t=500+max(0,(970-h('ar',w)-h('on',w)-gap)/2)
     d.put(B,'ar',266,t,w=w); d.put(B,'on',266,t+h('ar',w)+gap,w=w); fh=u.get('fh',1160); d.put(B,'F2',794+u.get('dx',0),1460-fh,h=fh,fig=True)
     y.yaz(B,64,1540,u['ad'],y.F('i',30,100,600)); y.yaz(B,1016,1540,y.SITE,y.F('i',27,100,400),y.SOFT,'rs'); B.convert('RGB').save(f'k/{no}.png',compress_level=3); print(no,h('ar',w),h('on',w),t)
