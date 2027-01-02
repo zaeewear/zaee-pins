@@ -47,16 +47,18 @@ Kaydırmalılara ek, günde 1 bere pini, yalnız Pinterest. 12:20 çalışmasın
 - 30 Aralık: Signature Taşlı (bordo).
 - 31 Aralık: Zstudio Siyah ve Şeker Pembesi (pin 6 Ocak 09:33).
 - 1 Ocak: Star Pembe ve taşlı Pembe 02.
+- 2 Ocak: Signature Bordo ve Star Bordo (pin 7 Ocak 23:45).
 
 ## Hazır bekleyenler
-Hazır bekleyen yok. 1 Ocak'ın üç kaydırmalısı, Reels'i ve beresi tamam. Sıradaki numara 019; 2 Ocak Reels şarkısı Phonk olmasın. n8n çağrıları bazen izin ekranında takılıyor: çağrı çalışmadıysa son gönderilere bakıp yeniden gönder.
-- Sıradaki yeni no 019.
+2 Ocak: 019 çıktı. Kalan konular: 020 (16:00) uzun kollu tişört: 1024 Raglan, 1088 Script Raglan, 1104 VNM Flame, 1083 Be Different. 021 (19:00) ceket ve mont: 1060 şişme mont, 1067 Biker deri, 138 yağmurluk, 783 worker, gerekirse 1080 kot ceket (cepteki turuncu etikete yakından bak). Akşam Reels'i Phonk olmasın.
+318 Biye Geçişli Deri Ceket'te Nike işareti var, kullanma.
+- Sıradaki yeni no 020.
 
 **YAZI DİLİ (kullanıcı, 1 Ocak 2027):** "yazıları daha güzel daha ürün odaklı yap örnek Taşlı eşofman mı arıyosun gibi ... saçma sapan yazılar yazma biraz merak uyandırsın". Başlıkta ürünün türü geçsin; aranan şeyi sor ya da üründe gerçekten görünen bir detayla merak uyandır. Ürünü anlatmayan espri yok. Bere, Reels ve pinlerde de böyle.
 998 yamalı jean'de başka marka ve karakter logoları var, kullanma.
 
 **Pinterest durumu (1 Ocak 12:30):** PinBridge açık. Silinen pin 6 (artarsa dur, kullanıcıya yaz). Hesap saatte yaklaşık 8 pin kaldırıyor; takvim 5 Ocak'a kadar dolu, o yüzden pinler yalnız 10 dakika kuralına uyan boş yerlere konur. 31 Aralık'ın 22 pini ve 1 Ocak beresi sıraya girdi (1 Ocak 22:27 - 6 Ocak 21:15).
-016, 017 ve 018'in bütün sayfaları sırada (1 Ocak 21:27 - 7 Ocak 22:25). 8 Ocak'tan sonrası şimdilik boş.
+016, 017 ve 018'in bütün sayfaları sırada (1 Ocak 21:27 - 7 Ocak 22:25). 019'un pinleri ve 2 Ocak beresi 6 Ocak 07:45 - 8 Ocak 20:25. Takvim çok dolu (günde yaklaşık 150 pin, bütün sohbetler); ilk rahat boşluklar 8-10 Ocak. list_schedules 200'er sayfa sayfa okunmalı, yoksa dolu saat boş görünür.
 Ürün seçerken sayfanın `<title>` etiketine ve adresine de bak: adı temizlenmiş bazı ürünlerde hâlâ "(Ön Sipariş)" yazıyor (938, 939, 1048), bunları kullanma. Verona gömlekte başka marka nakışı var, kullanma.
 30 Aralık sabahı silinen 4 logo pinini (balık, selçuk, kedi, simit) kullanıcı kendisi sildi: "Ben sildim onlar kötüydü". Pinlemeye engel değil.
 29 Aralık'ta Pinterest gün boyu rate_limited verdi (hesap saatte yaklaşık 8 pin kaldırıyor, bütün sohbetler toplam). Kapak gönderiden sonra, kalan sayfalar geceye, boş dakikalara sıralandı. Pin sıralamadan önce o saatlerin yoğunluğuna bak.
@@ -86,3 +88,4 @@ Hazır bekleyen yok. 1 Ocak'ın üç kaydırmalısı, Reels'i ve beresi tamam. S
 - 017, 1 Ocak 2027: https://www.instagram.com/p/DhqEI2LChhV/
 - 018, 1 Ocak 2027: https://www.instagram.com/p/DhqabXsig2K/
 - 016 Reels, 1 Ocak 2027 (Phonk 643389928404502): https://www.instagram.com/reel/DhqaZ60R0yy/
+- 019, 2 Ocak 2027: https://www.instagram.com/p/DhsHh8slGHn/
