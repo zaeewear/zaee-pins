@@ -554,7 +554,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaee-parfume-koleksiyonu",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/126-2-zaee-parfume-koleksiyonu-yesil.jpg",
   "idempotency_key": "zaee-t4-126-2",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-01T22:55+03:00"
  },
  {
@@ -634,7 +634,7 @@
   "link_url": "https://zaeegiyim.com.tr/dragon-nakisli-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/329-3-dragon-nakisli-ayarlanabilir-paca-baggy-esofman-al-lacivert.jpg",
   "idempotency_key": "zaee-t5-329-3",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-01T23:55+03:00"
  },
  {
@@ -771,7 +771,7 @@
   "link_url": "https://zaeegiyim.com.tr/premium-tasli-gumus-bileklik",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/201-2-premium-tasli-gumus-bileklik-desen-02.jpg",
   "idempotency_key": "zaee-t4-201-2",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T09:43+03:00"
  },
  {
@@ -885,7 +885,7 @@
   "link_url": "https://zaeegiyim.com.tr/basic-ayarlanabilir-paca-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/047-1-basic-ayarlanabilir-paca-baggy-esofman-alti-gri.jpg",
   "idempotency_key": "zaee-t4-047-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T03:09+03:00"
  },
  {
@@ -1798,7 +1798,7 @@
   "link_url": "https://zaeegiyim.com.tr/dugmeli-uzun-kollu-premium-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/335-2-dugmeli-uzun-kollu-premium-tisort-beyaz.jpg",
   "idempotency_key": "zaee-t5-335-2",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T00:25+03:00"
  },
  {
@@ -2059,7 +2059,7 @@
   "link_url": "https://zaeegiyim.com.tr/eye-of-horus-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/034-3-eye-of-horus-nakisli-ayarlanabilir-paca-premi-bordo.jpg",
   "idempotency_key": "zaee-t4-034-3",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T07:37+03:00"
  },
  {
@@ -2408,7 +2408,7 @@
   "link_url": "https://zaeegiyim.com.tr/baskili-oversize-zipp-hoodie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/369-1-nocturnal-tribal-zipp-hoodie-siyah.jpg",
   "idempotency_key": "zaee-t5-369-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T04:20+03:00"
  },
  {
@@ -2475,7 +2475,7 @@
   "link_url": "https://zaeegiyim.com.tr/star-arc-baskili-oversize-tisort",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/132-1-star-arc-baskili-oversize-tisort-beyaz.jpg",
   "idempotency_key": "zaee-t4-132-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-01T18:18+03:00"
  },
  {
@@ -2498,7 +2498,7 @@
   "link_url": "https://zaeegiyim.com.tr/samuray-nakisli-oversize-double-zip-hoodie",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/5/388-1-samuray-nakisli-oversize-double-zip-hoodie-siyah.jpg",
   "idempotency_key": "zaee-t5-388-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-01T21:55+03:00"
  },
  {
@@ -2600,7 +2600,7 @@
   "link_url": "https://zaeegiyim.com.tr/zaeestudio-logo-oversize-t-shirt",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/148-1-zaeestudio-logo-oversize-t-shirt-beyaz.jpg",
   "idempotency_key": "zaee-t4-148-1",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T06:20+03:00"
  },
  {
@@ -2866,7 +2866,7 @@
   "link_url": "https://zaeegiyim.com.tr/racer-nakisli-ayarlanabilir-paca-premium-baggy-esofman-alti",
   "image_url": "https://raw.githubusercontent.com/zaeewear/zaee-pins/main/tasarimlar/4/099-4-racer-nakisli-ayarlanabilir-paca-premium-bagg-pembe.jpg",
   "idempotency_key": "zaee-t4-099-4",
-  "yayinlandi": false,
+  "yayinlandi": true,
   "planlandi": "2027-01-02T08:55+03:00"
  },
  {
