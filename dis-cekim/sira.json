@@ -1,11 +1,50 @@
 [
  {
+  "foto": "DhqTO7bu3od",
+  "gonderi": "DhqTTIDDrSS",
+  "no": 1,
+  "tarih": 1798823246,
+  "aciklama": "Track Star Baggy Eşofman Altı Hem Online Hem Mağazalarımızda.\n\n#zaeewear #streetwear #baggysweatpants",
+  "durum": "bekliyor",
+  "baslik": "Track Star Baggy Eşofman, Siyah ve Gri Yan Yana | ZAEE",
+  "pin_aciklama": "Yan dikiş boyunca dört şerit, sol bacakta küçük yıldız. Siyahta şeritler koyu gri, gride beyaz.\n\n#zaee #streetwear #trackstar #baggyeşofman #sweatpants",
+  "alt_metin": "Black and grey baggy sweatpants with four side stripes and a small star laid side by side on a concrete floor",
+  "link": "https://zaeegiyim.com.tr/track-star-baggy-esofman-alti",
+  "kaynak": "instagram",
+  "hazir": true,
+  "stokta": true
+ },
+ {
+  "foto": "DhqTO_EOME_",
+  "gonderi": "DhqTTIDDrSS",
+  "no": 2,
+  "tarih": 1798823246,
+  "aciklama": "Track Star Baggy Eşofman Altı Hem Online Hem Mağazalarımızda.\n\n#zaeewear #streetwear #baggysweatpants",
+  "durum": "bekliyor",
+  "baslik": "Track Star Eşofman, Şerit ve Yıldız Detayı | ZAEE",
+  "pin_aciklama": "Yakından bakınca şeritlerin belden aşağı aynı çizgide indiği görülüyor. Bel lastikli ve bağcıklı.\n\n#zaee #streetwear #trackstar #eşofman #detay",
+  "alt_metin": "Close view of black and grey striped sweatpants with star logo and drawstring waist on concrete",
+  "link": "https://zaeegiyim.com.tr/track-star-baggy-esofman-alti",
+  "kaynak": "instagram",
+  "hazir": true,
+  "stokta": true
+ },
+ {
+  "foto": "DhqTO_3u9tG",
+  "gonderi": "DhqTTIDDrSS",
+  "no": 3,
+  "tarih": 1798823246,
+  "aciklama": "Track Star Baggy Eşofman Altı Hem Online Hem Mağazalarımızda.\n\n#zaeewear #streetwear #baggysweatpants",
+  "durum": "atlandi",
+  "not": "aynı gönderideki kareye çok benziyor"
+ },
+ {
   "foto": "Dhp7eVJOrtn",
   "gonderi": "Dhp7gn1DvE7",
   "no": 1,
   "tarih": 1798810774,
   "aciklama": "Art on Your Back. Attitude in Every Step.\n\n#zaee #streetwear",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "baslik": "Siyah Desert Soul Hoodie, Sırtta Deve Nakışı | ZAEE",
   "pin_aciklama": "Sırtta kırmızı örtülü deve, üstünde uçan kuşlar. Altta sarı script nakışlı siyah eşofman var.\n\n#zaee #streetwear #desertsoul #nakış #hoodie",
   "alt_metin": "Two people seen from behind in black hoodies with an embroidered camel scene and black sweatpants with yellow script, walking on a stone plaza",
@@ -13,7 +52,8 @@
   "asset_id": "dfcdc8db-6748-4817-a9ca-663f271ccdcf",
   "kaynak": "instagram",
   "hazir": true,
-  "stokta": true
+  "stokta": true,
+  "plan": "2027-01-02T09:50:00+03:00"
  },
  {
   "foto": "Dhp7ebbOD9g",
@@ -1013,7 +1053,7 @@
  {
   "foto": "8060106b-448d-4eec-9d56-f7e18390e92d",
   "kaynak": "site",
-  "durum": "planlandi",
+  "durum": "yayinlandi",
   "hazir": true,
   "urun": "STARFANG Premium Oversize Hoodie (Siyah)",
   "stokta": true,
@@ -1022,7 +1062,8 @@
   "alt_metin": "Two models hiding their faces under black hoodies with white star and flame graphics",
   "link": "https://zaeegiyim.com.tr/starfang-premium-oversize-hoodie?vid=2a4d6bf7-6f50-432d-8998-112d2c6acb85",
   "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/8060106b-448d-4eec-9d56-f7e18390e92d/3840/image_3840.webp",
-  "plan": "2027-01-01T11:21:00+03:00"
+  "plan": "2027-01-01T11:21:00+03:00",
+  "pin": "984247693589880325"
  },
  {
   "foto": "992bfb1b-bc9f-4ec9-8fbf-78ddb55491ba",
@@ -1099,7 +1140,7 @@
  {
   "foto": "15c728df-364b-4092-9b07-8bcfb1a3a98c",
   "kaynak": "site",
-  "durum": "planlandi",
+  "durum": "yayinlandi",
   "hazir": true,
   "urun": "Star Oversize Acıd Wash Zipp Hoodie (Siyah)",
   "stokta": true,
@@ -1108,7 +1149,8 @@
   "alt_metin": "Model in a charcoal acid wash star zip hoodie with another model in navy by a car behind",
   "link": "https://zaeegiyim.com.tr/star-oversize-acid-wash-zipp-hoodie?vid=672e462a-a09d-4c58-ad1d-1d71cd4d0820",
   "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/15c728df-364b-4092-9b07-8bcfb1a3a98c/3840/image_3840.webp",
-  "plan": "2027-01-01T15:35:00+03:00"
+  "plan": "2027-01-01T15:35:00+03:00",
+  "pin": "984247693589877068"
  },
  {
   "foto": "aa20168f-b114-4ed8-899b-070e76e1a458",
@@ -1128,7 +1170,7 @@
  {
   "foto": "7eecdad9-ab35-4468-b7ac-90c35663ae9a",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Pano Desen Oversize Premium Triko Kazak (Pembe)",
   "stokta": true,
@@ -1136,7 +1178,8 @@
   "pin_aciklama": "Pembe örgü, beyaz graffiti harfler. Bir kombin siyah denimle, diğeri siyah eşofmanla.\n\n#zaee #streetwear #kazak #pembe #triko",
   "alt_metin": "Two models in pink oversize sweaters with white graffiti lettering beside a white van",
   "link": "https://zaeegiyim.com.tr/oversize-premium-triko-kazak?vid=df1c0d82-281e-4679-a532-d191fe348d69",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/7eecdad9-ab35-4468-b7ac-90c35663ae9a/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/7eecdad9-ab35-4468-b7ac-90c35663ae9a/3840/image_3840.webp",
+  "plan": "2027-01-02T16:40:00+03:00"
  },
  {
   "foto": "661a8fd3-5809-4a5c-bb60-3d80e2b9bb59",
@@ -1368,7 +1411,7 @@
  {
   "foto": "244d43e0-e595-4e77-a2fc-38e8ef0e1a25",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Star Taşlı Oversize Premium Zipp Hoodie (Bordo)",
   "stokta": true,
@@ -1376,12 +1419,13 @@
   "pin_aciklama": "Yıldızlar kapüşondan etek ucuna kadar bütün sırta dağılıyor. Siyah kumaş, bordo taşlar.\n\n#zaee #streetwear #taşlıhoodie #bordo #sırtdetayı",
   "alt_metin": "Back view of a model in a black hoodie with dark red stone stars and burgundy pants in a parking garage",
   "link": "https://zaeegiyim.com.tr/star-oversize-premium-zipp-hoodie?vid=8ae5b72e-174a-4d22-99a1-e3750a4c88a0",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/244d43e0-e595-4e77-a2fc-38e8ef0e1a25/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/244d43e0-e595-4e77-a2fc-38e8ef0e1a25/3840/image_3840.webp",
+  "plan": "2027-01-02T10:53:00+03:00"
  },
  {
   "foto": "37b67ac8-2d87-48e0-9cdc-aaf283594206",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Star Oversize Acıd Wash Zipp Hoodie (Gece Mavi)",
   "stokta": true,
@@ -1389,12 +1433,13 @@
   "pin_aciklama": "Yıkamadan gelen açık koyu geçişler mavinin tonunu değiştiriyor. Açık denimle, ormanlık bir yolda.\n\n#zaee #streetwear #acidwash #gecemavi #ziphoodie",
   "alt_metin": "Model raising her arms in a navy acid wash zip hoodie with another model in a dark zip beside a car",
   "link": "https://zaeegiyim.com.tr/star-oversize-acid-wash-zipp-hoodie?vid=0b1264a4-f368-4438-87d8-50f1c31ca935",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/37b67ac8-2d87-48e0-9cdc-aaf283594206/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/37b67ac8-2d87-48e0-9cdc-aaf283594206/3840/image_3840.webp",
+  "plan": "2027-01-02T17:41:00+03:00"
  },
  {
   "foto": "38c7ce0c-dc7f-4db3-9f0c-8aff7e79f556",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Premium Oversize Deri Yaka Detaylı Bomber Ceket (Bordo)",
   "stokta": true,
@@ -1402,12 +1447,13 @@
   "pin_aciklama": "Yandan bakınca dik yakası ve bol kesimi daha net. Bordo yüzey hafif parlak.\n\n#zaee #streetwear #bomberceket #bordo #oversize",
   "alt_metin": "Side view of a model in a glossy burgundy oversize jacket and sunglasses beside a grey car",
   "link": "https://zaeegiyim.com.tr/premium-oversize-deri-yaka-detayli-bomber-ceket?vid=017a791e-ae20-4480-8d9d-8c6ad9b51092",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/38c7ce0c-dc7f-4db3-9f0c-8aff7e79f556/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/38c7ce0c-dc7f-4db3-9f0c-8aff7e79f556/3840/image_3840.webp",
+  "plan": "2027-01-02T12:30:00+03:00"
  },
  {
   "foto": "34dff92d-7bdd-4f2e-be68-fd6b049b17e6",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Premium Nakışlı  Shadow Oversize Zipp Hoodie (Siyah)",
   "stokta": true,
@@ -1415,7 +1461,8 @@
   "pin_aciklama": "Beyaz çizgi nakış sırtta kanat gibi açılıp kollara devam ediyor. Eşofmanında da aynı yıldız var.\n\n#zaee #streetwear #shadow #nakış #ziphoodie",
   "alt_metin": "Model seen from behind in a black hoodie with white line embroidery, another model by a black pickup",
   "link": "https://zaeegiyim.com.tr/premium-nakisli-shadow-oversize-zipp-hoodie?vid=250fef81-98c0-4747-bea1-d63187e74594",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/34dff92d-7bdd-4f2e-be68-fd6b049b17e6/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/34dff92d-7bdd-4f2e-be68-fd6b049b17e6/3840/image_3840.webp",
+  "plan": "2027-01-02T14:54:00+03:00"
  },
  {
   "foto": "798c1a26-aa14-42c3-ae2f-963a5b6d7e7d",
@@ -1503,7 +1550,7 @@
  {
   "foto": "20600ae0-5922-4935-a19a-8ea6805c143c",
   "kaynak": "site",
-  "durum": "bekliyor",
+  "durum": "planlandi",
   "hazir": true,
   "urun": "Premium Oversize Deri Yaka Detaylı Bomber Ceket (Haki Yeşil)",
   "stokta": true,
@@ -1511,7 +1558,8 @@
   "pin_aciklama": "Yakası açık bırakıldığında geniş, yatık bir form alıyor. Haki yüzey, içinde beyaz tişört.\n\n#zaee #streetwear #bomberceket #haki #oversize",
   "alt_metin": "Model holding the collar of a khaki green oversize jacket worn over a white tee, grey car behind",
   "link": "https://zaeegiyim.com.tr/premium-oversize-deri-yaka-detayli-bomber-ceket?vid=b9e0ce5a-3ef2-4509-856f-16d5fcb0bba7",
-  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/20600ae0-5922-4935-a19a-8ea6805c143c/3840/image_3840.webp"
+  "gorsel": "https://cdn.myikas.com/images/4887cc85-9c1f-4bd9-af8a-241434f6bd09/20600ae0-5922-4935-a19a-8ea6805c143c/3840/image_3840.webp",
+  "plan": "2027-01-02T19:30:00+03:00"
  },
  {
   "foto": "6780cfd2-c45e-4883-a75d-e76e95cd45d8",
