@@ -159,7 +159,7 @@ def son(b,n):
   global _sk
   f=karanlik();w=W*(.40 if MOD=='W' else .74);py=.315 if MOD=='W' else .30
   if b<4:
-    if _sk is None:_sk=Kay(dict(f=S+K.G[len(S):]+'5da419e3.mp4',ss=.0,sp=.4,z=1.1),W,H,4*B)
+    if _sk is None:_sk=Kay(dict(f=S+'rl/426.mp4',ss=8.0,sp=.4,z=1.1),W,H,4*B)
     im=grade(_sk.al(b*B),1);e=ex(b/1.6);ww=w*(1+2.2*(1-e));r=io((b-1.6)/2);m=logomaske(ww,py=py+(.5-py)*(1-e))[...,None];ic=im*(1-r)+np.float32(KEMIK)*r;f=f*(1-m)+ic*m
   else:
     m=logomaske(w*(1+.0025*(b-4)),py=py)[...,None];f=f*(1-m)+np.float32(KEMIK)*m
