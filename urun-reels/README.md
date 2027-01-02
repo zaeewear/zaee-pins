@@ -93,3 +93,4 @@ Pinterest takvimi 1 Ocak 09:05'te 6 Ocak'a kadar dolu (10 dk kuralıyla). Ayrıl
 3 Ocak adayları: Raglan Pembe, 2M Motive Pembe veya Mavi/Beyaz, Yıldız Triko Mor/Haki, Kontrast Lacivert (stok bak).
 Boş pin saatleri (1 Ocak 19:05, İstanbul): 6 Ocak 16:25, 17:21, 18:45, 21:05; 7 Ocak 09:13, 09:33, 22:15 sonrası bakılmadı. Hızlı doluyor, önce list_schedules.
 Boş pin saatleri (2 Ocak 09:05, İstanbul): 7 Ocak 01:10, 22:45, 23:05; 8 Ocak 03:10-08:50 arası tamamen boş, 10:15, 11:15, 12:10, 14:00. Önce list_schedules.
+Bere: Signature renklerinin hepsi en az bir kez çıktı; 3 Ocak itibarıyla Spider (Siyah, Koyu Kırmızı) ve London (Pembe, Taşlı) sırada.
