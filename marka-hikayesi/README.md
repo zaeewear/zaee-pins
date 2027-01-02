@@ -22,5 +22,5 @@ Müzik: Monplaisir, "Belano" (CC0). Seslendirme yapay zekâ, efektler `ses.py` i
 2. sürüm: yapay zekâ bozkır görüntüleri çıkarıldı; yerine zaeestudio Reels'lerinden gerçek çekimler ve Kızılay yol tarifi videosundan kareler girdi. Ağır çekimler ffmpeg minterpolate ile 60 kareye tamamlandı.
 
 ## Belgesel (belgesel/)
-2 dk 50 sn, Türkçe. `zaee-belgesel-16x9.mp4` ana film, `zaee-belgesel-9x16.mp4` altyazılı dikey sürüm. 2 Ocak 2027: kullanıcı isteğiyle dikey sürüm Pinterest'e gönderildi (`zaee-belgesel-pin.mp4`, 10 MB sınırı için küçültülmüş kopya). Diğer hesaplar onay bekliyor.
+2 dk 50 sn, Türkçe. `zaee-belgesel-16x9.mp4` ana film, `zaee-belgesel-9x16.mp4` altyazılı dikey sürüm. 2 Ocak 2027: kullanıcı isteğiyle dikey sürüm Pinterest'e gönderildi (`zaee-belgesel-pin.mp4`, 10 MB sınırı için küçültülmüş kopya). Yatay sürüm 2 Ocak 2027'de kullanıcı onayıyla YouTube'a yüklendi (HVBIV11Rk4U). Instagram ve TikTok onay bekliyor.
 Kaynaklar, müzik lisansı (CC BY 3.0, isim yazmak zorunlu) ve eksik orijinaller `belgesel/KAYNAKLAR.md` içinde. Kod `belgesel/kod/`.
