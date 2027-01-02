@@ -1,6 +1,6 @@
 from ev import *
-random.seed(1539)
-duvar('plastered_wall',1.5,(.25,.45),.55,.70,.7,kab=.06)
+random.seed(4231)
+duvar('plywood',1.4,(.30,.50),.65,.80,.6,kab=.08)
 w,h=.215,.295
 def dz(x):
     a=abs(x)/w;T=.0088 if x<0 else .0050;return .0006+T*(1-math.exp(-a/.035))+.0062*math.sin(min(1,a*1.02)*math.pi)**.9*math.exp(-a*1.0)*(1.5 if x>0 else 1.2)-.0015*a**3*(1 if x<0 else 1.3)
@@ -9,7 +9,7 @@ def dergi():
     for x in xs:
         for y in ys:V.append((x,y,dz(x)+(.0006+.0004*math.sin(y*17+x*12))*(abs(x)/w)**2));U.append(((x+w)/(2*w),(y+h/2)/h))
     n=len(ys);F_=[(i*n+j,(i+1)*n+j,(i+1)*n+j+1,i*n+j+1) for i in range(len(xs)-1) for j in range(n-1)]
-    m=resim('drg','tex/d94.png',.42,sp=.16);obj('drg',V,F_,m,uv=U)
+    m=resim('drg','tex/d105.png',.42,sp=.16);obj('drg',V,F_,m,uv=U)
     C=[(.75,.75,.76),(.10,.10,.11),(.62,.62,.64),(.30,.31,.34),(.82,.82,.82),(.16,.15,.16),(.55,.56,.58)];pm=[simple('yy%d'%i,c,.6) for i,c in enumerate(C)]
     for sg,N in((-1,15),(1,8)):
         for i in range(N):
@@ -18,7 +18,8 @@ def dergi():
                 z=.0004+(dz(sg*max(x,1e-6))-.0004)*s-.00012;xx=sg*(x+ex*(x/w)**3)
                 V+=[(xx,-h/2-random.uniform(0,.0001)-.0003*(1-s),z),(xx,h/2+.0003*(1-s),z)]
             obj('yp',V,[(2*q,2*q+2,2*q+3,2*q+1)[::sg] for q in range(23)],pm[random.randrange(7) if i else 1])
-grup(dergi,0,0,.0004,float(os.environ.get('RT','10')))
+grup(dergi,0,0,.0004,float(os.environ.get('RT','-5')))
+kursun(-.075,.215,-8,(.02,.02,.022),.0004,L=.16)
 # şerit ışıklar: sayfada parlak bantlar
-sun(Vector((-.65,-.35,-1.0)),2.2,(1,.92,.80));isik('photo_studio_loft_hall',.36,.6)
-shoot((.004,-.10,1.24),(.0,.004,0),27.5,roll=0,exp=float(os.environ.get('EX','.05')),fstop=11)
+area((-1.0,.7,1.0),(0,0,0),.35,.35,17,(1,.99,.97),False);isik('photo_studio_loft_hall',.36,.6)
+shoot((.03,-.16,1.28),(.004,.002,0),28.5,roll=-1,exp=float(os.environ.get('EX','.30')),fstop=11)

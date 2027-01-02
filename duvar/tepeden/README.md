@@ -16,5 +16,7 @@ Kıyafet rengi yalnız temiz duruyorsa değişir. Kişinin üstündeki için "ZA
 | 10 | 2M Motive taşlı tişört, elde kâğıt (5 Ocak) | Pexels 7148032 |
 | 11 | Denver tişört ve balon jean, elde kâğıt (6 Ocak) | Pexels 7147849 |
 | 12 | HRD güneş baskılı tişört, boya kalemleri (6 Ocak) | Pexels 4219152 |
+| 13 | VNM taşlı tişört, kumaş ve kurdeleli masa (7 Ocak) | Pexels 8527905 |
+| 14 | Geisha eşofman, spiral defter (7 Ocak) | Pexels 4238498 |
 
 Kullanılmayacak: Pexels 6282079 (dikeye çevrilince kafa yan yatmış duruyor), 8423081 (çocuk).

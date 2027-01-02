@@ -1,0 +1,26 @@
+exec(open('k1_ort.py').read())
+g=lambda p:[k for k in J if k.startswith(p)][0]
+def k1():
+    S=g('signature-over');W,H=3350,2700;z=Kagit(W,H,seed=1121)
+    koy(z,S,103,1380,210,500,-.6,-.5,91);koy(z,S,102,1230,1990,1060,-.6,-.5,92)
+    z.yazi('signature triko',150,95,250,rot=2,kal=700,koyu=1);z.cizgi([(160,400),(600,385),(1420,345)],6,.95,tek=2);z.logo(lg,2790,130,400)
+    z.yazi('yazı önde başlıyor,\nyandan dönüp\narkada bitiyor',1830,500,118,rot=2);z.cizgi([(1900,930),(1740,1180),(1540,1400)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((112,16,32),'bordo'),((24,24,27),'siyah'),((34,44,100),'lacivert'))):z.boya(260+i*600,2370,400,140,c,70+i);z.yazi(n,290+i*600,2530,92)
+    son(z,'k102','k1a.jpg')
+def k2():
+    S=g('alone-sov');W,H=2700,3350;z=Kagit(W,H,seed=1132);koy(z,S,150,1290,640,560,-.6,-.5,71)
+    z.yazi('alone şövalye',150,110,250,rot=-2,kal=700,koyu=1);z.cizgi([(160,470),(600,450),(1330,425)],6,.95,tek=2);z.logo(lg,2150,170,390)
+    z.yazi('bir bacak\ndüz siyah',90,1150,112,rot=-2);z.cizgi([(330,1400),(480,1510),(680,1560)],5,.8,ok=True)
+    z.yazi('kiraz\nçiçekleri',2180,1050,118,rot=2);z.cizgi([(2240,1310),(2160,1440),(1930,1540)],5,.8,ok=True)
+    z.yazi('şövalye\ndizin altında',2040,2250,104,rot=-2);z.cizgi([(2180,2230),(2120,2130),(1860,2030)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((24,24,27),'siyah'),((232,140,168),'pembe iplik'),((128,128,104),'zırh yeşili'))):z.boya(290+i*760,2870,460,150,c,60+i);z.yazi(n,310+i*760,3060,96)
+    son(z,'k103','k1b.jpg')
+def k3():
+    S=g('beyaz-oversize-nak');W,H=3350,2700;z=Kagit(W,H,seed=1143)
+    koy(z,S,100,1420,200,560,-.6,-.5,81);koy(z,S,102,1180,2020,930,-.6,-.5,82)
+    z.yazi('nakış gömlek',150,95,250,rot=2,kal=700,koyu=1);z.cizgi([(160,400),(600,385),(1250,345)],6,.95,tek=2);z.logo(lg,2790,130,400)
+    z.yazi('sırtta beyaz üstüne\nkontur nakış',1740,500,122,rot=2);z.cizgi([(1760,770),(1600,960),(1330,1110)],5,.8,ok=True)
+    z.yazi('göğüste küçük\nyazı nakışı',2420,2300,104,rot=-1);z.cizgi([(2920,2280),(3080,1900),(2800,1480)],5,.8,ok=True)
+    for i,(c,n) in enumerate((((240,240,238),'beyaz'),((40,40,44),'göğüs ipliği'))):z.boya(300+i*640,2360,430,140,c,80+i);z.yazi(n,320+i*640,2525,92)
+    son(z,'k104','k1c.jpg')
+{'a':k1,'b':k2,'c':k3}[sys.argv[1]]()
