@@ -77,7 +77,18 @@ def duvar(u):
   nx,ny=(36,11) if MOD=='W' else (16,16);cw,ch=(216,384)
   if _dv is None:
     at={149,422,684,676,185,303,454,308,7,8};L=[i for i in range(711) if i not in at and os.path.exists(S+f'th/{i:03d}.jpg')];random.Random(4).shuffle(L)
-    cx,cy=nx//2,ny//2;L[cy*nx+cx]=270;c=np.zeros((ny*ch,nx*cw,3),np.uint8)+11
+    cx,cy=nx//2,ny//2;kn=[270,283,297,317,274,199,227,106,139,96,77,36,112,220,228,244,260,272,276,284,120,388,224,340,128,152,288,372,7];L=[x for x in L if x not in kn]
+    BAS=[160,24,148,180,80,44,108,212,300,256,32,164,140,196,264];gor=[];M_=[]   # ayni kapak iki kez girmez
+    for v_ in BAS+L:
+      g_=cv2.imread(S+f'th/{v_:03d}.jpg',0)
+      if g_ is None:continue
+      g_=cv2.resize(g_,(9,8),interpolation=cv2.INTER_AREA);h_=(g_[:,1:]>g_[:,:-1]).ravel()
+      if any((h_!=o_).sum()<=7 for o_ in gor):continue
+      gor.append(h_);M_.append(v_)
+    L=M_;print('duvar',len(L),'farkli kapak')
+    for q_,v_ in zip([(r_,c_) for r_ in(0,-1,1) for c_ in(0,-1,1,-2,2)],BAS):
+      if v_ in L:k_=L.index(v_);z_=(cy+q_[0])*nx+cx+q_[1];L[k_],L[z_]=L[z_],L[k_]
+    c=np.zeros((ny*ch,nx*cw,3),np.uint8)+11
     for k in range(nx*ny):
       im=cv2.imread(S+f'th/{L[k]:03d}.jpg')
       if im is None:continue

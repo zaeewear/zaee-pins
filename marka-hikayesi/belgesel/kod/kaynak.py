@@ -30,6 +30,6 @@ s=bas+f'''## 1. Telefonundan gönderdiğin videolar ({len(u)} video; toplam 57 g
 |---|---|
 {T(r)}
 
-Kargo açan müşteriler: reel/DcyTmpMMKOD ve reel/DZ-2RZKuonw.
+Kargo açan müşteri: reel/DZ-2RZKuonw.
 '''+s[j:]
 open(f,'w').write(s);print(len(u),len(a),len(r),[x for x in yer if not re.search('/(up\d?|kw|src|rl)/',x)])

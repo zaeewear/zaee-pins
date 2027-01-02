@@ -4,7 +4,7 @@ Filmdeki bütün görüntüler gerçek çekim. Yapay zekâ ile yapıldığını 
 
 Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. Dört kişi." sahnesinde (1:39).
 
-## 1. Telefonundan gönderdiğin videolar (49 video; toplam 57 gönderdin)
+## 1. Telefonundan gönderdiğin videolar (44 video; toplam 57 gönderdin)
 | Saniye | Dosya |
 |---|---|
 | 0:00 | 1015 |
@@ -16,7 +16,6 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 0:25 | 2364 |
 | 0:25 | 3f9a8766 |
 | 0:33 | 2351 |
-| 0:33 | 7625 |
 | 0:37 | 9332 |
 | 0:41 | 9336 |
 | 0:42 | 9355 |
@@ -33,6 +32,7 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 1:06 | a0a |
 | 1:09 | 9432 |
 | 1:09 | 9434 |
+| 1:09 | 9435 |
 | 1:11 | 1656 |
 | 1:13 | 742e |
 | 1:13 | a828 |
@@ -44,20 +44,15 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 1:26 | 9441 |
 | 1:34 | 40d |
 | 1:34 | ab196684 |
-| 1:37 | 0850 |
-| 1:37 | 473858ed |
 | 1:39 | 7780 |
 | 1:42 | 0965 |
-| 1:45 | aef3fbf6 |
-| 1:47 | B8F7 |
 | 2:00 | 9351 |
 | 2:18 | 4393 |
 | 2:32 | 9440 |
-| 2:33 | 9435 |
 | 2:34 | 9436 |
 | 2:35 | 9439 |
 
-## 2. Arşivdeki kendi çekimlerimiz (12)
+## 2. Arşivdeki kendi çekimlerimiz (11)
 | Saniye | Dosya |
 |---|---|
 | 0:12 | 5da419e3.mp4 |
@@ -69,23 +64,24 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 1:16 | G-003_2.jpg |
 | 1:16 | G-003_3.jpg |
 | 1:16 | G-003_4.jpg |
-| 2:29 | db0bdf1e.mp4 |
 | 2:33 | koi-sakura.mp4 |
 | 2:36 | IMG_2454.mp4 |
 
-## 3. @zaeewear Instagram Reels (64)
+## 3. @zaeewear Instagram Reels (77)
 | Saniye | Reels |
 |---|---|
+| 0:03 | https://www.instagram.com/reel/DfpWej8uLrv/ |
 | 0:09 | https://www.instagram.com/reel/DaDpaOTMbA8/ |
 | 0:11 | https://www.instagram.com/reel/DgfhunERcAq/ |
+| 0:18 | https://www.instagram.com/reel/DWKR7WBDscf/ |
 | 0:18 | https://www.instagram.com/reel/DbDL6CmOSqv/ |
-| 0:18 | https://www.instagram.com/reel/Dfw22xfO9Ll/ |
 | 0:22 | https://www.instagram.com/reel/Dg3ApefNPe9/ |
 | 0:23 | https://www.instagram.com/reel/DaH7FxGuVtg/ |
 | 0:28 | https://www.instagram.com/reel/DcL3x7WMy7Z/ |
 | 0:28 | https://www.instagram.com/reel/Dcqm9DGMGYN/ |
 | 0:30 | https://www.instagram.com/reel/DcfnOI7tilc/ |
 | 0:31 | https://www.instagram.com/reel/DWv2toBDF7a/ |
+| 0:33 | https://www.instagram.com/reel/DeMd94SO5oV/ |
 | 0:34 | https://www.instagram.com/reel/DanhM20MSRj/ |
 | 0:50 | https://www.instagram.com/reel/Dafqsdrs8y9/ |
 | 0:52 | https://www.instagram.com/reel/Db0qEZ8MIHF/ |
@@ -93,25 +89,29 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 1:11 | https://www.instagram.com/reel/Dde2HEFOzIC/ |
 | 1:20 | https://www.instagram.com/reel/Ddb8_zquiYN/ |
 | 1:22 | https://www.instagram.com/reel/DbpsV3QuOc4/ |
-| 1:24 | https://www.instagram.com/reel/DaqJAIisMk2/ |
+| 1:24 | https://www.instagram.com/reel/DZ466A8MgZJ/ |
 | 1:28 | https://www.instagram.com/reel/Dbc-qVPukH0/ |
 | 1:30 | https://www.instagram.com/reel/DgUbX29uMQl/ |
 | 1:33 | https://www.instagram.com/reel/DaDBrVfM0y7/ |
 | 1:33 | https://www.instagram.com/reel/DaGb5XgOEi4/ |
 | 1:34 | https://www.instagram.com/reel/DaDAsdBMEih/ |
 | 1:36 | https://www.instagram.com/reel/DX6aU8ksIiH/ |
+| 1:36 | https://www.instagram.com/reel/DaICBC5uObd/ |
+| 1:37 | https://www.instagram.com/reel/DdhUepZOvOu/ |
 | 1:37 | https://www.instagram.com/reel/DhALwNwNgEC/ |
 | 1:39 | https://www.instagram.com/reel/Dc4CN0XuG3k/ |
 | 1:39 | https://www.instagram.com/reel/DclR8EfOE9b/ |
 | 1:39 | https://www.instagram.com/reel/DctVUqoMINT/ |
 | 1:42 | https://www.instagram.com/reel/Dg7xt6fIyI6/ |
-| 1:44 | https://www.instagram.com/reel/Dc-ucfpuXF1/ |
-| 1:44 | https://www.instagram.com/reel/DfohMGBuWrf/ |
+| 1:44 | https://www.instagram.com/reel/Dbp3YnsumH0/ |
+| 1:44 | https://www.instagram.com/reel/Dg7PbnFI_Oa/ |
+| 1:45 | https://www.instagram.com/reel/DVQmxpUjLGr/ |
 | 1:47 | https://www.instagram.com/reel/Dbg0H5PO0s0/ |
+| 1:47 | https://www.instagram.com/reel/Dg3Cn1Gt80y/ |
 | 1:48 | https://www.instagram.com/reel/DWAFsJQDOdj/ |
 | 1:48 | https://www.instagram.com/reel/DXZBE2dNQaP/ |
 | 1:48 | https://www.instagram.com/reel/Dba8F3cMfFr/ |
-| 1:50 | https://www.instagram.com/reel/Dg7OL_LobMW/ |
+| 1:50 | https://www.instagram.com/reel/DaLbG8AMHk_/ |
 | 1:53 | https://www.instagram.com/reel/DVWdCY-DAWY/ |
 | 2:06 | https://www.instagram.com/reel/DhH1nDet2VO/ |
 | 2:10 | https://www.instagram.com/reel/DhQA0Mlte0t/ |
@@ -123,25 +123,32 @@ Her çekim filmde bir kez kullanıldı; kanatlı ürün yalnız "Bir tasarım. D
 | 2:21 | https://www.instagram.com/reel/DeIEhfYOopW/ |
 | 2:22 | https://www.instagram.com/reel/Dgfj0NCRAuG/ |
 | 2:22 | https://www.instagram.com/reel/DZ5LJKvMZwq/ |
+| 2:23 | https://www.instagram.com/reel/DaGcdinOiL5/ |
+| 2:23 | https://www.instagram.com/reel/DaN8SfqM0pA/ |
 | 2:23 | https://www.instagram.com/reel/DgzkrZgtC_X/ |
 | 2:24 | https://www.instagram.com/reel/DYj-3oasiXx/ |
+| 2:24 | https://www.instagram.com/reel/Dgfg00uR64j/ |
 | 2:25 | https://www.instagram.com/reel/DeWyyrZuP9-/ |
 | 2:26 | https://www.instagram.com/reel/DaDAWXwMb6L/ |
 | 2:26 | https://www.instagram.com/reel/Dbz3IQ1s1YW/ |
 | 2:27 | https://www.instagram.com/reel/DfUpCM_uCkw/ |
 | 2:28 | https://www.instagram.com/reel/DhX2jQqOmBo/ |
+| 2:29 | https://www.instagram.com/reel/DgAtkWhu2LK/ |
 | 2:30 | https://www.instagram.com/reel/DaGc8NMuy77/ |
 | 2:30 | https://www.instagram.com/reel/DcIfJhKOvIp/ |
 | 2:31 | https://www.instagram.com/reel/DfMUTTkOjrN/ |
 | 2:32 | https://www.instagram.com/reel/DgaM97utD7M/ |
+| 2:32 | https://www.instagram.com/reel/DakX85SuKih/ |
 | 2:32 | https://www.instagram.com/reel/Dbx1J0tM2Bd/ |
 | 2:33 | https://www.instagram.com/reel/DhEDdkBNEzd/ |
+| 2:33 | https://www.instagram.com/reel/DVtQ-kbjAWH/ |
 | 2:34 | https://www.instagram.com/reel/DaDhd-lMGQm/ |
+| 2:34 | https://www.instagram.com/reel/DZ26vY8O8Ia/ |
 | 2:35 | https://www.instagram.com/reel/DVgdjxyjF0J/ |
 | 2:35 | https://www.instagram.com/reel/DgM_aVNOKwD/ |
 | 2:37 | https://www.instagram.com/reel/DadGXRCMjUG/ |
 
-Kargo açan müşteriler: reel/DcyTmpMMKOD ve reel/DZ-2RZKuonw.
+Kargo açan müşteri: reel/DZ-2RZKuonw.
 "Duvar" sahnesi: @zaeewear gönderilerinin kapak kareleri.
 
 ## 4. Diğer
