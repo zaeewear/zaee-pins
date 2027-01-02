@@ -20,3 +20,7 @@ Müzik: TRG Banks, "Above Birmingham" (CC0). Seslendirme yapay zekâ. Kurgu dosy
 Görüntüler kendi çekimlerimiz ve hesaplarımızdaki videolar; iki dans sahnesi işbirliği videolarından (`pr-videolari` 15 ve 32).
 Müzik: Monplaisir, "Belano" (CC0). Seslendirme yapay zekâ, efektler `ses.py` içinde üretildi. Paylaşılmadı.
 2. sürüm: yapay zekâ bozkır görüntüleri çıkarıldı; yerine zaeestudio Reels'lerinden gerçek çekimler ve Kızılay yol tarifi videosundan kareler girdi. Ağır çekimler ffmpeg minterpolate ile 60 kareye tamamlandı.
+
+## Belgesel (belgesel/)
+2 dk 50 sn, Türkçe. `zaee-belgesel-16x9.mp4` ana film, `zaee-belgesel-9x16.mp4` altyazılı dikey sürüm. Paylaşılmadı; kullanıcı onayı bekliyor.
+Kaynaklar, müzik lisansı (CC BY 3.0, isim yazmak zorunlu) ve eksik orijinaller `belgesel/KAYNAKLAR.md` içinde. Kod `belgesel/kod/`.
